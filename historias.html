@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histórias - Mundo da Yoyo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="game-page">
+    <div class="container">
+        <header>
+            <h1>Histórias da Yoyo</h1>
+            <p>Escute a história e responda as perguntas</p>
+        </header>
+
+        <main class="game">
+            <a href="index.html" class="btn-back"> Início</a>
+            <div class="score"> Pontos: <span id="pontos">0</span></div>
+
+            <div class="cantigas-escolha" id="historias-escolha"></div>
+
+            <div class="historia-palco" id="historia-palco" hidden>
+                <h2 class="cantiga-titulo historia-titulo" id="historia-titulo"></h2>
+                <div class="historia-cena" id="historia-cena"></div>
+                <div class="historia-texto" id="historia-texto"></div>
+                <div class="historia-pontos" id="historia-pontos"></div>
+                <div class="cantiga-aviso" id="historia-aviso"></div>
+                <div class="cantiga-opcoes" id="historia-opcoes"></div>
+                <div class="feedback" id="feedback"></div>
+                <div class="controls cantiga-botoes">
+                    <button class="btn-speak" id="btn-voltar-pagina">◀️</button>
+                    <button class="btn-speak" id="btn-repetir">🔁 Ouvir</button>
+                    <button class="btn-speak" id="btn-avancar">▶️</button>
+                    <button class="btn-speak" id="btn-outra">📚 Outra história</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Feito com ❤️ para a Yoyo</p>
+            <p>✝️ Herzog Developer</p>
+        </footer>
+    </div>
+
+    <script src="stars.js"></script>
+    <script src="modo.js"></script>
+    <script src="figurinhas.js"></script>
+    <script src="sounds.js"></script>
+    <script src="yoyo-mascot.js"></script>
+    <script src="transitions.js"></script>
+    <script src="achievements.js"></script>
+    <script src="game-engine.js"></script>
+    <script src="tts.js"></script>
+    <script src="historias.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

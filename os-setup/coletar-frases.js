@@ -96,6 +96,7 @@ const RECEITAS = {
         return l;
     },
     'rimas.html': () => rimas.flatMap(r => ['Qual palavra rima com ' + r.palavra + '?', 'Isso! ' + r.palavra + ' rima com ' + r.correta]),
+    'historias.html': () => ['Agora responda as perguntas!'].concat(HISTORIAS.flatMap(h => [fraseInicio(h)].concat(h.paginas.map(p => p.texto), h.perguntas.flatMap(q => [q.pergunta, fraseCerta(q.certa)])))),
     'cantigas.html': () => ['Agora complete a cantiga!'].concat(CANTIGAS.flatMap(c => ['Vamos ouvir: ' + c.titulo + '!'].concat(c.versos, c.lacunas.map(l => perguntaLacuna(c, l))))),
     'letra-inicial.html': () => palavras.flatMap(p => ['A palavra ' + p.palavra + ' começa com qual letra?', 'Isso! ' + p.palavra + ' começa com ' + p.letra]),
     'maiusculas.html': () => alfabeto.flatMap(L => ['A letra ' + L.toLowerCase() + '. Qual é a minúscula?', 'A letra ' + L.toLowerCase() + '. Qual é a maiúscula?',
