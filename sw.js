@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mundo-yoyo-v11';
+const CACHE_NAME = 'mundo-yoyo-v12';
 const ASSETS = [
     './',
     './index.html',
@@ -30,8 +30,15 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', e => {
+    // cache: 'reload' busca sempre a versao nova do servidor, nao a do navegador
     e.waitUntil(
-        caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS).catch(() => {}))
+        caches.open(CACHE_NAME).then(cache =>
+            Promise.all(ASSETS.map(url =>
+                fetch(url, { cache: 'reload' })
+                    .then(resp => resp.ok ? cache.put(url, resp) : null)
+                    .catch(() => null)
+            ))
+        )
     );
     self.skipWaiting();
 });
@@ -45,15 +52,18 @@ self.addEventListener('activate', e => {
     self.clients.claim();
 });
 
+// Internet primeiro: com internet a Yoyo sempre recebe a versao mais nova.
+// Sem internet, usa a copia guardada.
 self.addEventListener('fetch', e => {
     if (e.request.method !== 'GET') return;
+    if (!e.request.url.startsWith(self.location.origin)) return;
     e.respondWith(
-        caches.match(e.request).then(cached => {
-            return cached || fetch(e.request).then(resp => {
+        fetch(e.request, { cache: 'no-cache' }).then(resp => {
+            if (resp.ok) {
                 const clone = resp.clone();
                 caches.open(CACHE_NAME).then(cache => cache.put(e.request, clone)).catch(() => {});
-                return resp;
-            }).catch(() => cached);
-        })
+            }
+            return resp;
+        }).catch(() => caches.match(e.request, { ignoreSearch: true }))
     );
 });
