@@ -24,7 +24,7 @@ const SAIDA = path.join(RAIZ, 'audio', 'tts', 'frases.txt');
 // ---------- Camada 1: frases fixas no codigo ----------
 const CAMPOS = 'fala|som|instrucao|texto|nome|pergunta|mensagem|dica|descricao|hint|explicacao|sucessoMsg|desc|frase|palavra|oposto|correta';
 const RE_CAMPO = new RegExp(`\\b(?:${CAMPOS})\\s*:\\s*(['"])((?:\\\\.|(?!\\1).)*)\\1`, 'g');
-const RE_FALAR = /\bfalar\s*\(\s*(['"`])((?:\\.|(?!\1).)*)\1\s*\)/g;
+const RE_FALAR = /\b(?:falar|mostrarMensagem)\s*\(\s*(['"`])((?:\\.|(?!\1).)*)\1\s*\)/g;
 
 function frasesFixas() {
     const lista = [];
