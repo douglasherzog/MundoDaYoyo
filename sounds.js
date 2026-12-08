@@ -32,12 +32,34 @@ function playSuccess() {
         setTimeout(() => adicionarEstrelas(1), 400);
     }
     if (typeof YoyoMascot !== 'undefined') YoyoMascot.onCorrect();
+    registrarResposta(true);
 }
 
 function playError() {
     playTone(200, 0.15, 'sawtooth', 0.12);
     setTimeout(() => playTone(150, 0.3, 'sawtooth', 0.15), 120);
     if (typeof YoyoMascot !== 'undefined') YoyoMascot.onError();
+    registrarResposta(false);
+}
+
+/* ===== RELATORIO DOS PAIS =====
+   Conta acertos e erros de cada jogo, por dia. Fica so neste aparelho
+   (localStorage), nada e enviado para fora. O painel dos pais mostra. */
+function registrarResposta(certo) {
+    try {
+        const m = location.pathname.match(/\/([a-z0-9-]+)\.html$/i);
+        if (!m || m[1] === 'index') return;
+        const jogo = m[1];
+        const dados = JSON.parse(localStorage.getItem('yoyo_respostas') || '{}');
+        const j = dados[jogo] || (dados[jogo] = { a: 0, e: 0, dias: {} });
+        const agora = new Date();
+        const dia = agora.getFullYear() + '-' + String(agora.getMonth() + 1).padStart(2, '0') + '-' + String(agora.getDate()).padStart(2, '0');
+        const d = j.dias[dia] || (j.dias[dia] = [0, 0]);
+        if (certo) { j.a++; d[0]++; } else { j.e++; d[1]++; }
+        // guarda so os ultimos 60 dias de detalhe
+        Object.keys(j.dias).sort().slice(0, -60).forEach(k => delete j.dias[k]);
+        localStorage.setItem('yoyo_respostas', JSON.stringify(dados));
+    } catch (e) { /* sem localStorage: segue o jogo */ }
 }
 
 function playClick() {

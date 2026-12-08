@@ -582,7 +582,7 @@ header p {
     width: 100%;
     height: 100%;
     background: rgba(0, 0, 0, 0.7);
-    z-index: 5000;
+    z-index: 9500;
     justify-content: center;
     align-items: center;
 }
@@ -597,6 +597,8 @@ header p {
     padding: 30px;
     max-width: 400px;
     width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
     text-align: center;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
 }
@@ -2816,3 +2818,24 @@ body.modo-4-anos [data-dificil] { display: none !important; }
     .piano-tecla { height: 190px; border-radius: 0 0 14px 14px; border-width: 2px; }
     .piano-nota { font-size: 0.95rem; }
 }
+
+/* ===== Relatório de acertos e erros (painel dos pais) ===== */
+.relatorio { margin-top: 18px; text-align: left; }
+.relatorio h3 { color: #6c5ce7; margin-bottom: 8px; }
+.relatorio h4 { margin: 12px 0 6px; color: #444; }
+.relatorio-periodo { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.relatorio-periodo button { border: 2px solid #a29bfe; background: #fff; color: #6c5ce7; border-radius: 20px; padding: 6px 12px; font-size: 0.9rem; cursor: pointer; }
+.relatorio-periodo button.ativo { background: #6c5ce7; color: #fff; }
+.relatorio-bloco { border-radius: 14px; padding: 8px 12px; margin-bottom: 8px; }
+.relatorio-bloco.reforcar { background: #fff1e6; }
+.relatorio-bloco.bem { background: #e8f8ee; }
+.relatorio-bloco h4 { margin: 2px 0 4px; }
+.relatorio-bloco ul { margin: 0; padding-left: 18px; }
+.relatorio-bloco li, .relatorio-bloco p { font-size: 0.9rem; margin: 3px 0; }
+.relatorio-linha { margin-bottom: 8px; }
+.relatorio-nome { display: flex; justify-content: space-between; font-size: 0.9rem; }
+.relatorio-barra { display: flex; height: 14px; border-radius: 8px; overflow: hidden; background: #eee; margin-top: 3px; }
+.relatorio-barra .certo { background: #2ecc71; }
+.relatorio-barra .errado { background: #ff7675; }
+.relatorio-nota, .relatorio-vazio { font-size: 0.8rem; color: #888; margin-top: 8px; }
+.relatorio-zerar { margin-top: 8px; border: none; background: #eee; border-radius: 12px; padding: 6px 12px; cursor: pointer; }
