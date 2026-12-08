@@ -86,6 +86,7 @@ const RECEITAS = {
     },
     'pescar.html': () => peixes.map(p => `Muito bem! Você pescou ${p.nome}!`),
     'basquete.html': () => Array.from({ length: 30 }, (_, i) => `Parabéns! Você acertou ${i + 1} cestas!`),
+    'quebra.html': () => figuras.map(f => 'Muito bem! É ' + f.nome + '!'),
     'sombra.html': () => desenhos.map(d => 'Isso! É ' + d.nome + '!'),
     'mesmo-diferente.html': () => ['Isso! São iguais', 'Isso! São diferentes'],
     'ordem.html': () => {

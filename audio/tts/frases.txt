@@ -1508,6 +1508,7 @@ Monte a frase: O gato come peixe
 Monte a frase: O menino pula
 Monte a frase: O pai faz carinho
 Monte a frase: O sol brilha
+Monte o quebra-cabeça! Toque numa peça e depois no lugar dela.
 morango
 muda pequena
 Muito bem! A baleia é o maior animal do mar!
@@ -1613,15 +1614,27 @@ Muito bem! coroa!
 Muito bem! crocs!
 Muito bem! DEFG
 Muito bem! dia e noite são opostos
+Muito bem! É a borboleta!
+Muito bem! É a casa!
+Muito bem! É o bolo!
+Muito bem! É o cachorro!
 Muito bem! E o cachorro. au au!
+Muito bem! É o carro!
 Muito bem! E o cavalo. relinchar!
 Muito bem! E o coelho. snif!
 Muito bem! E o elefante. fuuu!
 Muito bem! E o gato. miau!
+Muito bem! É o girassol!
+Muito bem! É o leão!
 Muito bem! E o leão. roar!
+Muito bem! É o panda!
 Muito bem! E o passarinho. piu piu!
 Muito bem! E o pato. quack!
+Muito bem! É o peixe!
 Muito bem! E o peixe. glub glub!
+Muito bem! É o sapo!
+Muito bem! É o sorvete!
+Muito bem! É o unicórnio!
 Muito bem! E o vaca. muuu!
 Muito bem! EFGH
 Muito bem! Esse não encaixa com os outros!
@@ -2043,6 +2056,7 @@ o cachorro
 O cão corre
 o caracol
 o caranguejo
+o carro
 o coala
 o coelho
 o coração
@@ -2064,10 +2078,12 @@ O ovo vira lagarta e depois borboleta!
 O pai faz carinho
 o panda
 o pato
+o peixe
 o pinguim
 o polvo
 O prédio é bem maior que a casa!
 O remédio ajudou!
+o sapo
 O sol brilha
 o sorvete
 o unicórnio
@@ -2332,6 +2348,7 @@ Parabéns! Você escreveu RATO
 Parabéns! Você escreveu ROSA
 Parabéns! Você escreveu SAPO
 Parabéns! Você escreveu SOL
+Parabéns! Você tocou Brilha, brilha, estrelinha!
 Parabéns! Você vestiu a boneca para Academia com a Mamãe!
 Parabéns! Você vestiu a boneca para Casa da Vovó!
 Parabéns! Você vestiu a boneca para Festa de Aniversário!
@@ -2600,6 +2617,7 @@ Que horas são? 9 menos quinze
 Que horas são? uma menos quinze
 Que legal menino! Escolha a ocasião!
 Que linda menina! Escolha a ocasião!
+Que linda música! Você é uma artista!
 Que soninho!
 Que sorriso bonito!
 quente
@@ -3019,6 +3037,7 @@ Tente outro animal
 Tente outro horário
 Tente outro item
 Tente outro lugar!
+Tente outro lugar! Esse não é o dela.
 Tente outro número
 Tente outro!
 Terça
@@ -3043,6 +3062,7 @@ Toque na flor vermelho!
 Toque na pedra para ver o túmulo vazio!
 Toque na tela!
 Toque nas crianças para abraçar o amor de Jesus!
+Toque nas teclas e faça música com os bichos!
 Toque no cego para Jesus fazer o milagre!
 Toque no coração para sentir o amor de Jesus!
 Toque no mar para Jesus caminhar sobre as águas!
@@ -3206,6 +3226,7 @@ Vamos passear no shopping!
 Vamos pegar uma peça que encaixa!
 Vamos pescar! Clique na água para jogar o anzol!
 Vamos seguir Jesus!
+Vamos tocar Brilha, brilha, estrelinha! Toque na tecla que está brilhando.
 Vamos vestir as pernas!
 Vamos visitar a vovó!
 vazio
