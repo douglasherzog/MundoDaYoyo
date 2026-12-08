@@ -218,9 +218,13 @@ A letra z. Qual é a minúscula?
 a lua
 A lua brilha
 A lua cheia parece maior no céu!
+A luz apagou e ficou tudo escuro.
+A luz apagou e ficou tudo escuro. Como a Yoyo se sente?
 a maçã
 A maçã é doce
 A mãe lê livro
+A mamãe está lendo uma história bem baixinho na hora de dormir.
+A mamãe está lendo uma história bem baixinho na hora de dormir. Como a Yoyo se sente?
 A melancia é muito maior que a uva!
 A menina canta
 A muda pequena ainda vai crescer!
@@ -246,9 +250,13 @@ A semente vira árvore e dá frutos!
 a tartaruga
 a tesoura
 a vaca
+A vovó chegou para visitar a Yoyo.
+A vovó chegou para visitar a Yoyo. Como a Yoyo se sente?
 A vovó cozinha
 A Yoyo ajudou a fazer um bolo de morango.
 A Yoyo esperou, esperou... e um broto verde apareceu!
+A Yoyo ganhou um presente de aniversário.
+A Yoyo ganhou um presente de aniversário. Como a Yoyo se sente?
 A Yoyo ganhou uma sementinha bem pequenininha.
 a zebra
 abacaxi
@@ -256,6 +264,8 @@ abelha
 ABENÇOADA
 ABENÇOADA! Você ganhou!
 Abraço quentinho!
+Abriram a porta e gritaram: surpresa!
+Abriram a porta e gritaram: surpresa! Como a Yoyo se sente?
 Academia com a Mamãe
 Acertou 10 sem errar!
 Acertou 3 sem errar!
@@ -281,6 +291,8 @@ Agora vamos vestir o tronco!
 Ainda não é hora!
 Álbum Completo! Completou o álbum inteiro!
 Alegria
+Alguém derrubou a torre de blocos que a Yoyo fez.
+Alguém derrubou a torre de blocos que a Yoyo fez. Como a Yoyo se sente?
 ALMOÇO
 Almoço na mesa! Depois tem escolinha!
 alto
@@ -297,11 +309,9 @@ AMOR
 AMOR MAIOR
 AMOR MAIOR! Você ganhou!
 AMOR! Você ganhou!
-animada
 animais
 Animais
 Aniversário!
-apaixonada
 Aperta PRÓXIMO depois de almoçar.
 Aperta PRÓXIMO depois de escovar.
 Aperta PRÓXIMO depois de jantar.
@@ -398,6 +408,7 @@ Borboletinha está na... qual palavra vem agora?
 bota marrom
 braço
 branco
+brava
 bri
 brilha
 Brilha brilha estrelinha!
@@ -601,7 +612,7 @@ com medo
 com pedrinhas, com pedrinhas de brilhante,
 com pedrinhas, com pedrinhas de... qual palavra vem agora?
 Com poucos pães e peixes, eu alimentei muitas pessoas!
-com raiva
+com sono
 com... qual palavra vem agora?
 come
 comida
@@ -646,6 +657,8 @@ dê
 De novo escovar os dentes! Dentes brilhando!
 De quem é essa sombra?
 De quem era o aniversário?
+De repente, apareceu um arco-íris no céu.
+De repente, apareceu um arco-íris no céu. Como a Yoyo se sente?
 De repente, uma estrelinha caiu do céu, bem no jardim!
 DENTES
 Dentes 3 vezes!
@@ -672,7 +685,6 @@ DIA TOP! Dia perfeito!
 DISCIPULO
 DISCIPULO! Você ganhou!
 doce
-doente
 dois
 dois mil
 Domingo
@@ -919,7 +931,6 @@ Encaixa a peça com a mesma fruta!
 Encaixa a peça com o mesmo animal!
 Encaixa a peça que está brilhando!
 êne
-envergonhada
 Era uma noite bonita. A Yoyo olhava o céu pela janela.
 Era uma vez: A estrelinha perdida!
 Era uma vez: A sementinha!
@@ -971,15 +982,7 @@ Escreve a palavra: sol
 Essa peça não encaixa. Tenta a que está brilhando!
 Essas figuras são iguais ou diferentes?
 êsse
-Está assustada
-Está brava e com a testa franzida
-Está chorando
-Está com coraçõezinhos nos olhos
-Está com febre e um termômetro
-Está com sono e quer dormir
-Está com vergonha e corada
 Está frio! Vamos brincar no parque!
-Está sorrindo bastante
 Estou brilhando!
 Estou cheirosa!
 Estou com fome!
@@ -1033,7 +1036,8 @@ feliz
 FELIZ
 FELIZ! Super feliz!
 Festa de Aniversário
-Ficou de boca aberta de surpresa
+Fez um trovão bem forte lá fora.
+Fez um trovão bem forte lá fora. Como a Yoyo se sente?
 Ficou grande!
 Figurinha nova: a abelha!
 Figurinha nova: a baleia!
@@ -1528,7 +1532,10 @@ Hmm, vestido vermelho não é o melhor para Piscina no Clube. Tente os que estã
 Hmm, vestido vermelho não é o melhor para Praia de Mar. Tente os que estão piscando!
 Hmmm, almoço!
 Hmmm, que bom!
+Hoje a Yoyo vai brincar no parque!
+Hoje a Yoyo vai brincar no parque! Como a Yoyo se sente?
 Hoje é o aniversário do ursinho Bento!
+Hora de descansar e dormir bem.
 Hora de dormir!
 Hora do banho! Fica cheirosa!
 Hora do café da manhã! Comida boa!
@@ -1623,18 +1630,20 @@ Isso! É o pato!
 Isso! É o violão!
 Isso! É quadrado
 Isso! É triângulo
+Isso! Ela ficou brava.
+Isso! Ela ficou com medo.
+Isso! Ela ficou com sono.
+Isso! Ela ficou feliz.
+Isso! Ela ficou surpresa.
+Isso! Ela ficou triste.
 Isso! espelho rima com coelho
 Isso! espelho rima com joelho
-Isso! Está animada
-Isso! Está apaixonada
-Isso! Está com medo
-Isso! Está com raiva
-Isso! Está doente
-Isso! Está envergonhada
-Isso! Está feliz
-Isso! Está sonolenta
-Isso! Está surpresa
-Isso! Está triste
+Isso! Esse é o rosto bravo!
+Isso! Esse é o rosto com medo!
+Isso! Esse é o rosto com sono!
+Isso! Esse é o rosto feliz!
+Isso! Esse é o rosto surpreso!
+Isso! Esse é o rosto triste!
 Isso! estrela rima com janela
 Isso! estrela rima com panela
 Isso! estrela rima com vela
@@ -1758,6 +1767,8 @@ Isso! violão rima com mão
 Isso! violão rima com pão
 j
 J
+Já é noite, e a Yoyo brincou o dia inteiro.
+Já é noite, e a Yoyo brincou o dia inteiro. Como a Yoyo se sente?
 Já passou a chuva, o sol já vem surgindo.
 Já passou a chuva, o... qual palavra vem agora?
 JANTA
@@ -2450,8 +2461,12 @@ NUVEM. êne u vê é ême
 o
 O
 ó
+O amiguinho foi embora e a Yoyo ficou sozinha.
+O amiguinho foi embora e a Yoyo ficou sozinha. Como a Yoyo se sente?
 o arco-íris
 o avião
+O balão da Yoyo voou para longe.
+O balão da Yoyo voou para longe. Como a Yoyo se sente?
 O bebê ri
 O Bento dividiu o bolo com todos os amigos. Que festa feliz!
 o bolo
@@ -2512,6 +2527,8 @@ O sapo não lava o... qual palavra vem agora?
 o sol
 O sol brilha
 o sorvete
+O sorvete da Yoyo caiu no chão.
+O sorvete da Yoyo caiu no chão. Como a Yoyo se sente?
 o tigre
 o tubarão
 o unicórnio
@@ -2794,6 +2811,7 @@ Parabéns! Você completou o ditado!
 Parabéns! Você completou o jogo de frases!
 Parabéns! Você completou o jogo mágico!
 Parabéns! Você completou o jogo!
+Parabéns! Você conhece as emoções!
 Parabéns! Você encaixou todas as peças!
 Parabéns! Você escreveu BOLA
 Parabéns! Você escreveu BOLO
@@ -2832,6 +2850,8 @@ PÉ
 pê
 pedra
 pedrinhas
+Pegaram o brinquedo da Yoyo sem pedir.
+Pegaram o brinquedo da Yoyo sem pedir. Como a Yoyo se sente?
 peito
 peixe
 pequena rápida
@@ -2956,6 +2976,9 @@ Qual palavra rima com uva?
 Qual palavra rima com vela?
 Qual palavra rima com violão?
 Quando a chuva parou, apareceu um arco-íris lindo.
+Quando ficamos bravos, respiramos fundo e contamos até três.
+Quando ficamos tristes, um abraço ajuda.
+Quando temos medo, podemos chamar o papai ou a mamãe.
 Quantos balões você vê?
 Quantos bananas você vê?
 Quantos biscoitos você vê?
@@ -3082,6 +3105,7 @@ quatrocentos e vinte e sete
 quatrocentos e vinte e três
 quatrocentos e vinte e um
 quê
+Que bom! Sorrir é muito gostoso.
 Que carinho bom!
 Que comidinha boa!
 Que divertido!
@@ -3542,19 +3566,18 @@ sol
 SOL
 SOL. êsse ó êle
 Sono
-sonolenta
 Splash splash!
 Subi de nível!
 sujo
 Super feliz!
 surpresa
+Surpresas deixam a gente de boca aberta!
 t
 T
 tê
 Te amo, Yoyo!
 Te amo!
 Tem espinhos e é amarelo por dentro
-Tem estrelinha nos olhos de tão animada
 Tem tromba grande
 tempo
 tênis branco
@@ -3605,6 +3628,12 @@ Toque no cego para Jesus fazer o milagre!
 Toque no coração para sentir o amor de Jesus!
 Toque no mar para Jesus caminhar sobre as águas!
 Toque no pão e no vinho para partilhar com Jesus!
+Toque no rosto bravo.
+Toque no rosto com medo.
+Toque no rosto com sono.
+Toque no rosto feliz.
+Toque no rosto surpreso.
+Toque no rosto triste.
 Toque nos pães e peixes para multiplicar a comida!
 Toque nos pescadores para eles seguirem Jesus!
 Toque nos ramos para agitar e dizer Hosana!
@@ -3736,6 +3765,8 @@ u-ni-cór-nio
 Uau! A joaninha ficou linda!
 um
 um baiacu
+Um cachorro grande latiu bem alto.
+Um cachorro grande latiu bem alto. Como a Yoyo se sente?
 um caranguejo
 Um dia jogando! Volte amanhã para continuar!
 Um dia, começou a chover. O Pipo ficou com medo e se escondeu.

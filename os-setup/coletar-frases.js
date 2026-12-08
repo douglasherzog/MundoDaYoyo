@@ -51,7 +51,7 @@ const RECEITAS = {
     'corpo.html': () => partesCorpo.flatMap(p => ['Clique na ' + p.dica, 'Muito bem! Você achou a ' + p.nome]),
     'ditado.html': () => palavras.flatMap(p => ['Escreve a palavra: ' + p.palavra, 'Parabéns! A palavra é ' + p.palavra, p.palavra,
         ...p.palavra.toUpperCase().split('')]).concat('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')),
-    'emocoes.html': () => emocoes.flatMap(e => [e.dica, 'Isso! Está ' + e.nome]),
+    'emocoes.html': () => situacoes.map(x => x.texto + ' ' + PERGUNTA).concat( emocoes.flatMap(e => [e.dica, fraseRosto(e), fraseCertaRosto(e), fraseCertaSituacao(e)])),
     'frutas.html': () => itens.flatMap(i => [i.dica, 'Parabéns! É ' + i.nome]),
     'formas.html': () => formas.map(f => 'Isso! É ' + f.nome),
     'contar.html': () => objetos.flatMap(o => {
