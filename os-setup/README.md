@@ -18,7 +18,9 @@ Existem duas formas de usar:
 
 ### Opção 1 — Online (mais simples, precisa de internet)
 
-Usa o jogo publicado no GitHub Pages. Ideal se o notebook tiver internet.
+Usa o jogo publicado no GitHub Pages. **Recomendada**: na primeira vez com internet, o app guarda tudo no notebook (jogos e as 3.700 falas gravadas) e depois funciona sem internet. Quando a internet volta, ele se atualiza sozinho.
+
+Para conferir: abra o painel dos pais (Ctrl+Shift+A) > Config > "Jogar sem internet". Deve aparecer "✅ Tudo guardado". Se não, deixe a internet ligada e toque em "Guardar tudo agora".
 
 1. No Linux Mint, copie a pasta `os-setup` para uma localização, por exemplo `/home/seu-usuario/Downloads/os-setup`.
 2. Abra o terminal e **entre na pasta**:
@@ -43,7 +45,7 @@ sudo bash setup-kiosk.sh
 
 ### Opção 2 — Offline (não precisa de internet depois da instalação)
 
-Baixa o projeto inteiro para o computador e abre os arquivos locais. Melhor se o notebook não tiver internet estável.
+Baixa o projeto inteiro para o computador e abre os arquivos locais. Atenção: abrindo como arquivo (file://) o navegador não deixa tocar as falas gravadas (usa a voz do computador) e o jogo não se atualiza sozinho. Prefira a Opção 1.
 
 1. Copie a pasta `os-setup` para o Linux Mint.
 2. Abra o terminal dentro da pasta `os-setup`.
