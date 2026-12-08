@@ -105,6 +105,7 @@
                 painel.querySelector("#admin-tab-settings").style.display = tabName === "settings" ? "" : "none";
                 painel.querySelector("#admin-tab-progress").style.display = tabName === "progress" ? "" : "none";
                 if (tabName === "progress") renderProgress();
+                painel.querySelector(".admin-content").scrollTop = 0;
             });
         });
 
@@ -172,7 +173,9 @@
             'nao-encaixa': 'O que não encaixa', 'antes-depois': 'Antes e Depois',
             'unicornio': 'Meu Unicórnio', 'semana': 'A Semana da Yoyo',
             'meu-amigo-jesus': 'Meu Amigo Jesus', 'pescar': 'Pescaria',
-            'vestir': 'Vestir Boneco', 'domino': 'Dominó', 'formar-numeros': 'Formar Números'
+            'vestir': 'Vestir Boneco', 'domino': 'Dominó', 'formar-numeros': 'Formar Números',
+            'sombra': 'Qual é a sombra?', 'quebra': 'Quebra-cabeça', 'piano': 'Piano dos bichos',
+            'joaninha': 'Joaninha', 'basquete': 'Basquete'
         };
 
         var html = '<div style="margin-bottom:20px">';
@@ -184,6 +187,7 @@
         html += '<div class="admin-stat-card"><div class="admin-stat-num">📅 ' + dailyStreak + '</div><div class="admin-stat-label">Dias seguidos</div></div>';
         html += '<div class="admin-stat-card"><div class="admin-stat-num">💯 ' + perfectGames + '</div><div class="admin-stat-label">Jogos perfeitos</div></div>';
         html += '</div>';
+        html += montarRelatorio(gameNames);
 
         if (gameCount > 0) {
             html += '<h3 style="color:#6c5ce7;margin-bottom:10px">Jogos mais jogados</h3>';
@@ -203,6 +207,90 @@
 
         html += '</div>';
         container.innerHTML = html;
+
+        container.querySelectorAll('[data-periodo]').forEach(function (b) {
+            b.addEventListener('click', function () {
+                periodoRelatorio = parseInt(b.dataset.periodo, 10);
+                renderProgress();
+            });
+        });
+        var zerar = container.querySelector('#admin-zerar-relatorio');
+        if (zerar) zerar.addEventListener('click', function () {
+            if (!confirm('Apagar o relatório de acertos e erros? As estrelas e figurinhas continuam.')) return;
+            localStorage.removeItem('yoyo_respostas');
+            renderProgress();
+        });
+    }
+
+    // Jogos de brincar livre: nao tem resposta errada, ficam fora da analise
+    var JOGOS_LIVRES = ['alfabeto', 'basquete', 'bichinhos', 'desenhar', 'formar-numeros',
+        'pescar', 'meu-amigo-jesus', 'piano', 'semana', 'unicornio'];
+    var periodoRelatorio = 7;
+
+    function somarRespostas(jogo, dias) {
+        if (!dias) return { a: jogo.a || 0, e: jogo.e || 0 };
+        var limite = new Date();
+        limite.setDate(limite.getDate() - (dias - 1));
+        var corte = limite.getFullYear() + '-' + String(limite.getMonth() + 1).padStart(2, '0') + '-' + String(limite.getDate()).padStart(2, '0');
+        var a = 0, e = 0;
+        Object.keys(jogo.dias || {}).forEach(function (d) {
+            if (d >= corte) { a += jogo.dias[d][0]; e += jogo.dias[d][1]; }
+        });
+        return { a: a, e: e };
+    }
+
+    function montarRelatorio(gameNames) {
+        var dados = {};
+        try { dados = JSON.parse(localStorage.getItem('yoyo_respostas')) || {}; } catch (e) {}
+
+        var html = '<div class="relatorio">';
+        html += '<h3>✅ Acertos e erros</h3>';
+        html += '<div class="relatorio-periodo">';
+        [[7, 'Últimos 7 dias'], [30, 'Últimos 30 dias'], [0, 'Desde o começo']].forEach(function (p) {
+            html += '<button data-periodo="' + p[0] + '" class="' + (periodoRelatorio === p[0] ? 'ativo' : '') + '">' + p[1] + '</button>';
+        });
+        html += '</div>';
+
+        var linhas = [];
+        Object.keys(dados).forEach(function (id) {
+            if (JOGOS_LIVRES.indexOf(id) !== -1) return;
+            var s = somarRespostas(dados[id], periodoRelatorio);
+            var total = s.a + s.e;
+            if (!total) return;
+            linhas.push({ id: id, nome: gameNames[id] || id, a: s.a, e: s.e, total: total, pct: Math.round(s.a * 100 / total) });
+        });
+
+        if (!linhas.length) {
+            html += '<p class="relatorio-vazio">Ainda não há respostas neste período. O relatório aparece conforme a Yoyo joga. Tudo fica guardado só neste aparelho.</p></div>';
+            return html;
+        }
+
+        var MINIMO = 5;
+        var reforcar = linhas.filter(function (l) { return l.total >= MINIMO && l.pct < 75; })
+            .sort(function (x, y) { return x.pct - y.pct; });
+        var bem = linhas.filter(function (l) { return l.total >= MINIMO && l.pct >= 90; })
+            .sort(function (x, y) { return y.pct - x.pct || y.total - x.total; });
+
+        function lista(titulo, classe, itens, vazio) {
+            var h = '<div class="relatorio-bloco ' + classe + '"><h4>' + titulo + '</h4>';
+            if (!itens.length) return h + '<p>' + vazio + '</p></div>';
+            h += '<ul>';
+            itens.slice(0, 5).forEach(function (l) {
+                h += '<li><strong>' + l.nome + '</strong>: acertou ' + l.pct + '% (' + l.e + ' erro' + (l.e === 1 ? '' : 's') + ' em ' + l.total + ')</li>';
+            });
+            return h + '</ul></div>';
+        }
+        html += lista('💪 Para reforçar', 'reforcar', reforcar, 'Nenhum jogo com muitos erros. 🎉');
+        html += lista('🌟 Vai muito bem', 'bem', bem, 'Ainda poucas respostas para dizer.');
+
+        html += '<h4>Todos os jogos</h4>';
+        linhas.sort(function (x, y) { return x.pct - y.pct; }).forEach(function (l) {
+            html += '<div class="relatorio-linha"><div class="relatorio-nome"><span>' + l.nome + '</span><span>' + l.a + ' ✔ · ' + l.e + ' ✘</span></div>';
+            html += '<div class="relatorio-barra"><div class="certo" style="width:' + l.pct + '%"></div><div class="errado" style="width:' + (100 - l.pct) + '%"></div></div></div>';
+        });
+        html += '<p class="relatorio-nota">"Para reforçar" mostra jogos com 5 respostas ou mais e menos de 75% de acertos. Os dados ficam só neste aparelho; nada é enviado pela internet.</p>';
+        html += '<button id="admin-zerar-relatorio" class="relatorio-zerar">🗑️ Zerar relatório</button>';
+        return html + '</div>';
     }
 
     // Sem teclado (tablet/celular): segurar o dedo 3 segundos no titulo abre o painel
