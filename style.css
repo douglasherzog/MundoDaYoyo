@@ -3025,3 +3025,22 @@ html.em-pausa, html.em-pausa body { overflow: hidden; }
     .desenho-cores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; justify-items: center; }
     .desenho-papel { flex: 1 1 auto; margin: 0; max-width: min(900px, calc((100vh - 330px) * 1.406)); }
 }
+
+/* ===== Repete o Som ===== */
+.som-aviso { text-align: center; font-size: 1.6rem; font-weight: 800; color: #6c5ce7; margin: 6px 0; }
+.som-aviso.sua-vez { color: #00b894; animation: somPulsa 1s ease-in-out infinite; }
+@keyframes somPulsa { 50% { transform: scale(1.08); } }
+.som-tabuleiro { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; max-width: min(560px, calc(100vh - 380px)); margin: 10px auto; }
+.som-botao { aspect-ratio: 1; border: none; border-radius: 32px; background: var(--cor); opacity: .8; box-shadow: 0 8px 0 rgba(0,0,0,.18); cursor: pointer; font-size: 4.5rem; transition: transform .1s, opacity .1s, box-shadow .1s, filter .1s; touch-action: manipulation; padding: 0; }
+.som-botao span { display: inline-block; transition: transform .15s; }
+.som-botao.aceso { opacity: 1; transform: translateY(4px) scale(1.04); box-shadow: 0 0 0 8px #fff, 0 0 30px 10px var(--cor); filter: brightness(1.15); }
+.som-botao.aceso span { transform: scale(1.25) rotate(-8deg); }
+.som-tabuleiro.esperando .som-botao { cursor: default; }
+.som-tabuleiro.festa .som-botao { animation: somPulsa .6s ease-in-out infinite; opacity: 1; }
+.som-tabuleiro.festa .som-botao:nth-child(2) { animation-delay: .15s; }
+.som-tabuleiro.festa .som-botao:nth-child(3) { animation-delay: .3s; }
+.som-tabuleiro.festa .som-botao:nth-child(4) { animation-delay: .45s; }
+@media (max-width: 560px) {
+    .som-tabuleiro { gap: 14px; max-width: 360px; }
+    .som-botao { font-size: 3.4rem; border-radius: 24px; }
+}

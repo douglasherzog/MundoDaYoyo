@@ -275,7 +275,7 @@
             'meu-amigo-jesus': 'Meu Amigo Jesus', 'pescar': 'Pescaria',
             'vestir': 'Vestir Boneco', 'domino': 'Dominó', 'formar-numeros': 'Formar Números',
             'sombra': 'Qual é a sombra?', 'quebra': 'Quebra-cabeça', 'piano': 'Piano dos bichos',
-            'joaninha': 'Joaninha', 'basquete': 'Basquete'
+            'joaninha': 'Joaninha', 'basquete': 'Basquete', 'repete-som': 'Repete o Som'
         };
 
         var html = '<div style="margin-bottom:20px">';
