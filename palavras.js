@@ -112,7 +112,7 @@ function limpar() {
     atualizarSlots();
     elementos.feedback.textContent = '';
     elementos.feedback.className = 'feedback';
-    elementos.btnNext.disabled = true;
+    if (elementos.btnNext) elementos.btnNext.disabled = true;
     elementos.image.classList.remove('celebration');
     falar('Limpo. Tente de novo');
 }

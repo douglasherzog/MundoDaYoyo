@@ -128,7 +128,10 @@ const RECEITAS = {
     'unicornio.html': () => {
         const l = Object.values(MENSAGENS).flat();
         CONQUISTAS.forEach(c => l.push(`🏆 Nova conquista: ${c.emoji} ${c.nome}!`, c.nome + '! ' + c.desc, c.nome));
-        l.push('Hehe! 💖', 'Te amo! 🥰', 'Gostoso! 💕', 'Mais! 💗', `Agora meu nome é ${estado.nome}! Que lindo!`);
+        l.push('Hehe! 💖', 'Te amo! 🥰', 'Gostoso! 💕', 'Mais! 💗', `Agora meu nome é ${estado.nome}! Que lindo!`, 'Acordar', 'Dormir');
+        // boasVindas(): saudacao + complemento
+        ['Bom dia, Yoyo!', 'Boa tarde, Yoyo!', 'Boa noite, Yoyo!'].forEach(a =>
+            [' Estou doentinha!', ' Hora de dormir!', ' Estou com fome!', ' Te amo!'].forEach(b => l.push(a + b)));
         return l;
     }
 };
