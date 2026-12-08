@@ -41,7 +41,7 @@ let pontos = 0;
 let wrongCount = 0;
 
 function carregarRodada() {
-    if (round >= 10) { vitória(); return; }
+    if (round >= RODADAS) { vitória(); return; }
     round++;
     var idx = ordem[(round - 1) % ordem.length];
     perguntaAtual = perguntas[idx];
@@ -56,7 +56,7 @@ function carregarRodada() {
     elementos.hint.textContent = perguntaAtual.pergunta;
 
     var bar = document.getElementById('progress-bar');
-    if (bar) { bar.style.width = (round / 10 * 100) + '%'; bar.textContent = round + ' / 10'; }
+    if (bar) { bar.style.width = (round / RODADAS * 100) + '%'; bar.textContent = round + ' / ' + RODADAS; }
 
     var opcoes = embaralhar(perguntaAtual.opcoes);
     elementos.opcoes.innerHTML = '';
@@ -109,7 +109,7 @@ function vitória() {
     elementos.feedback.className = 'feedback success';
     elementos.cena.textContent = '';
     var bar = document.getElementById('progress-bar');
-    if (bar) { bar.style.width = '100%'; bar.textContent = '10 / 10 '; }
+    if (bar) { bar.style.width = '100%'; bar.textContent = RODADAS + ' / ' + RODADAS; }
     if (typeof adicionarEstrelas === 'function') adicionarEstrelas(3);
     falar('Parabéns! Você completou o jogo!');
     var btn = document.createElement('button');

@@ -165,6 +165,7 @@
         if (acertos > 0) {
             playVictory();
             falar(`Parabéns! Você acertou ${acertos} cestas!`);
+            if (window.YoyoFigurinhas) YoyoFigurinhas.ganhar();
         } else {
             falar('Não desista, tente de novo!');
         }

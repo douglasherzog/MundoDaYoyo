@@ -10,11 +10,11 @@ const elementos = {
 let rodada = 0, pontos = 0, respostaCorreta = null;
 
 function iniciarRodada() {
-    if (rodada >= 10) { vitoria(); return; }
+    if (rodada >= RODADAS) { vitoria(); return; }
     rodada++;
 
     var bar = document.getElementById('progress-bar');
-    if (bar) { bar.style.width = (rodada / 10 * 100) + '%'; bar.textContent = rodada + ' / 10'; }
+    if (bar) { bar.style.width = (rodada / RODADAS * 100) + '%'; bar.textContent = rodada + ' / ' + RODADAS; }
 
     var iguais = Math.random() > 0.5;
     var emojisEscolhidos = embaralhar(emojis.slice()).slice(0, 2);
@@ -66,7 +66,7 @@ function vitoria() {
     elementos.options.innerHTML = '';
     elementos.par.innerHTML = '<div style="font-size:4rem"> Parabéns!</div>';
     var bar = document.getElementById('progress-bar');
-    if (bar) { bar.style.width = '100%'; bar.textContent = '10 / 10 '; }
+    if (bar) { bar.style.width = '100%'; bar.textContent = RODADAS + ' / ' + RODADAS; }
     if (typeof adicionarEstrelas === 'function') adicionarEstrelas(3);
     falar('Parabéns! Você completou o jogo!');
 }

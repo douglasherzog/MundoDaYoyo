@@ -655,6 +655,7 @@ function finalizarFase() {
     celebTitle.textContent = 'Você vestiu para ' + ocasiaoAtual.nome + '! ' + ocasiaoAtual.emoji;
     celebration.style.display = 'flex';
     falar('Parabéns! Você vestiu a boneca para ' + ocasiaoAtual.nome + '!');
+    if (window.YoyoFigurinhas) YoyoFigurinhas.ganhar();
     if (typeof playSuccess === 'function') playSuccess();
     if (typeof adicionarEstrelas === 'function') adicionarEstrelas(3);
     atualizarEstrelas();

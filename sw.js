@@ -1,10 +1,12 @@
-const CACHE_NAME = 'mundo-yoyo-v14';
+const CACHE_NAME = 'mundo-yoyo-v15';
 const ASSETS = [
     './',
     './index.html',
     './style.css',
     './stars.js',
     './tts.js',
+    './modo.js',
+    './figurinhas.js',
     './sounds.js',
     './yoyo-mascot.js',
     './transitions.js',

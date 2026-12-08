@@ -21,7 +21,7 @@ const elementos = {
 let round = 0, pontos = 0, palavraAtual = null, silabasSelecionadas = [], concluido = false, wrongCount = 0;
 
 function carregarPalavra() {
-    if (round >= 10) { vitoria(); return; }
+    if (round >= RODADAS) { vitoria(); return; }
     round++;
     palavraAtual = palavrasMagicas[Math.floor(Math.random() * palavrasMagicas.length)];
     silabasSelecionadas = [];
@@ -33,7 +33,7 @@ function carregarPalavra() {
     elementos.feedback.className = 'feedback';
 
     var bar = document.getElementById('progress-bar');
-    if (bar) { bar.style.width = (round / 10 * 100) + '%'; bar.textContent = round + ' / 10'; }
+    if (bar) { bar.style.width = (round / RODADAS * 100) + '%'; bar.textContent = round + ' / ' + RODADAS; }
 
     elementos.targetSlots.innerHTML = '';
     for (var i = 0; i < palavraAtual.silabas.length; i++) {
@@ -102,7 +102,7 @@ function vitoria() {
     elementos.feedback.innerHTML = '<div style="font-size:2rem"> Você completou o jogo mágico!</div>';
     elementos.feedback.className = 'feedback success';
     var bar = document.getElementById('progress-bar');
-    if (bar) { bar.style.width = '100%'; bar.textContent = '10 / 10 '; }
+    if (bar) { bar.style.width = '100%'; bar.textContent = RODADAS + ' / ' + RODADAS; }
     if (typeof adicionarEstrelas === 'function') adicionarEstrelas(3);
     falar('Parabéns! Você completou o jogo mágico!');
     var btn = document.createElement('button');

@@ -265,6 +265,7 @@ function finalizarRodada() {
     jogando = false;
     mostrarFeedback('🎉 Você encaixou todas as peças! 🎉', 'success');
     falar('Parabéns! Você encaixou todas as peças!');
+    if (window.YoyoFigurinhas) YoyoFigurinhas.ganhar();
     criarConfete();
 
     setTimeout(() => {

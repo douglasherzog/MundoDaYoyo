@@ -678,6 +678,7 @@ function avancarFase() {
     } else {
         const msg = 'Parabéns, Yoyo! Você completou a jornada de Jesus! Ele nasceu, ensinou, amou, morreu por nós e ressuscitou. Jesus vive e é seu amigo para sempre! ✨🌅';
         falar(msg);
+        if (window.YoyoFigurinhas) YoyoFigurinhas.ganhar();
         document.getElementById('speech-bubble').textContent = msg;
         document.getElementById('phase-buttons').innerHTML = `
             <button class="big-action-btn" onclick="location.reload()">

@@ -284,6 +284,7 @@
             if (venceu) {
                 sucesso();
                 falar('Parabéns! Você ajudou a joaninha!');
+                if (window.YoyoFigurinhas) YoyoFigurinhas.ganhar();
                 mostrarMensagem('🌸 Parabéns!', 2500);
             } else {
                 falar('Fim de jogo! Tente de novo!');
@@ -391,6 +392,7 @@
                 ajustarPontos(7);
                 sucesso();
                 falar('Uau! A joaninha ficou linda!');
+                if (window.YoyoFigurinhas) YoyoFigurinhas.ganhar();
                 mostrarMensagem('🎨 Linda!', 2500);
             } else {
                 ajustarPontos(this.spots.filter(s => s.cor !== null).length);
@@ -540,6 +542,7 @@
             ajustarPontos(1);
             sucesso();
             falar('Chegou na flor!');
+            if (window.YoyoFigurinhas) YoyoFigurinhas.ganhar();
             mostrarMensagem('🌸 Chegou!', 2500);
         },
         update(dt) {},
@@ -651,6 +654,7 @@
             this.terminado = true;
             sucesso();
             falar('Você tocou todas! Linda música!');
+            if (window.YoyoFigurinhas) YoyoFigurinhas.ganhar();
             mostrarMensagem('🎵 Que música!', 2500);
         },
         update(dt) {},
@@ -742,6 +746,7 @@
             this.terminado = true;
             sucesso();
             falar('Você achou a joaninha todas as vezes!');
+            if (window.YoyoFigurinhas) YoyoFigurinhas.ganhar();
             mostrarMensagem('🐞 Você achou!', 2500);
         },
         update(dt) {},

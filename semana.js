@@ -313,6 +313,7 @@ function atualizarBotoes(fase) {
         `;
         btn.addEventListener('click', () => {
             falar('Segunda-feira acabou! Você foi muito boa!');
+            if (window.YoyoFigurinhas) YoyoFigurinhas.ganhar();
             desbloquearMedalha('escolinha');
             // Aqui futuramente avança para terça
             alert('🌟 Segunda-feira terminada! Em breve teremos terça-feira!');

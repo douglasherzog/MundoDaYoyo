@@ -16,7 +16,7 @@ function numeroPorExtenso(numero) {
 let round = 0, pontos = 0, numeroAtual = 0, concluido = false, wrongCount = 0;
 
 function carregarRodada() {
-    if (round >= 10) { vitoria(); return; }
+    if (round >= RODADAS) { vitoria(); return; }
     round++;
     numeroAtual = Math.floor(Math.random() * 9) + 1;
     concluido = false;
@@ -26,7 +26,7 @@ function carregarRodada() {
     elementos.feedback.className = 'feedback';
 
     var bar = document.getElementById('progress-bar');
-    if (bar) { bar.style.width = (round / 10 * 100) + '%'; bar.textContent = round + ' / 10'; }
+    if (bar) { bar.style.width = (round / RODADAS * 100) + '%'; bar.textContent = round + ' / ' + RODADAS; }
 
     var objeto = objetosDisponiveis[Math.floor(Math.random() * objetosDisponiveis.length)];
     elementos.objects.innerHTML = '';
@@ -95,7 +95,7 @@ function vitoria() {
     elementos.feedback.className = 'feedback success';
     elementos.objects.innerHTML = '';
     var bar = document.getElementById('progress-bar');
-    if (bar) { bar.style.width = '100%'; bar.textContent = '10 / 10 '; }
+    if (bar) { bar.style.width = '100%'; bar.textContent = RODADAS + ' / ' + RODADAS; }
     if (typeof adicionarEstrelas === 'function') adicionarEstrelas(3);
     falar('Parabéns! Você completou o jogo!');
     var btn = document.createElement('button');
