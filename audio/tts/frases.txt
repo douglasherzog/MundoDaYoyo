@@ -288,6 +288,8 @@ Agora vamos vestir o tronco!
 água
 Água
 Águas
+Ahhh Estou com sono, Yoyo... Hora de dormir!
+Ahhh Que soninho...
 Ainda não é hora!
 Álbum Completo! Completou o álbum inteiro!
 Alegria
@@ -1552,11 +1554,15 @@ Hmmm, que bom!
 Hoje a Yoyo vai brincar no parque!
 Hoje a Yoyo vai brincar no parque! Como a Yoyo se sente?
 Hoje é o aniversário do ursinho Bento!
+Hora da janta!
 Hora da pausa! Vamos descansar os olhinhos, beber água e espreguiçar.
 Hora de descansar e dormir bem.
 Hora de dormir!
+Hora do almoço!
+Hora do banho!
 Hora do banho! Fica cheirosa!
 Hora do café da manhã! Comida boa!
+Hora do café!
 HOSANA
 Hosana! Hosana!
 HOSANA! Você ganhou!
