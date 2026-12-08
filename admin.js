@@ -21,7 +21,7 @@
                         <span id="admin-volume-value">70%</span>
                     </div>
                     <div class="admin-buttons">
-                        <button id="admin-sair" class="admin-btn admin-sair">🚪 Fechar Mundo da Yoyo</button>
+                        <button id="admin-sair" class="admin-btn admin-sair">🚪 Sair para o Linux</button>
                         <button id="admin-terminal" class="admin-btn admin-terminal">🖥️ Terminal</button>
                         <button id="admin-reboot" class="admin-btn admin-reboot">🔄 Reiniciar</button>
                         <button id="admin-shutdown" class="admin-btn admin-shutdown">⏻ Desligar</button>
@@ -62,7 +62,8 @@
         });
 
         painel.querySelector("#admin-sair").addEventListener("click", () => {
-            if (!confirm("Fechar o Mundo da Yoyo e voltar para o Linux Mint?")) return;
+            if (!confirm("Abrir a tela do Linux para sair ou trocar de usuário?")) return;
+            esconderPainel();
             fetch(ADMIN_URL + "/fechar", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
@@ -70,7 +71,7 @@
             }).then((resp) => {
                 if (!resp.ok) throw new Error("rota nao existe");
             }).catch(() => {
-                alert("O notebook ainda não tem o botão novo. No Terminal, rode o atualizador (veja os-setup/instalar-fechar-yoyo.sh).");
+                alert("O painel dos pais não está instalado neste computador (veja os-setup/instalar-painel-dos-pais.sh). Use Ctrl+Alt+S.");
             });
         });
 

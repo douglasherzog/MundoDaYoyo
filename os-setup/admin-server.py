@@ -13,6 +13,27 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 HOST = "127.0.0.1"
 PORT = 8765
+USUARIO_CRIANCA = "yoyo"
+
+# So o Mundo da Yoyo pode mandar comandos (outro site aberto no Chrome nao pode desligar o notebook)
+ORIGENS_PERMITIDAS = ("https://douglasherzog.github.io", "http://localhost", "http://127.0.0.1", "null")
+
+
+def origem_permitida(origem):
+    if not origem:
+        return True  # chamada local sem navegador (ex.: curl no proprio notebook)
+    return any(origem == o or origem.startswith(o + ":") for o in ORIGENS_PERMITIDAS)
+
+
+def na_sessao_da_crianca(comando):
+    """Roda um comando dentro da sessao grafica da Yoyo (tela, som)."""
+    try:
+        uid = subprocess.run(["id", "-u", USUARIO_CRIANCA], capture_output=True, text=True).stdout.strip()
+    except Exception:
+        uid = ""
+    uid = uid or "1001"
+    return (f"sudo -u {USUARIO_CRIANCA} env DISPLAY=:0 XAUTHORITY=/home/{USUARIO_CRIANCA}/.Xauthority "
+            f"XDG_RUNTIME_DIR=/run/user/{uid} DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/{uid}/bus {comando}")
 
 
 def executar(comando):
@@ -48,6 +69,9 @@ class AdminHandler(BaseHTTPRequestHandler):
         self._responder(200, {})
 
     def do_POST(self):
+        if not origem_permitida(self.headers.get("Origin")):
+            self._responder(403, {"status": "erro", "mensagem": "origem nao permitida"})
+            return
         if self.path not in ["/shutdown", "/reboot", "/volume", "/terminal", "/fechar"]:
             self._responder(404, {"status": "erro", "mensagem": "rota nao encontrada"})
             return
@@ -61,17 +85,21 @@ class AdminHandler(BaseHTTPRequestHandler):
             dados = {}
 
         if self.path == "/shutdown":
-            resposta = executar("poweroff")
+            resposta = executar("systemctl poweroff")
         elif self.path == "/reboot":
-            resposta = executar("reboot")
+            resposta = executar("systemctl reboot")
         elif self.path == "/volume":
-            nivel = dados.get("nivel", 70)
-            resposta = executar(f"pactl set-sink-volume @DEFAULT_SINK@ {nivel}%")
+            try:
+                nivel = max(0, min(100, int(dados.get("nivel", 70))))
+            except (TypeError, ValueError):
+                nivel = 70
+            resposta = executar(na_sessao_da_crianca(f"pactl set-sink-volume @DEFAULT_SINK@ {nivel}%"))
         elif self.path == "/fechar":
-            # Fecha so o navegador do Mundo da Yoyo (perfil chromium-yoyo) e volta para a area de trabalho
-            resposta = executar("pkill -f '[c]hromium-yoyo' || pkill -f -- '[-]-kiosk --app=' || true")
+            # Abre a tela do Mint para sair ou trocar de usuario (a mesma do Ctrl+Alt+S).
+            resposta = executar("(" + na_sessao_da_crianca("xfce4-session-logout") + " >/dev/null 2>&1 &)")
         elif self.path == "/terminal":
-            resposta = executar("DISPLAY=:0 XAUTHORITY=/home/yoyo/.Xauthority xterm &")
+            # Terminal na conta da Yoyo (sem poderes de administrador)
+            resposta = executar("(" + na_sessao_da_crianca("xfce4-terminal || " + na_sessao_da_crianca("xterm")) + " >/dev/null 2>&1 &)")
 
         self._responder(200, resposta)
 
