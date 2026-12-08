@@ -2921,3 +2921,21 @@ body.modo-4-anos [data-dificil] { display: none !important; }
 .admin-offline-barra div { height: 100%; width: 0; background: linear-gradient(90deg, #6c5ce7, #2ecc71); transition: width .4s ease; }
 .admin-offline-btn { align-self: flex-start; padding: 8px 14px; font-size: 0.95rem; background: #6c5ce7; color: #fff; }
 .admin-offline-btn:disabled { opacity: .5; }
+
+/* ===== Histórias ===== */
+.historia-palco[hidden] { display: none; }
+.historia-titulo { text-align: center; margin-top: 10px; }
+.historia-cena { text-align: center; font-size: 6rem; line-height: 1.2; margin: 10px 0; letter-spacing: 4px; }
+.historia-cena.entrando { animation: historiaEntra .6s ease-out; }
+@keyframes historiaEntra { from { opacity: 0; transform: scale(.7) translateY(20px); } to { opacity: 1; transform: none; } }
+.historia-texto { background: #fff; border-radius: 20px; padding: 16px 20px; font-size: 1.5rem; line-height: 1.5; text-align: center; color: #444; box-shadow: inset 0 0 0 3px #f1ecff; }
+.historia-texto[hidden] { display: none; }
+.historia-texto.lendo { background: #FFF6C7; color: #222; }
+.historia-pontos { display: flex; justify-content: center; gap: 8px; margin: 12px 0 4px; }
+.historia-pontos span { width: 14px; height: 14px; border-radius: 50%; background: #e0dcf5; }
+.historia-pontos span.lida { background: #a29bfe; }
+.historia-pontos span.atual { background: #e84393; transform: scale(1.3); }
+@media (max-width: 560px) {
+    .historia-cena { font-size: 4.4rem; }
+    .historia-texto { font-size: 1.2rem; }
+}

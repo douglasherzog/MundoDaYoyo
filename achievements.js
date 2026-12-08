@@ -10,6 +10,7 @@
     // desc = o que ela fez (quando já ganhou); meta = o que falta fazer (quando ainda não ganhou)
     function figurinhasTenho() { return window.YoyoFigurinhas ? YoyoFigurinhas.quantas() : 0; }
     function figurinhasTotal() { return window.YoyoFigurinhas ? YoyoFigurinhas.lista.length : 48; }
+    function historiasLidas() { try { return (JSON.parse(localStorage.getItem('yoyo_historias_lidas')) || []).length; } catch (e) { return 0; } }
     function cantigasFeitas() { try { return (JSON.parse(localStorage.getItem('yoyo_cantigas_feitas')) || []).length; } catch (e) { return 0; } }
     var BADGES = [
         { id: 'first_star', icon: '⭐', name: 'Primeira Estrela', desc: 'Ganhou sua primeira estrela!', meta: 'Ganhe sua primeira estrela.', condition: function (s) { return s.totalStars >= 1; } },
@@ -31,7 +32,8 @@
         { id: 'album12', icon: '📗', name: 'Primeiras Figurinhas', desc: 'Juntou 12 figurinhas!', meta: 'Junte 12 figurinhas no álbum.', condition: function () { return figurinhasTenho() >= 12; } },
         { id: 'album24', icon: '📘', name: 'Meio Álbum', desc: 'Juntou 24 figurinhas!', meta: 'Junte 24 figurinhas no álbum.', condition: function () { return figurinhasTenho() >= 24; } },
         { id: 'album_full', icon: '📚', name: 'Álbum Completo', desc: 'Completou o álbum inteiro!', meta: 'Complete o álbum inteiro.', condition: function () { return figurinhasTenho() >= figurinhasTotal(); } },
-        { id: 'cantigas', icon: '🎶', name: 'Cantora', desc: 'Completou todas as cantigas!', meta: 'Complete as 6 cantigas.', condition: function () { return cantigasFeitas() >= 6; } }
+        { id: 'cantigas', icon: '🎶', name: 'Cantora', desc: 'Completou todas as cantigas!', meta: 'Complete as 6 cantigas.', condition: function () { return cantigasFeitas() >= 6; } },
+        { id: 'historias', icon: '📖', name: 'Ouvinte de Histórias', desc: 'Ouviu todas as histórias!', meta: 'Ouça as 5 histórias até o fim.', condition: function () { return historiasLidas() >= 5; } }
     ];
 
     /* ===== COLLECTIBLES (unicorn accessories) ===== */

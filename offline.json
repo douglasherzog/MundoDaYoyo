@@ -1,5 +1,5 @@
 {
- "versao": "698dc6451c14",
+ "versao": "1bf689d1d70a",
  "arquivos": [
   "./",
   "./achievements.js",
@@ -42,6 +42,8 @@
   "./frutas.html",
   "./frutas.js",
   "./game-engine.js",
+  "./historias.html",
+  "./historias.js",
   "./icon.svg",
   "./index.html",
   "./joaninha.html",

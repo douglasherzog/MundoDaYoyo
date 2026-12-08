@@ -141,13 +141,18 @@ a borboleta
 a casa
 A casa é grande
 a chave
+A chuva dá água para as plantas e para as flores.
+A coelha trouxe um presente embrulhado com laço.
 a coroa
 a coruja
+A coruja teve uma ideia: vamos pedir ajuda ao balão!
 A dona aranha subiu pela parede.
 A dona aranha subiu pela... qual palavra vem agora?
 A dona... qual palavra vem agora?
 a estrela
 A estrela brilhante é maior!
+A estrelinha estava triste. Ela queria voltar para casa, lá no céu.
+A estrelinha subiu no balão, bem alto, até as nuvens.
 A flor é bonita
 A florzinha é menor!
 a foca
@@ -242,6 +247,9 @@ a tartaruga
 a tesoura
 a vaca
 A vovó cozinha
+A Yoyo ajudou a fazer um bolo de morango.
+A Yoyo esperou, esperou... e um broto verde apareceu!
+A Yoyo ganhou uma sementinha bem pequenininha.
 a zebra
 abacaxi
 abelha
@@ -265,6 +273,7 @@ Agora complete a cantiga!
 Agora eu vejo!
 Agora meu nome é Estrelinha! Que lindo!
 Agora o que vem depois!
+Agora responda as perguntas!
 Agora vamos vestir o tronco!
 água
 Água
@@ -558,6 +567,7 @@ cheio
 Chifre Estelar!
 chinelo
 chocolate
+Choveu muitos dias e a água cobriu tudo. Mas a arca boiava.
 chulé
 chuva
 cinco
@@ -597,6 +607,7 @@ come
 comida
 Comida
 Comida, Yoyo!
+Como a estrelinha voltou para o céu?
 Como pode o peixe vivo
 Como pode o... qual palavra vem agora?
 Como poderei viver,
@@ -634,6 +645,8 @@ dado
 dê
 De novo escovar os dentes! Dentes brilhando!
 De quem é essa sombra?
+De quem era o aniversário?
+De repente, uma estrelinha caiu do céu, bem no jardim!
 DENTES
 Dentes 3 vezes!
 Dentes brilhando!
@@ -642,6 +655,8 @@ Dentes limpos!
 DENTES LIMPOS! Você ganhou!
 DENTES! Dentes 3 vezes!
 Deserto
+Deus colocou um arco-íris no céu, como uma promessa de amor.
+Deus pediu a Noé: construa um barco bem grande, uma arca!
 devagar
 dez
 Dez Estrelas! Juntou 10 estrelas!
@@ -894,6 +909,7 @@ e vinte e três
 e vinte e um
 Eba! Cresci!
 êfe
+Ela plantou a sementinha num vaso com terra.
 êle
 Ele mora lá na lagoa,
 Ele mora lá na... qual palavra vem agora?
@@ -904,12 +920,19 @@ Encaixa a peça com o mesmo animal!
 Encaixa a peça que está brilhando!
 êne
 envergonhada
+Era uma noite bonita. A Yoyo olhava o céu pela janela.
+Era uma vez: A estrelinha perdida!
+Era uma vez: A sementinha!
+Era uma vez: Noé e a arca!
+Era uma vez: O aniversário do ursinho!
+Era uma vez: O patinho e a chuva!
 êrre
 es
 Escolha o que colocar na cabeça!
 Escolha os calçados!
 Escolha um acessório!
 Escolha uma cantiga!
+Escolha uma história!
 Escolha:
 Escolha: comida ou Bíblia?
 ESCOLINHA
@@ -1505,6 +1528,7 @@ Hmm, vestido vermelho não é o melhor para Piscina no Clube. Tente os que estã
 Hmm, vestido vermelho não é o melhor para Praia de Mar. Tente os que estão piscando!
 Hmmm, almoço!
 Hmmm, que bom!
+Hoje é o aniversário do ursinho Bento!
 Hora de dormir!
 Hora do banho! Fica cheirosa!
 Hora do café da manhã! Comida boa!
@@ -1519,10 +1543,15 @@ Imparável!! Acertou 10 sem errar!
 Ir para a Escola
 IRMA CARINHOSA
 IRMA CARINHOSA! Você ganhou!
+Isso! A coruja!
+Isso! A estrelinha!
+Isso! A pombinha!
+Isso! A sementinha!
 Isso! abacate rima com chocolate
 Isso! abacate rima com tomate
 Isso! abelha rima com orelha
 Isso! abelha rima com ovelha
+Isso! Água!
 Isso! amarelo rima com castelo
 Isso! amarelo rima com chinelo
 Isso! amarelo rima com martelo
@@ -1541,6 +1570,7 @@ Isso! balão rima com limão
 Isso! balão rima com mão
 Isso! balão rima com pão
 Isso! balão rima com violão
+Isso! Balões!
 Isso! boca rima com foca
 Isso! boca rima com pipoca
 Isso! bola começa com B
@@ -1562,6 +1592,8 @@ Isso! chuva rima com uva
 Isso! coelho rima com espelho
 Isso! coelho rima com joelho
 Isso! dado começa com D
+Isso! De balão!
+Isso! Do ursinho!
 Isso! É a baleia!
 Isso! É a banana!
 Isso! É a bicicleta!
@@ -1653,6 +1685,12 @@ Isso! martelo rima com castelo
 Isso! martelo rima com chinelo
 Isso! menino rima com pepino
 Isso! menino rima com sino
+Isso! Morango!
+Isso! Noé!
+Isso! O arco-íris!
+Isso! O girassol!
+Isso! O patinho!
+Isso! O sapo!
 Isso! orelha rima com abelha
 Isso! orelha rima com ovelha
 Isso! ovelha rima com abelha
@@ -1761,6 +1799,7 @@ K
 l
 L
 la
+Lá em cima, a estrelinha voltou a brilhar. Obrigada, amigos!
 laço
 lagarta
 lagoa
@@ -2226,6 +2265,7 @@ Nível 10!
 Nível 3!
 No deserto, o mal me ofereceu comida, mas eu escolhi obedecer a Deus!
 No terceiro dia, eu voltei! A morte não venceu! Jesus vive para sempre!
+Noé era um homem bom, que amava a Deus.
 noite
 Nova conquista: 100 !
 Nova conquista: 3 DIAS!
@@ -2255,6 +2295,7 @@ Nova conquista: Jogo Perfeito!
 Nova conquista: Meio Álbum!
 Nova conquista: Mês Inteiro!
 Nova conquista: MÊS!
+Nova conquista: Ouvinte de Histórias!
 Nova conquista: PARABÉNS!
 Nova conquista: Perfeição!
 Nova conquista: PERFEITO!
@@ -2412,8 +2453,10 @@ O
 o arco-íris
 o avião
 O bebê ri
+O Bento dividiu o bolo com todos os amigos. Que festa feliz!
 o bolo
 O bolo é bom
+O broto cresceu, cresceu, e ficou cheio de folhas.
 o cachorro
 O cão corre
 o caracol
@@ -2426,6 +2469,7 @@ o coelho
 o coração
 o elefante
 O elefante é muito maior que o ratinho!
+O elefante trouxe balões coloridos.
 o flamingo
 o foguete
 o galo
@@ -2444,16 +2488,25 @@ O ovo vira lagarta e depois borboleta!
 O pai faz carinho
 o panda
 o papagaio
+O patinho Pipo morava perto da lagoa.
 o pato
 o peixe
 o peixinho
 o pinguim
+O Pipo pulou nas poças e fez splash, splash! Que divertido!
 o pirulito
 o polvo
 o porquinho
 O prédio é bem maior que a casa!
+O que a plantinha precisa para crescer?
+O que a Yoyo plantou?
+O que apareceu no céu no final?
+O que caiu do céu?
+O que Deus colocou no céu?
+O que o elefante trouxe?
 O remédio ajudou!
 o sapo
+O sapo chegou pulando: não tenha medo, a chuva é amiga!
 O sapo não lava o pé.
 O sapo não lava o... qual palavra vem agora?
 o sol
@@ -2596,6 +2649,9 @@ ondulada
 onze
 Ordem incorreta. Tente de novo
 orelhas de gato
+Os animais entraram na arca, de dois em dois.
+Ouvinte de Histórias! Ouviu todas as histórias!
+Ouviu todas as histórias!
 p
 P
 pa
@@ -2635,6 +2691,7 @@ Para ganhar: Junte 100 estrelas.
 Para ganhar: Junte 12 figurinhas no álbum.
 Para ganhar: Junte 24 figurinhas no álbum.
 Para ganhar: Junte 50 estrelas.
+Para ganhar: Ouça as 5 histórias até o fim.
 para o meu, para o meu amor passar.
 para o meu, para o meu... qual palavra vem agora?
 PARABÉNS
@@ -2753,6 +2810,7 @@ Parabéns! Você escreveu RATO
 Parabéns! Você escreveu ROSA
 Parabéns! Você escreveu SAPO
 Parabéns! Você escreveu SOL
+Parabéns! Você ouviu a história toda!
 Parabéns! Você tocou Brilha, brilha, estrelinha!
 Parabéns! Você vestiu a boneca para Academia com a Mamãe!
 Parabéns! Você vestiu a boneca para Casa da Vovó!
@@ -2841,6 +2899,7 @@ Qual é o oposto de longe?
 Qual é o oposto de novo?
 Qual é o oposto de quente?
 Qual é o oposto de rápido?
+Qual era o sabor do bolo?
 Qual não encaixa com os outros?
 Qual palavra começa esse verso?
 Qual palavra rima com abacate?
@@ -2896,6 +2955,7 @@ Qual palavra rima com trator?
 Qual palavra rima com uva?
 Qual palavra rima com vela?
 Qual palavra rima com violão?
+Quando a chuva parou, apareceu um arco-íris lindo.
 Quantos balões você vê?
 Quantos bananas você vê?
 Quantos biscoitos você vê?
@@ -3025,6 +3085,7 @@ quê
 Que carinho bom!
 Que comidinha boa!
 Que divertido!
+Que flor nasceu no final?
 Que frutinha boa!
 Que horas são? 1 e meia
 Que horas são? 1 e quinze
@@ -3079,6 +3140,11 @@ Que linda menina! Escolha a ocasião!
 Que linda música! Você é uma artista!
 Que soninho!
 Que sorriso bonito!
+Quem ajudou o patinho?
+Quem construiu a arca?
+Quem teve a ideia de pedir ajuda?
+Quem tinha medo da chuva?
+Quem trouxe o raminho verde?
 quente
 quinhentos
 quinhentos e cinco
@@ -3518,6 +3584,8 @@ TIA TATI
 Tijolos viram casa e depois lar doce lar!
 TIO ELTON
 to
+Todo dia, a Yoyo dava água, e o sol dava calor.
+Todos cantaram parabéns e bateram palmas.
 tomate
 Toque em Jesus para mergulhar no rio!
 Toque na árvore para abaixar Zaqueu!
@@ -3670,6 +3738,8 @@ um
 um baiacu
 um caranguejo
 Um dia jogando! Volte amanhã para continuar!
+Um dia, começou a chover. O Pipo ficou com medo e se escondeu.
+Um dia, nasceu um girassol amarelo, grande e bonito!
 um golfinho
 um peixe colorido
 um peixinho
@@ -3679,6 +3749,7 @@ uma concha
 uma foca
 uma lagosta
 uma lula
+Uma pombinha voltou com um raminho verde. A chuva acabou!
 uma tartaruga
 UNICORNIO
 unicórnio
