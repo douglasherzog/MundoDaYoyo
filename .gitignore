@@ -18,3 +18,6 @@ node_modules/
 # Arquivos temporários
 *.tmp
 *.temp
+
+# Python
+__pycache__/

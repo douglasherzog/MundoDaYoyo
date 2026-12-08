@@ -40,6 +40,7 @@ class AdminHandler(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Methods", "POST, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Access-Control-Allow-Private-Network", "true")
         self.end_headers()
         self.wfile.write(json.dumps(dados).encode("utf-8"))
 
@@ -47,7 +48,7 @@ class AdminHandler(BaseHTTPRequestHandler):
         self._responder(200, {})
 
     def do_POST(self):
-        if self.path not in ["/shutdown", "/reboot", "/volume", "/terminal"]:
+        if self.path not in ["/shutdown", "/reboot", "/volume", "/terminal", "/fechar"]:
             self._responder(404, {"status": "erro", "mensagem": "rota nao encontrada"})
             return
 
@@ -66,6 +67,9 @@ class AdminHandler(BaseHTTPRequestHandler):
         elif self.path == "/volume":
             nivel = dados.get("nivel", 70)
             resposta = executar(f"pactl set-sink-volume @DEFAULT_SINK@ {nivel}%")
+        elif self.path == "/fechar":
+            # Fecha so o navegador do Mundo da Yoyo (perfil chromium-yoyo) e volta para a area de trabalho
+            resposta = executar("pkill -f '[c]hromium-yoyo' || pkill -f -- '[-]-kiosk --app=' || true")
         elif self.path == "/terminal":
             resposta = executar("DISPLAY=:0 XAUTHORITY=/home/yoyo/.Xauthority xterm &")
 

@@ -650,6 +650,14 @@ header p {
     transform: scale(1.03);
 }
 
+.admin-sair {
+    background: #7E57C2;
+}
+
+.admin-terminal {
+    background: #546E7A;
+}
+
 .admin-reboot {
     background: #FFA500;
 }
