@@ -128,6 +128,7 @@ function proximaFala() {
     tocarFala(item.original, item.limpo).finally(() => {
         falaTocando = null;
         encerrarFalaAtual = null;
+        if (item.aoTerminar) { try { item.aoTerminar(); } catch (e) { console.error(e); } }
         setTimeout(proximaFala, 200); // respiro curto entre frases
     });
 }
@@ -153,7 +154,7 @@ function falar(texto, opcoes) {
         // Nao deixa a fila crescer demais: descarta as mais antigas que ainda nao tocaram
         while (filaFalas.length >= MAX_FALAS_ESPERANDO) filaFalas.shift();
     }
-    filaFalas.push({ original, limpo });
+    filaFalas.push({ original, limpo, aoTerminar: opcoes.aoTerminar });
     proximaFala();
 }
 

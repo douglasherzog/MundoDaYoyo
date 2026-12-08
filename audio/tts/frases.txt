@@ -54,6 +54,9 @@ A casa é grande
 a chave
 a coroa
 a coruja
+A dona aranha subiu pela parede.
+A dona aranha subiu pela... qual palavra vem agora?
+A dona... qual palavra vem agora?
 a estrela
 A estrela brilhante é maior!
 A flor é bonita
@@ -161,10 +164,12 @@ acordado
 Acordar
 Acordei! Bom dia!
 agá
+Agora complete a cantiga!
 Agora eu vejo!
 Agora meu nome é Estrelinha! Que lindo!
 Agora o que vem depois!
 Agora vamos vestir o tronco!
+água
 Águas
 Ainda não é hora!
 Alegria
@@ -178,6 +183,7 @@ AMIGO
 AMIGO JESUS
 AMIGO JESUS! Você ganhou!
 AMIGO! Você ganhou!
+amor
 Amor
 AMOR
 AMOR MAIOR
@@ -202,7 +208,10 @@ Aperta PRÓXIMO para levantar da cama.
 Aperta PRÓXIMO quando brincar com o Elyah.
 Aperta PRÓXIMO quando fizer xixi.
 Aperta PRÓXIMO quando terminar a escolinha.
+aqui na minha mão.
+aqui na minha... qual palavra vem agora?
 ar
+aranha
 arco-íris
 ARCOIRIS
 ARCOIRIS. á êrre cê ó i êrre i êsse
@@ -220,6 +229,7 @@ azul! Muito bem!
 b
 B
 baixo
+balão
 baleia
 balões
 banana
@@ -272,12 +282,15 @@ Bom dia, Yoyo! Te amo!
 boné
 bonita
 borboleta
+Borboletinha está na cozinha,
+Borboletinha está na... qual palavra vem agora?
 bota marrom
 braço
 branco
 bri
 brilha
 Brilha brilha estrelinha!
+brilhante
 brilho
 Brilho
 Brinca comigo?
@@ -299,6 +312,11 @@ cachorrinhos
 cachorro
 CAFÉ
 CAFÉ! Primeiro café!
+cai na rua do sabão.
+cai na rua do... qual palavra vem agora?
+cai na... qual palavra vem agora?
+Cai, cai, balão, cai, cai, balão,
+Cai, cai,... qual palavra vem agora?
 calça bege
 calça grossa
 calça jeans
@@ -321,7 +339,6 @@ casaco
 castanho
 cavalo
 cê
-cecília
 Ceia
 CEIA
 CEIA! Você ganhou!
@@ -428,13 +445,14 @@ cento e vinte e três
 cento e vinte e um
 cereja
 Cesta!
-chá
 chapéu de cowboy
 chapéu de pirata
 Chegamos na escolinha! Divirta-se, Yoyo!
 Chegou na flor!
 cheio
 chinelo
+chocolate
+chulé
 chuva
 cinco
 cinco mil
@@ -462,12 +480,19 @@ cogumelo
 cola
 Coloque as letras em ordem alfabética
 com medo
+com pedrinhas, com pedrinhas de brilhante,
+com pedrinhas, com pedrinhas de... qual palavra vem agora?
 Com poucos pães e peixes, eu alimentei muitas pessoas!
 com raiva
+com... qual palavra vem agora?
 come
 comida
 Comida
 Comida, Yoyo!
+Como pode o peixe vivo
+Como pode o... qual palavra vem agora?
+Como poderei viver,
+companhia
 Complete a sequência de animais
 Complete a sequência de formas geométricas
 Complete a sequência de frutas
@@ -630,6 +655,7 @@ duzentos e vinte e um
 e
 E
 é
+E a dona aranha continua a subir.
 É amarela e curva
 É amarelo e azedo
 É amarelo e tem grãozinhos
@@ -753,6 +779,8 @@ e vinte e um
 Eba! Cresci!
 êfe
 êle
+Ele mora lá na lagoa,
+Ele mora lá na... qual palavra vem agora?
 elefante
 ême
 Encaixa a peça com a mesma fruta!
@@ -765,6 +793,7 @@ es
 Escolha o que colocar na cabeça!
 Escolha os calçados!
 Escolha um acessório!
+Escolha uma cantiga!
 Escolha:
 Escolha: comida ou Bíblia?
 ESCOLINHA
@@ -833,6 +862,7 @@ Eu curei um cego com amor! Jesus cuida de todos!
 Eu ensinei no monte: felizes são os que amam a Deus e aos outros!
 Eu escolho Deus!
 Eu lembro de você, Jesus!
+eu mandava, eu mandava ladrilhar,
 Eu partilhei pão e vinho com meus amigos. Eles devem lembrar de mim sempre!
 Eu sofri muito, mas foi porque amo muito você, Yoyo. O amor de Jesus é maior que tudo!
 Eu sou feliz com Jesus!
@@ -854,6 +884,8 @@ Faz miau
 Faz muuu
 Faz piu piu
 Faz quack
+fazendo chocolate para a madrinha.
+fazendo... qual palavra vem agora?
 FE
 FE! Você ganhou!
 feliz
@@ -899,6 +931,7 @@ formas geométricas
 Forme uma palavra
 forte
 fraco
+fria
 frio
 frutas
 Frutas
@@ -1343,12 +1376,48 @@ I
 Ir para a Escola
 IRMA CARINHOSA
 IRMA CARINHOSA! Você ganhou!
+Isso! abacate rima com chocolate
+Isso! abacate rima com tomate
+Isso! abelha rima com orelha
+Isso! abelha rima com ovelha
+Isso! amarelo rima com castelo
+Isso! amarelo rima com chinelo
+Isso! amarelo rima com martelo
+Isso! anzol rima com caracol
+Isso! anzol rima com sol
 Isso! avião começa com A
+Isso! avião rima com balão
+Isso! avião rima com leão
+Isso! avião rima com limão
+Isso! avião rima com mão
+Isso! avião rima com pão
+Isso! avião rima com violão
+Isso! balão rima com avião
+Isso! balão rima com leão
+Isso! balão rima com limão
+Isso! balão rima com mão
+Isso! balão rima com pão
+Isso! balão rima com violão
+Isso! boca rima com foca
+Isso! boca rima com pipoca
 Isso! bola começa com B
-Isso! bola rima com cola
-Isso! cão rima com mão
+Isso! bota rima com gota
+Isso! caracol rima com anzol
+Isso! caracol rima com sol
 Isso! casa começa com C
-Isso! chá rima com pá
+Isso! castelo rima com amarelo
+Isso! castelo rima com chinelo
+Isso! castelo rima com martelo
+Isso! cenoura rima com tesoura
+Isso! chinelo rima com amarelo
+Isso! chinelo rima com castelo
+Isso! chinelo rima com martelo
+Isso! chocolate rima com abacate
+Isso! chocolate rima com tomate
+Isso! chuva rima com luva
+Isso! chuva rima com uva
+Isso! coelho rima com espelho
+Isso! coelho rima com joelho
 Isso! dado começa com D
 Isso! É a baleia!
 Isso! É a banana!
@@ -1379,6 +1448,8 @@ Isso! É o pato!
 Isso! É o violão!
 Isso! É quadrado
 Isso! É triângulo
+Isso! espelho rima com coelho
+Isso! espelho rima com joelho
 Isso! Está animada
 Isso! Está apaixonada
 Isso! Está com medo
@@ -1389,23 +1460,125 @@ Isso! Está feliz
 Isso! Está sonolenta
 Isso! Está surpresa
 Isso! Está triste
+Isso! estrela rima com janela
+Isso! estrela rima com panela
+Isso! estrela rima com vela
+Isso! flor rima com tambor
+Isso! flor rima com trator
 Isso! foca começa com F
+Isso! foca rima com boca
+Isso! foca rima com pipoca
+Isso! foguete rima com patinete
+Isso! foguete rima com sorvete
 Isso! gato começa com G
 Isso! gato rima com pato
+Isso! gato rima com prato
+Isso! gato rima com rato
+Isso! gato rima com sapato
+Isso! gota rima com bota
 Isso! helicóptero começa com H
+Isso! janela rima com estrela
+Isso! janela rima com panela
+Isso! janela rima com vela
+Isso! joelho rima com coelho
+Isso! joelho rima com espelho
+Isso! leão rima com avião
+Isso! leão rima com balão
+Isso! leão rima com limão
+Isso! leão rima com mão
+Isso! leão rima com pão
+Isso! leão rima com violão
+Isso! limão rima com avião
+Isso! limão rima com balão
+Isso! limão rima com leão
+Isso! limão rima com mão
+Isso! limão rima com pão
+Isso! limão rima com violão
 Isso! lua começa com L
+Isso! lua rima com rua
+Isso! luva rima com chuva
+Isso! luva rima com uva
 Isso! maçã começa com M
+Isso! mão rima com avião
+Isso! mão rima com balão
+Isso! mão rima com leão
+Isso! mão rima com limão
+Isso! mão rima com pão
+Isso! mão rima com violão
+Isso! martelo rima com amarelo
+Isso! martelo rima com castelo
+Isso! martelo rima com chinelo
+Isso! menino rima com pepino
+Isso! menino rima com sino
+Isso! orelha rima com abelha
+Isso! orelha rima com ovelha
+Isso! ovelha rima com abelha
+Isso! ovelha rima com orelha
+Isso! panela rima com estrela
+Isso! panela rima com janela
+Isso! panela rima com vela
+Isso! pão rima com avião
+Isso! pão rima com balão
+Isso! pão rima com leão
+Isso! pão rima com limão
 Isso! pão rima com mão
-Isso! pé rima com você
+Isso! pão rima com violão
+Isso! patinete rima com foguete
+Isso! patinete rima com sorvete
+Isso! pato rima com gato
+Isso! pato rima com prato
+Isso! pato rima com rato
+Isso! pato rima com sapato
 Isso! peixe começa com P
+Isso! pepino rima com menino
+Isso! pepino rima com sino
+Isso! pipoca rima com boca
+Isso! pipoca rima com foca
+Isso! prato rima com gato
+Isso! prato rima com pato
+Isso! prato rima com rato
+Isso! prato rima com sapato
+Isso! rato rima com gato
+Isso! rato rima com pato
+Isso! rato rima com prato
+Isso! rato rima com sapato
+Isso! rua rima com lua
 Isso! São diferentes
 Isso! São iguais
+Isso! sapato rima com gato
+Isso! sapato rima com pato
+Isso! sapato rima com prato
+Isso! sapato rima com rato
+Isso! sino rima com menino
+Isso! sino rima com pepino
 Isso! sol começa com S
-Isso! sol rima com viol
-Isso! tia rima com cecília
+Isso! sol rima com anzol
+Isso! sol rima com caracol
+Isso! sorvete rima com foguete
+Isso! sorvete rima com patinete
+Isso! tambor rima com flor
+Isso! tambor rima com trator
+Isso! tesoura rima com cenoura
+Isso! tomate rima com abacate
+Isso! tomate rima com chocolate
+Isso! trator rima com flor
+Isso! trator rima com tambor
+Isso! uva rima com chuva
+Isso! uva rima com luva
 Isso! vaca começa com V
+Isso! vela rima com estrela
+Isso! vela rima com janela
+Isso! vela rima com panela
+Isso! violão rima com avião
+Isso! violão rima com balão
+Isso! violão rima com leão
+Isso! violão rima com limão
+Isso! violão rima com mão
+Isso! violão rima com pão
 j
 J
+Já passou a chuva, o sol já vem surgindo.
+Já passou a chuva, o... qual palavra vem agora?
 JANTA
 Janta gostosa!
 jaqueta
@@ -1431,6 +1604,7 @@ L
 la
 laço
 lagarta
+lagoa
 Lanche em casa! Yoyo é carinhosa com Elyah?
 laranja
 laranja! Muito bem!
@@ -1471,6 +1645,8 @@ mão
 MÃO
 MARSHMALLOW
 MARSHMALLOW. ême á êrre êsse agá ême á êle êle ó dáblio
+Mas que chulé!
+Mas que... qual palavra vem agora?
 me
 melancia
 menina
@@ -1874,7 +2050,10 @@ n
 N
 NAO ATRASEI
 NAO ATRASEI! Você ganhou!
+Não cai não, não cai não, não cai não,
 Não desista, tente de novo!
+não lava o pé porque não quer.
+Não lava porque não quer.
 Não pegou nada. Tente de novo!
 Nascimento
 neve
@@ -2084,10 +2263,13 @@ o polvo
 O prédio é bem maior que a casa!
 O remédio ajudou!
 o sapo
+O sapo não lava o pé.
+O sapo não lava o... qual palavra vem agora?
 O sol brilha
 o sorvete
 o unicórnio
 o violão
+O... qual palavra vem agora?
 Oba! Brincar!
 Oba! Te amo!
 OBEDIENTE
@@ -2212,6 +2394,8 @@ Olha as peças que estão brilhando! Conta os pontinhos e encaixa!
 Olha as peças que estão brilhando! Encaixa a peça com a mesma fruta!
 Olha as peças que estão brilhando! Encaixa a peça com o mesmo animal!
 Olha! Estou maior!
+olho
+olho de vidro e nariz de pica-pau.
 Onde está a joaninha? Escute e toque no lugar certo!
 ondulada
 ônibus
@@ -2221,7 +2405,6 @@ orelhas de gato
 p
 P
 pa
-pá
 Pães
 pai
 PAI
@@ -2233,6 +2416,8 @@ PAPAI DOUGLAS
 Papai Douglas veio buscar Yoyo!
 papete
 Par encontrado
+para o meu, para o meu amor passar.
+para o meu, para o meu... qual palavra vem agora?
 PARABÉNS
 Parabéns pra mim!
 Parabéns, você completou todas as fases!
@@ -2328,6 +2513,7 @@ Parabéns! Você acertou 7 cestas!
 Parabéns! Você acertou 8 cestas!
 Parabéns! Você acertou 9 cestas!
 Parabéns! Você ajudou a joaninha!
+Parabéns! Você completou a cantiga!
 Parabéns! Você completou o ditado!
 Parabéns! Você completou o jogo de frases!
 Parabéns! Você completou o jogo mágico!
@@ -2357,15 +2543,18 @@ Parabéns! Você vestiu a boneca para Parque no Inverno!
 Parabéns! Você vestiu a boneca para Passeio no Shopping!
 Parabéns! Você vestiu a boneca para Piscina no Clube!
 Parabéns! Você vestiu a boneca para Praia de Mar!
+parede
 Parque no Inverno
 passarinho
 pássaro
 Passeio no Shopping
 pato
+pau
 pé
 PÉ
 pê
 pedra
+pedrinhas
 peito
 peixe
 pequena rápida
@@ -2382,6 +2571,8 @@ Pinte as bolinhas da joaninha! Escolha uma cor e toque!
 Piscina no Clube
 piu piu
 Pontinhos
+Poti, poti, perna de pau,
+Poti, poti, perna de... qual palavra vem agora?
 Praia de Mar
 Preciso de banho!
 Preciso de remédio!
@@ -2429,14 +2620,60 @@ Qual é o oposto de novo?
 Qual é o oposto de quente?
 Qual é o oposto de rápido?
 Qual não encaixa com os outros?
-Qual palavra rima com bola?
-Qual palavra rima com cão?
-Qual palavra rima com chá?
+Qual palavra começa esse verso?
+Qual palavra rima com abacate?
+Qual palavra rima com abelha?
+Qual palavra rima com amarelo?
+Qual palavra rima com anzol?
+Qual palavra rima com avião?
+Qual palavra rima com balão?
+Qual palavra rima com boca?
+Qual palavra rima com bota?
+Qual palavra rima com caracol?
+Qual palavra rima com castelo?
+Qual palavra rima com cenoura?
+Qual palavra rima com chinelo?
+Qual palavra rima com chocolate?
+Qual palavra rima com chuva?
+Qual palavra rima com coelho?
+Qual palavra rima com espelho?
+Qual palavra rima com estrela?
+Qual palavra rima com flor?
+Qual palavra rima com foca?
+Qual palavra rima com foguete?
 Qual palavra rima com gato?
+Qual palavra rima com gota?
+Qual palavra rima com janela?
+Qual palavra rima com joelho?
+Qual palavra rima com leão?
+Qual palavra rima com limão?
+Qual palavra rima com lua?
+Qual palavra rima com luva?
+Qual palavra rima com mão?
+Qual palavra rima com martelo?
+Qual palavra rima com menino?
+Qual palavra rima com orelha?
+Qual palavra rima com ovelha?
+Qual palavra rima com panela?
 Qual palavra rima com pão?
-Qual palavra rima com pé?
+Qual palavra rima com patinete?
+Qual palavra rima com pato?
+Qual palavra rima com pepino?
+Qual palavra rima com pipoca?
+Qual palavra rima com prato?
+Qual palavra rima com rato?
+Qual palavra rima com rua?
+Qual palavra rima com sapato?
+Qual palavra rima com sino?
 Qual palavra rima com sol?
-Qual palavra rima com tia?
+Qual palavra rima com sorvete?
+Qual palavra rima com tambor?
+Qual palavra rima com tesoura?
+Qual palavra rima com tomate?
+Qual palavra rima com trator?
+Qual palavra rima com uva?
+Qual palavra rima com vela?
+Qual palavra rima com violão?
 Quantos balões você vê?
 Quantos bananas você vê?
 Quantos biscoitos você vê?
@@ -2749,12 +2986,14 @@ ROSA
 rosa! Muito bem!
 roxo
 roxo! Muito bem!
+rua
 Ruge forte
 ruivo
 s
 S
 sa
 Sábado
+sabão
 saia longa
 salto
 sandália
@@ -2764,6 +3003,8 @@ sapatilha
 sapo
 SAPO
 Saúde
+Se essa rua, se essa rua fosse minha,
+Se essa... qual palavra vem agora?
 Segunda
 Segunda-feira
 Segunda-feira acabou! Você foi muito boa!
@@ -2869,6 +3110,9 @@ seiscentos e vinte e seis
 seiscentos e vinte e sete
 seiscentos e vinte e três
 seiscentos e vinte e um
+sem a tua companhia?
+sem a tua, sem a tua,
+sem a tua... qual palavra vem agora?
 sem acessório
 sem chapéu
 SEMANA
@@ -3033,6 +3277,7 @@ Tente outra palavra
 Tente outra parte do corpo
 Tente outra sílaba
 Tente outra vez
+Tente outra!
 Tente outro animal
 Tente outro horário
 Tente outro item
@@ -3042,7 +3287,6 @@ Tente outro número
 Tente outro!
 Terça
 Termine um jogo para ganhar essa figurinha!
-tia
 TIA ALINE
 TIA TATI
 Tijolos viram casa e depois lar doce lar!
@@ -3222,6 +3466,12 @@ Vamos brincar!
 Vamos caprichar para a festa!
 Vamos fazer exercício!
 Vamos nadar na piscina!
+Vamos ouvir: A dona aranha!
+Vamos ouvir: Borboletinha!
+Vamos ouvir: Cai, cai, balão!
+Vamos ouvir: O sapo não lava o pé!
+Vamos ouvir: Peixe vivo!
+Vamos ouvir: Se essa rua fosse minha!
 Vamos passear no shopping!
 Vamos pegar uma peça que encaixa!
 Vamos pescar! Clique na água para jogar o anzol!
@@ -3231,6 +3481,8 @@ Vamos vestir as pernas!
 Vamos visitar a vovó!
 vazio
 vê
+Veio a chuva forte e a derrubou.
+Veio a... qual palavra vem agora?
 velho
 vem
 verde
@@ -3248,8 +3500,9 @@ vinte e seis
 vinte e sete
 vinte e três
 vinte e um
-viol
-você
+viver fora da água fria?
+viver fora da água... qual palavra vem agora?
+viver fora da... qual palavra vem agora?
 Você achou a joaninha todas as vezes!
 Você tocou todas! Linda música!
 Voltar para os mundos
