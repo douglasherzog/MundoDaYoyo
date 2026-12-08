@@ -140,6 +140,7 @@ Achou! A joaninha estava atrás da pedra.
 Achou! A joaninha estava debaixo da folha.
 Achou! A joaninha estava dentro da flor.
 acordado
+Acordar
 Acordei! Bom dia!
 agá
 Agora eu vejo!
@@ -228,7 +229,15 @@ blusa roxa
 blusa verde
 bo
 Boa noite, Yoyo!
+Boa noite, Yoyo! Estou com fome!
+Boa noite, Yoyo! Estou doentinha!
+Boa noite, Yoyo! Hora de dormir!
 Boa noite, Yoyo! Mamãe te ama! Obedeça papai e mamãe, eles sabem o que é melhor!
+Boa noite, Yoyo! Te amo!
+Boa tarde, Yoyo! Estou com fome!
+Boa tarde, Yoyo! Estou doentinha!
+Boa tarde, Yoyo! Hora de dormir!
+Boa tarde, Yoyo! Te amo!
 boina
 bola
 BOLA
@@ -237,7 +246,11 @@ bolo
 BOLO
 bom
 Bom dia, Yoyo!
+Bom dia, Yoyo! Estou com fome!
+Bom dia, Yoyo! Estou doentinha!
 Bom dia, Yoyo! Hoje é segunda-feira. Vamos acordar!
+Bom dia, Yoyo! Hora de dormir!
+Bom dia, Yoyo! Te amo!
 boné
 bonita
 borboleta
