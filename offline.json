@@ -1,5 +1,5 @@
 {
- "versao": "a03d8605bd01",
+ "versao": "a47fe4731043",
  "arquivos": [
   "./",
   "./achievements.js",
@@ -71,6 +71,7 @@
   "./ordem.js",
   "./palavras.html",
   "./palavras.js",
+  "./pausa.js",
   "./pescar.html",
   "./pescar.js",
   "./piano.html",
@@ -79,6 +80,8 @@
   "./quebra.js",
   "./relogio.html",
   "./relogio.js",
+  "./repete-som.html",
+  "./repete-som.js",
   "./rimas.html",
   "./rimas.js",
   "./script.js",

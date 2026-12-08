@@ -288,6 +288,8 @@ Agora vamos vestir o tronco!
 água
 Água
 Águas
+Ahhh Estou com sono, Yoyo... Hora de dormir!
+Ahhh Que soninho...
 Ainda não é hora!
 Álbum Completo! Completou o álbum inteiro!
 Alegria
@@ -298,6 +300,7 @@ Almoço na mesa! Depois tem escolinha!
 alto
 Amanhece, faz sol e depois anoitece!
 amarelo
+Amarelo
 amarelo! Muito bem!
 AMIGO
 AMIGO JESUS
@@ -331,6 +334,7 @@ aqui na minha... qual palavra vem agora?
 ar
 aranha
 arco-íris
+Arco-íris
 ARCOIRIS
 ARCOIRIS. á êrre cê ó i êrre i êsse
 ARRUMAR MOCHILA
@@ -346,6 +350,8 @@ Aura Brilhante!
 Aventureira! Jogou 10 jogos diferentes!
 avião
 azul
+Azul
+Azul clarinho
 azul! Muito bem!
 b
 B
@@ -367,6 +373,7 @@ BATIZADO! Você ganhou!
 bê
 bebê
 Bebê vira criança e depois adulta!
+Bege
 Bem vinda ao fantástico mundo da Yoyo
 bermuda
 Bíblia
@@ -403,11 +410,13 @@ Bom dia, Yoyo! Te amo!
 boné
 bonita
 borboleta
+Borboleta
 Borboletinha está na cozinha,
 Borboletinha está na... qual palavra vem agora?
 bota marrom
 braço
 branco
+Branco
 brava
 bri
 brilha
@@ -455,6 +464,7 @@ Carinho, Yoyo!
 CARINHO! Primeiro carinho!
 carrinhos
 casa
+Casa
 CASA
 Casa da Vovó
 CASA. cê á êsse á
@@ -595,6 +605,7 @@ cinquenta e sete
 cinquenta e três
 cinquenta e um
 cinto
+Cinza
 círculo
 Clique na braço
 Clique na cabeça
@@ -636,6 +647,7 @@ Conta os pontinhos e encaixa onde tem o mesmo número!
 Conta os pontinhos e encaixa!
 cór
 coração
+Coração
 coroa
 Coroa Dourada!
 corre
@@ -667,6 +679,7 @@ DENTES LIMPOS
 Dentes limpos!
 DENTES LIMPOS! Você ganhou!
 DENTES! Dentes 3 vezes!
+Desenhe o que você quiser!
 Deserto
 Deus colocou um arco-íris no céu, como uma promessa de amor.
 Deus pediu a Noé: construa um barco bem grande, uma arca!
@@ -942,6 +955,7 @@ es
 Escolha o que colocar na cabeça!
 Escolha os calçados!
 Escolha um acessório!
+Escolha um desenho para colorir, ou desenhe o que quiser!
 Escolha uma cantiga!
 Escolha uma história!
 Escolha:
@@ -979,6 +993,7 @@ Escreve a palavra: pato
 Escreve a palavra: peixe
 Escreve a palavra: sapo
 Escreve a palavra: sol
+Escute os bichinhos e toque na mesma ordem!
 Essa peça não encaixa. Tenta a que está brilhando!
 Essas figuras são iguais ou diferentes?
 êsse
@@ -993,6 +1008,7 @@ Estou melhorando!
 Estou sujinha!
 Estou triste!
 estrela
+Estrela
 ESTRELA
 estrela grande
 ESTRELA. é êsse tê êrre é êle á
@@ -1015,6 +1031,7 @@ fa
 fada
 FADA
 FADA. êfe á dê á
+Falta um minutinho para a pausa.
 Fase 1! Encontre 2 pares!
 Fase 2! Encontre 3 pares!
 Fase 3! Encontre 4 pares!
@@ -1091,6 +1108,7 @@ Fim de jogo! Tente de novo!
 FIM DE SEMANA
 FIM DE SEMANA! Você ganhou!
 flor
+Flor
 flor pequena
 flores
 foca
@@ -1113,6 +1131,7 @@ Ganhou asas!
 Ganhou sua primeira estrela!
 GATA FRIDA
 gatinho
+Gatinho
 gatinhos
 gato
 GATO
@@ -1535,10 +1554,15 @@ Hmmm, que bom!
 Hoje a Yoyo vai brincar no parque!
 Hoje a Yoyo vai brincar no parque! Como a Yoyo se sente?
 Hoje é o aniversário do ursinho Bento!
+Hora da janta!
+Hora da pausa! Vamos descansar os olhinhos, beber água e espreguiçar.
 Hora de descansar e dormir bem.
 Hora de dormir!
+Hora do almoço!
+Hora do banho!
 Hora do banho! Fica cheirosa!
 Hora do café da manhã! Comida boa!
+Hora do café!
 HOSANA
 Hosana! Hosana!
 HOSANA! Você ganhou!
@@ -1816,6 +1840,7 @@ lagarta
 lagoa
 Lanche em casa! Yoyo é carinhosa com Elyah?
 laranja
+Laranja
 laranja! Muito bem!
 LAVANDERIA
 LAVANDERIA! Você ganhou!
@@ -1853,6 +1878,7 @@ MAMÃE TAMARA
 MANINHO ELYAH
 mão
 MÃO
+Marrom
 MARSHMALLOW
 MARSHMALLOW. ême á êrre êsse agá ême á êle êle ó dáblio
 Mas que chulé!
@@ -1970,6 +1996,7 @@ Muito bem! A peça encaixou!
 Muito bem! A semente vira árvore e dá frutos!
 Muito bem! ABCD
 Muito bem! acordado e dormindo são opostos
+Muito bem! Agora mais um som.
 Muito bem! alto e baixo são opostos
 Muito bem! Amanhece, faz sol e depois anoitece!
 Muito bem! BCDE
@@ -2674,6 +2701,7 @@ P
 pa
 Pães
 Página Água
+Página em branco
 Página Fazenda e jardim
 Página Magia e doces
 Página Selva
@@ -2829,6 +2857,7 @@ Parabéns! Você escreveu ROSA
 Parabéns! Você escreveu SAPO
 Parabéns! Você escreveu SOL
 Parabéns! Você ouviu a história toda!
+Parabéns! Você tem ouvido de música!
 Parabéns! Você tocou Brilha, brilha, estrelinha!
 Parabéns! Você vestiu a boneca para Academia com a Mamãe!
 Parabéns! Você vestiu a boneca para Casa da Vovó!
@@ -2842,6 +2871,8 @@ parede
 Parque no Inverno
 passarinho
 pássaro
+Passe o dedo para apagar.
+Passe o dedo para pintar.
 Passeio no Shopping
 pato
 pau
@@ -2854,6 +2885,7 @@ Pegaram o brinquedo da Yoyo sem pedir.
 Pegaram o brinquedo da Yoyo sem pedir. Como a Yoyo se sente?
 peito
 peixe
+Peixe
 pequena rápida
 pequeno
 pera
@@ -2866,6 +2898,7 @@ perto
 Pés
 Pescadores
 Pinte as bolinhas da joaninha! Escolha uma cor e toque!
+Pinte um pouquinho antes!
 Piscina no Clube
 piu piu
 Pontinhos
@@ -2876,6 +2909,7 @@ Preciso de banho!
 Preciso de remédio!
 prédio
 preto
+Preto
 PRIMA ESTHER
 Primeira Estrela! Ganhou sua primeira estrela!
 Primeiras Figurinhas! Juntou 12 figurinhas!
@@ -2884,6 +2918,7 @@ Primeiro café!
 Primeiro carinho!
 PRIMO HUMBERTO
 PRIMO ISAIAS
+Pronto! A pausa acabou. Pode voltar a brincar!
 Próximo
 pula
 Pula muito
@@ -3001,6 +3036,7 @@ quarenta e sete
 quarenta e três
 quarenta e um
 Quarta
+Quase! Escute de novo.
 quatorze
 quatro
 quatro mil
@@ -3162,6 +3198,7 @@ Que horas são? uma menos quinze
 Que legal menino! Escolha a ocasião!
 Que linda menina! Escolha a ocasião!
 Que linda música! Você é uma artista!
+Que lindo! Ficou muito bonito!
 Que soninho!
 Que sorriso bonito!
 Quem ajudou o patinho?
@@ -3296,9 +3333,11 @@ Ritmo das flores! Toque nas flores coloridas!
 ro
 roar
 rosa
+Rosa
 ROSA
 rosa! Muito bem!
 roxo
+Roxo
 roxo! Muito bem!
 rua
 Ruge forte
@@ -3563,10 +3602,13 @@ Shuuuuáááá! Cesta!
 snif
 so
 sol
+Sol
 SOL
 SOL. êsse ó êle
 Sono
+Sorvete
 Splash splash!
+Sua vez!
 Subi de nível!
 sujo
 Super feliz!
@@ -3610,6 +3652,7 @@ to
 Todo dia, a Yoyo dava água, e o sol dava calor.
 Todos cantaram parabéns e bateram palmas.
 tomate
+Toque dentro do desenho para pintar.
 Toque em Jesus para mergulhar no rio!
 Toque na árvore para abaixar Zaqueu!
 Toque na estrela para guiar os Reis Magos!
@@ -3805,6 +3848,16 @@ Vamos ouvir: Se essa rua fosse minha!
 Vamos passear no shopping!
 Vamos pegar uma peça que encaixa!
 Vamos pescar! Clique na água para jogar o anzol!
+Vamos pintar a borboleta!
+Vamos pintar a casinha!
+Vamos pintar a estrela!
+Vamos pintar a flor!
+Vamos pintar o arco-íris!
+Vamos pintar o coração!
+Vamos pintar o gatinho!
+Vamos pintar o peixinho!
+Vamos pintar o sol!
+Vamos pintar o sorvete!
 Vamos seguir Jesus!
 Vamos tocar Brilha, brilha, estrelinha! Toque na tecla que está brilhando.
 Vamos vestir as pernas!
@@ -3816,8 +3869,10 @@ Veio a... qual palavra vem agora?
 velho
 vem
 verde
+Verde
 verde! Muito bem!
 vermelho
+Vermelho
 vermelho! Muito bem!
 vestido vermelho
 vinte

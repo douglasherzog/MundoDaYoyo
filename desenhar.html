@@ -9,50 +9,46 @@
 <body class="game-page">
     <div class="container">
         <header>
-            <h1> Desenhar e Colorir</h1>
-            <p>Use os dedos para Desenhar e Colorir!</p>
+            <h1>🖍️ Desenhar e Colorir</h1>
+            <p>Pinte com o dedo ou com o baldinho!</p>
         </header>
 
-        <main class="game">
+        <main class="game desenho-jogo">
             <a href="index.html" class="btn-back">Início</a>
 
-            <div class="drawing-toolbar">
-                <div class="color-palette" id="color-palette">
-                    <button class="color-btn active" style="background: #FF0000" data-color="#FF0000" title="vermelho"></button>
-                    <button class="color-btn" style="background: #00FF00" data-color="#00FF00" title="verde"></button>
-                    <button class="color-btn" style="background: #0000FF" data-color="#0000FF" title="azul"></button>
-                    <button class="color-btn" style="background: #FFFF00" data-color="#FFFF00" title="amarelo"></button>
-                    <button class="color-btn" style="background: #FF00FF" data-color="#FF00FF" title="rosa"></button>
-                    <button class="color-btn" style="background: #FFA500" data-color="#FFA500" title="laranja"></button>
-                    <button class="color-btn" style="background: #000000" data-color="#000000" title="preto"></button>
-                    <button class="color-btn" style="background: #FFFFFF; border: 2px solid #CCC" data-color="#FFFFFF" title="branco"></button>
-                </div>
+            <div class="desenho-figuras" id="desenho-figuras"></div>
 
-                <div class="brush-sizes">
-                    <button class="brush-btn" data-size="5">Fino</button>
-                    <button class="brush-btn active" data-size="12">Médio</button>
-                    <button class="brush-btn" data-size="25">Grosso</button>
-                </div>
-
-                <div class="templates">
-                    <button class="template-btn" data-template="blank">Página em branco</button>
-                    <button class="template-btn" data-template="heart">Coração</button>
-                    <button class="template-btn" data-template="star">Estrela</button>
-                    <button class="template-btn" data-template="flower">Flor</button>
-                    <button class="template-btn" data-template="house">Casa</button>
-                    <button class="template-btn" data-template="sun">Sol</button>
-                </div>
+            <div class="desenho-mesa">
+            <div class="desenho-lado">
+            <div class="desenho-ferramentas">
+                <button class="desenho-ferramenta ativa" data-ferramenta="pincel" title="Pincel">🖌️<span>Pincel</span></button>
+                <button class="desenho-ferramenta" data-ferramenta="balde" title="Balde">🪣<span>Balde</span></button>
+                <button class="desenho-ferramenta" data-ferramenta="borracha" title="Borracha">🧽<span>Borracha</span></button>
+                <span class="desenho-sep"></span>
+                <button class="desenho-tamanho" data-tamanho="8" title="Fino"><i style="width:8px;height:8px"></i></button>
+                <button class="desenho-tamanho ativa" data-tamanho="18" title="Médio"><i style="width:16px;height:16px"></i></button>
+                <button class="desenho-tamanho" data-tamanho="36" title="Grosso"><i style="width:26px;height:26px"></i></button>
+                <span class="desenho-sep"></span>
+                <button class="desenho-acao" id="btn-desfazer" title="Desfazer">↩️<span>Voltar</span></button>
             </div>
 
-            <div class="canvas-area">
-                <canvas id="drawing-canvas" width="700" height="500"></canvas>
+            <div class="desenho-cores" id="desenho-cores"></div>
             </div>
 
-            <div class="feedback" id="feedback"></div>
+            <div class="desenho-papel" id="desenho-papel">
+                <canvas id="desenho-tinta" width="900" height="640"></canvas>
+                <canvas id="desenho-linhas" width="900" height="640"></canvas>
+            </div>
+            </div>
 
             <div class="controls">
-                <button class="btn-clear" id="btn-clear"> Limpar</button>
-                <button class="btn-speak" id="btn-download"> Salvar desenho</button>
+                <button class="btn-clear" id="btn-limpar">🧹 Limpar</button>
+                <button class="btn-speak desenho-terminei" id="btn-terminei">✅ Terminei!</button>
+            </div>
+
+            <div class="desenho-galeria-caixa" id="desenho-galeria-caixa" hidden>
+                <h3>🖼️ Meus desenhos</h3>
+                <div class="desenho-galeria" id="desenho-galeria"></div>
             </div>
         </main>
 
@@ -64,6 +60,7 @@
 
     <script src="stars.js"></script>
     <script src="modo.js"></script>
+    <script src="pausa.js"></script>
     <script src="figurinhas.js"></script>
     <script src="sounds.js"></script>
     <script src="yoyo-mascot.js"></script>
@@ -75,4 +72,3 @@
     <script src="desenhar.js"></script>
 </body>
 </html>
-

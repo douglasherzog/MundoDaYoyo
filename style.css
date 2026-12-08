@@ -2949,3 +2949,98 @@ body.modo-4-anos [data-dificil] { display: none !important; }
     .emocao-cena { font-size: 4.6rem; }
     .emocao-texto { font-size: 1.2rem; }
 }
+
+/* ===== Lembrete de pausa ===== */
+.admin-pausa { display: flex; flex-direction: column; gap: 6px; text-align: left; background: #FFF4E0; border-radius: 16px; padding: 12px 14px; margin: 12px 0; font-size: 0.95rem; }
+.admin-pausa select { font-size: 1rem; padding: 4px 8px; border-radius: 10px; border: 2px solid #f5c26b; margin: 0 4px; }
+.admin-pausa-hoje { color: #777; }
+#yoyo-pausa { position: fixed; inset: 0; z-index: 10002; display: none; align-items: center; justify-content: center; padding: 16px; background: linear-gradient(160deg, #a29bfe, #74b9ff); }
+#yoyo-pausa.visivel { display: flex; }
+html.em-pausa, html.em-pausa body { overflow: hidden; }
+.pausa-caixa { position: relative; background: #fff; border-radius: 28px; padding: 24px 22px 18px; max-width: 460px; width: 100%; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.2); }
+.pausa-emoji { font-size: 5rem; line-height: 1; animation: pausaRespira 3s ease-in-out infinite; }
+@keyframes pausaRespira { 50% { transform: scale(1.12); } }
+.pausa-titulo { margin: 8px 0 2px; color: #6c5ce7; font-size: 2rem; }
+.pausa-sub { margin: 0 0 10px; color: #666; font-size: 1.1rem; }
+.pausa-dicas { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 6px; text-align: left; }
+.pausa-dicas li { background: #F3F0FF; border-radius: 14px; padding: 8px 12px; font-size: 1.1rem; display: flex; align-items: center; gap: 10px; }
+.pausa-dicas li span { font-size: 1.6rem; }
+.pausa-relogio { font-size: 3.2rem; font-weight: 800; color: #2d3436; font-variant-numeric: tabular-nums; }
+#yoyo-pausa.acabou .pausa-relogio, #yoyo-pausa.acabou .pausa-dicas { display: none; }
+.pausa-voltar { margin-top: 10px; font-size: 1.5rem; padding: 14px 26px; border-radius: 20px; border: none; background: #00b894; color: #fff; font-weight: 700; cursor: pointer; }
+.pausa-voltar[hidden] { display: none; }
+.pausa-adulto { position: absolute; top: 10px; right: 10px; font-size: .8rem; padding: 4px 10px; border-radius: 12px; border: 1px solid #ddd; background: #fafafa; color: #999; cursor: pointer; touch-action: none; user-select: none; }
+.pausa-adulto.segurando { background: #ffeaa7; color: #555; transition: background 3s; }
+.pausa-aviso { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 9300; background: #fdcb6e; color: #2d3436; font-size: 1.2rem; font-weight: 700; padding: 10px 18px; border-radius: 18px; box-shadow: 0 4px 14px rgba(0,0,0,.2); transition: opacity 1s; }
+.pausa-aviso.saindo { opacity: 0; }
+@media (max-width: 560px) {
+    .pausa-emoji { font-size: 3.6rem; }
+    .pausa-titulo { font-size: 1.6rem; }
+    .pausa-dicas li { font-size: 1rem; padding: 6px 10px; }
+    .pausa-relogio { font-size: 2.6rem; }
+}
+
+/* ===== Desenhar e Colorir (novo) ===== */
+.desenho-jogo { display: flex; flex-direction: column; gap: 10px; }
+.desenho-figuras { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 8px; justify-content: center; flex-wrap: wrap; }
+.desenho-figura { width: 58px; height: 58px; border-radius: 16px; border: 3px solid #e0dcf5; background: #fff; font-size: 2rem; cursor: pointer; flex: 0 0 auto; padding: 0; }
+.desenho-figura.ativa { border-color: #6c5ce7; background: #F3F0FF; transform: scale(1.08); }
+.desenho-ferramentas { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.desenho-ferramenta, .desenho-acao { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 1.7rem; padding: 6px 12px; border-radius: 16px; border: 3px solid #e0dcf5; background: #fff; cursor: pointer; }
+.desenho-ferramenta span, .desenho-acao span { font-size: .8rem; font-weight: 700; color: #555; }
+.desenho-ferramenta.ativa { border-color: #6c5ce7; background: #F3F0FF; }
+.desenho-tamanho { width: 48px; height: 48px; border-radius: 50%; border: 3px solid #e0dcf5; background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.desenho-tamanho i { display: block; border-radius: 50%; background: #2d3436; }
+.desenho-tamanho.ativa { border-color: #6c5ce7; background: #F3F0FF; }
+.desenho-sep { width: 2px; height: 36px; background: #e0dcf5; }
+.desenho-cores { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.desenho-cor { width: 44px; height: 44px; border-radius: 50%; border: 3px solid rgba(0,0,0,.12); cursor: pointer; padding: 0; box-shadow: 0 2px 4px rgba(0,0,0,.15); }
+.desenho-cor.ativa { transform: scale(1.22); border: 4px solid #2d3436; }
+.desenho-papel { position: relative; width: 100%; max-width: 900px; margin: 0 auto; aspect-ratio: 900 / 640; background: #fff; border-radius: 18px; box-shadow: inset 0 0 0 3px #e0dcf5, 0 4px 12px rgba(0,0,0,.08); overflow: hidden; touch-action: none; cursor: crosshair; }
+.desenho-papel[data-ferramenta="balde"] { cursor: cell; }
+.desenho-papel canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#desenho-linhas { pointer-events: none; }
+.desenho-terminei { background: #00b894 !important; color: #fff !important; }
+.desenho-galeria-caixa h3 { text-align: center; margin: 6px 0; }
+.desenho-galeria { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; justify-content: center; flex-wrap: wrap; }
+.desenho-galeria img { width: 130px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.15); background: #fff; }
+@media (max-width: 560px) {
+    .desenho-figura { width: 46px; height: 46px; font-size: 1.5rem; border-radius: 12px; }
+    .desenho-figuras { flex-wrap: nowrap; justify-content: flex-start; }
+    .desenho-ferramenta, .desenho-acao { font-size: 1.3rem; padding: 4px 8px; }
+    .desenho-tamanho { width: 40px; height: 40px; }
+    .desenho-cor { width: 34px; height: 34px; }
+    .desenho-cores { gap: 6px; }
+    .desenho-galeria img { width: 96px; }
+}
+.desenho-mesa { display: flex; flex-direction: column; gap: 10px; }
+.desenho-lado { display: flex; flex-direction: column; gap: 10px; }
+@media (min-width: 900px) {
+    .desenho-mesa { flex-direction: row; align-items: flex-start; justify-content: center; }
+    .desenho-lado { width: 200px; flex: 0 0 200px; }
+    .desenho-ferramentas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .desenho-ferramentas .desenho-sep { display: none; }
+    .desenho-ferramenta, .desenho-acao { padding: 4px; font-size: 1.5rem; }
+    .desenho-tamanho { justify-self: center; }
+    .desenho-cores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; justify-items: center; }
+    .desenho-papel { flex: 1 1 auto; margin: 0; max-width: min(900px, calc((100vh - 330px) * 1.406)); }
+}
+
+/* ===== Repete o Som ===== */
+.som-aviso { text-align: center; font-size: 1.6rem; font-weight: 800; color: #6c5ce7; margin: 6px 0; }
+.som-aviso.sua-vez { color: #00b894; animation: somPulsa 1s ease-in-out infinite; }
+@keyframes somPulsa { 50% { transform: scale(1.08); } }
+.som-tabuleiro { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; max-width: min(560px, calc(100vh - 380px)); margin: 10px auto; }
+.som-botao { aspect-ratio: 1; border: none; border-radius: 32px; background: var(--cor); opacity: .8; box-shadow: 0 8px 0 rgba(0,0,0,.18); cursor: pointer; font-size: 4.5rem; transition: transform .1s, opacity .1s, box-shadow .1s, filter .1s; touch-action: manipulation; padding: 0; }
+.som-botao span { display: inline-block; transition: transform .15s; }
+.som-botao.aceso { opacity: 1; transform: translateY(4px) scale(1.04); box-shadow: 0 0 0 8px #fff, 0 0 30px 10px var(--cor); filter: brightness(1.15); }
+.som-botao.aceso span { transform: scale(1.25) rotate(-8deg); }
+.som-tabuleiro.esperando .som-botao { cursor: default; }
+.som-tabuleiro.festa .som-botao { animation: somPulsa .6s ease-in-out infinite; opacity: 1; }
+.som-tabuleiro.festa .som-botao:nth-child(2) { animation-delay: .15s; }
+.som-tabuleiro.festa .som-botao:nth-child(3) { animation-delay: .3s; }
+.som-tabuleiro.festa .som-botao:nth-child(4) { animation-delay: .45s; }
+@media (max-width: 560px) {
+    .som-tabuleiro { gap: 14px; max-width: 360px; }
+    .som-botao { font-size: 3.4rem; border-radius: 24px; }
+}
