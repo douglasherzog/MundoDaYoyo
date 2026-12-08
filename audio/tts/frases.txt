@@ -43,10 +43,15 @@ A
 ã
 Ã
 a abelha
+a baleia
 A baleia é o maior animal do mar!
+a banana
+a bicicleta
 A bola é azul
 a borboleta
+a casa
 A casa é grande
+a chave
 a coroa
 a coruja
 a estrela
@@ -111,8 +116,10 @@ A letra y. Qual é a maiúscula?
 A letra y. Qual é a minúscula?
 A letra z. Qual é a maiúscula?
 A letra z. Qual é a minúscula?
+a lua
 A lua brilha
 A lua cheia parece maior no céu!
+a maçã
 A maçã é doce
 A mãe lê livro
 A melancia é muito maior que a uva!
@@ -130,9 +137,11 @@ A palavra maçã começa com qual letra?
 A palavra peixe começa com qual letra?
 A palavra sol começa com qual letra?
 A palavra vaca começa com qual letra?
+a pera
 a raposa
 A semente vira árvore e dá frutos!
 a tartaruga
+a tesoura
 A vovó cozinha
 abacaxi
 abelha
@@ -485,6 +494,7 @@ dáblio
 dado
 dê
 De novo escovar os dentes! Dentes brilhando!
+De quem é essa sombra?
 DENTES
 Dentes 3 vezes!
 Dentes brilhando!
@@ -1340,9 +1350,33 @@ Isso! cão rima com mão
 Isso! casa começa com C
 Isso! chá rima com pá
 Isso! dado começa com D
+Isso! É a baleia!
+Isso! É a banana!
+Isso! É a bicicleta!
+Isso! É a borboleta!
+Isso! É a casa!
+Isso! É a chave!
+Isso! É a estrela!
+Isso! É a girafa!
+Isso! É a lua!
+Isso! É a maçã!
+Isso! É a pera!
+Isso! É a tartaruga!
+Isso! É a tesoura!
 Isso! É círculo
 Isso! É coração
 Isso! É estrela
+Isso! É o avião!
+Isso! É o cachorro!
+Isso! É o caracol!
+Isso! É o caranguejo!
+Isso! É o coelho!
+Isso! É o elefante!
+Isso! É o galo!
+Isso! É o gato!
+Isso! É o guarda-chuva!
+Isso! É o pato!
+Isso! É o violão!
 Isso! É quadrado
 Isso! É triângulo
 Isso! Está animada
@@ -2001,26 +2035,35 @@ o
 O
 ó
 o arco-íris
+o avião
 O bebê ri
 o bolo
 O bolo é bom
+o cachorro
 O cão corre
+o caracol
+o caranguejo
 o coala
+o coelho
 o coração
 o elefante
 O elefante é muito maior que o ratinho!
 o flamingo
 o foguete
+o galo
 O gatinho é bem menor que o leão!
+o gato
 O gato come peixe
 o girassol
 o golfinho
+o guarda-chuva
 o leão
 O menino pula
 O ônibus é muito maior que o carro!
 O ovo vira lagarta e depois borboleta!
 O pai faz carinho
 o panda
+o pato
 o pinguim
 o polvo
 O prédio é bem maior que a casa!
@@ -2028,6 +2071,7 @@ O remédio ajudou!
 O sol brilha
 o sorvete
 o unicórnio
+o violão
 Oba! Brincar!
 Oba! Te amo!
 OBEDIENTE
@@ -2976,6 +3020,7 @@ Tente outro horário
 Tente outro item
 Tente outro lugar!
 Tente outro número
+Tente outro!
 Terça
 Termine um jogo para ganhar essa figurinha!
 tia
