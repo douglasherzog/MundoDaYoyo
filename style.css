@@ -2712,3 +2712,107 @@ body.modo-4-anos [data-dificil] { display: none !important; }
     .sombra-alvo { font-size: 7rem; }
     .sombra-opcao { width: 100px; height: 100px; font-size: 3.2rem; }
 }
+
+/* ===== Quebra-cabeça ===== */
+.quebra-tabuleiro {
+    --cols: 3;
+    --linhas: 2;
+    position: relative;
+    width: min(86vw, 380px);
+    aspect-ratio: var(--cols) / var(--linhas);
+    margin: 6px auto 10px;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), 1fr);
+    grid-template-rows: repeat(var(--linhas), 1fr);
+    border-radius: 22px;
+    overflow: hidden;
+    border: 5px solid #FFF;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    background-size: 100% 100%;
+    background-position: center;
+    background-color: #FFF;
+}
+/* figura clarinha por baixo, para ajudar */
+.quebra-tabuleiro::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.72);
+    pointer-events: none;
+}
+.quebra-lugar {
+    position: relative;
+    z-index: 1;
+    border: 2px dashed rgba(150, 120, 200, 0.55);
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+}
+.quebra-tabuleiro.esperando .quebra-lugar:not(.preenchido) { animation: lugarPisca 1.2s ease-in-out infinite; }
+.quebra-lugar.preenchido { border: none; animation: pecaEncaixa 0.35s ease-out; }
+.quebra-lugar.errado { background: rgba(255, 107, 107, 0.35); }
+.quebra-tabuleiro.completo { border-color: #6BCB77; }
+.quebra-pecas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin: 14px 0;
+    min-height: 40px;
+}
+.quebra-peca {
+    width: 110px;
+    height: 110px;
+    border-radius: 16px;
+    border: 4px solid #FFF;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.18);
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.quebra-peca.escolhida { transform: scale(1.12) rotate(-3deg); border-color: #FFB830; box-shadow: 0 0 0 5px #FFD93D, 0 8px 18px rgba(0, 0, 0, 0.25); }
+@keyframes lugarPisca { 50% { background: rgba(255, 217, 61, 0.35); } }
+@keyframes pecaEncaixa { 0% { transform: scale(1.15); } 100% { transform: scale(1); } }
+@media (max-width: 560px) {
+    .quebra-peca { width: 92px; height: 92px; }
+}
+
+/* ===== Piano dos bichos ===== */
+.piano-bichos, .piano {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 8px;
+    max-width: 760px;
+    margin: 0 auto;
+}
+.piano-bichos { margin-top: 10px; }
+.piano-bicho { font-size: 3rem; text-align: center; display: block; }
+.piano-bicho.pulando { animation: bichoPula 0.45s ease; }
+.piano { margin-top: 6px; margin-bottom: 18px; }
+.piano-tecla {
+    height: 230px;
+    border: 4px solid #FFF;
+    border-radius: 0 0 22px 22px;
+    background: linear-gradient(180deg, #FFF 0%, var(--cor) 55%);
+    box-shadow: 0 8px 0 rgba(0, 0, 0, 0.12), 0 10px 18px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 14px;
+    touch-action: manipulation;
+    user-select: none;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.piano-tecla.apertada { transform: translateY(6px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12); }
+.piano-tecla.proxima { animation: teclaBrilha 0.9s ease-in-out infinite; }
+.piano-nota { font-size: 1.3rem; font-weight: 800; color: #FFF; text-shadow: 1px 2px 0 rgba(0, 0, 0, 0.25); }
+.piano-musica:disabled { opacity: 0.6; }
+@keyframes bichoPula { 40% { transform: translateY(-22px) scale(1.25); } }
+@keyframes teclaBrilha { 50% { box-shadow: 0 0 0 6px #FFF, 0 0 24px 10px #FFE066; transform: translateY(-4px); } }
+@media (max-width: 560px) {
+    .piano-bichos, .piano { gap: 4px; }
+    .piano-bicho { font-size: 1.9rem; }
+    .piano-tecla { height: 190px; border-radius: 0 0 14px 14px; border-width: 2px; }
+    .piano-nota { font-size: 0.95rem; }
+}
