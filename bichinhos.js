@@ -164,6 +164,7 @@ function encerrar() {
     elAcertosFinais.textContent = acertos;
     elEstrelas.textContent = calcularEstrelas(placar);
     falar(`Parabéns! Você fez ${placar} pontos e acertou ${acertos} bichinhos!`);
+    if (acertos > 0 && window.YoyoFigurinhas) YoyoFigurinhas.ganhar();
 }
 
 function iniciar() {

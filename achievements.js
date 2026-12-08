@@ -145,6 +145,7 @@
 
     function showBadgePopup(badge) {
         var popup = document.createElement('div');
+        popup.className = 'badge-popup';
         popup.style.cssText = [
             'position:fixed', 'top:50%', 'left:50%', 'transform:translate(-50%,-50%)',
             'background:linear-gradient(135deg,#6c5ce7,#a29bfe)', 'color:#fff',

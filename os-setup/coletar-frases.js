@@ -44,7 +44,7 @@ function frasesFixas() {
 // ---------- Camada 2: receitas por jogo (rodam dentro da pagina do jogo) ----------
 // Cada receita devolve uma lista de frases usando as variaveis globais do jogo.
 const RECEITAS = {
-    'index.html': () => ['Bem vinda ao fantástico mundo da Yoyo'],
+    'index.html': () => ['Bem vinda ao fantástico mundo da Yoyo', ...YoyoFigurinhas.frases()],
     'animais.html': () => animais.flatMap(a => ['Qual animal faz ' + a.som + '?', 'Muito bem! E o ' + a.nome + '. ' + a.som + '!']),
     'antonimos.html': () => pares.flatMap(p => ['Qual é o oposto de ' + p.palavra + '?', 'Muito bem! ' + p.palavra + ' e ' + p.oposto + ' são opostos']),
     'cores.html': () => cores.map(c => 'Muito bem! A cor é ' + c.nome),

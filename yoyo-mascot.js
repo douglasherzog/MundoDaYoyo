@@ -258,6 +258,7 @@
     function celebrate() {
         onVictory();
         if (typeof playVictory === 'function') playVictory();
+        if (window.YoyoFigurinhas) YoyoFigurinhas.ganhar();
 
         for (var i = 0; i < 50; i++) {
             setTimeout(createConfetti, i * 40);

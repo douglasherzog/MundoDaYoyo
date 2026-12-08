@@ -27,7 +27,7 @@ const elementos = {
 let rodada = 0, pontos = 0, fraseAtual = null, palavrasSelecionadas = [], concluido = false, wrongCount = 0;
 
 function iniciarRodada() {
-    if (rodada >= 10) { vitoria(); return; }
+    if (rodada >= RODADAS) { vitoria(); return; }
     rodada++;
     fraseAtual = frases[Math.floor(Math.random() * frases.length)];
     palavrasSelecionadas = [];
@@ -35,7 +35,7 @@ function iniciarRodada() {
     wrongCount = 0;
 
     var bar = document.getElementById('progress-bar');
-    if (bar) { bar.style.width = (rodada / 10 * 100) + '%'; bar.textContent = rodada + ' / 10'; }
+    if (bar) { bar.style.width = (rodada / RODADAS * 100) + '%'; bar.textContent = rodada + ' / ' + RODADAS; }
 
     elementos.display.innerHTML = '<div style="font-size:4rem">' + fraseAtual.emoji + '</div>';
     elementos.feedback.textContent = '';
@@ -108,9 +108,9 @@ function vitoria() {
     elementos.feedback.innerHTML = '<div style="font-size:2rem">Você montou todas as frases!</div>';
     elementos.feedback.className = 'feedback success';
     var bar = document.getElementById('progress-bar');
-    if (bar) { bar.style.width = '100%'; bar.textContent = '10 / 10 '; }
+    if (bar) { bar.style.width = '100%'; bar.textContent = RODADAS + ' / ' + RODADAS; }
     if (typeof adicionarEstrelas === 'function') adicionarEstrelas(3);
     falar('Parabéns! Você completou o jogo de frases!');
 }
 
-iniciarRodada();
+iniciarRodada();

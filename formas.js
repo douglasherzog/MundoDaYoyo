@@ -15,19 +15,19 @@ const elementos = {
 let rodada = 0, pontos = 0, formaAtual = null;
 
 function iniciarRodada() {
-    if (rodada >= 10) { vitoria(); return; }
+    if (rodada >= RODADAS) { vitoria(); return; }
     rodada++;
     formaAtual = formas[Math.floor(Math.random() * formas.length)];
 
     var bar = document.getElementById('progress-bar');
-    if (bar) { bar.style.width = (rodada / 10 * 100) + '%'; bar.textContent = rodada + ' / 10'; }
+    if (bar) { bar.style.width = (rodada / RODADAS * 100) + '%'; bar.textContent = rodada + ' / ' + RODADAS; }
 
     elementos.display.innerHTML = '<div style="font-size:4rem">' + formaAtual.emoji + '</div>';
     elementos.feedback.textContent = '';
     elementos.feedback.className = 'feedback';
     falar('Qual é a forma?');
 
-    var opcoes = embaralhar([formaAtual].concat(formas.filter(f => f.nome !== formaAtual.nome).slice(0, 3)));
+    var opcoes = embaralhar([formaAtual].concat(formas.filter(f => f.nome !== formaAtual.nome).slice(0, YoyoModo.opcoes(4) - 1)));
     elementos.options.innerHTML = '';
     opcoes.forEach(function(op) {
         var btn = document.createElement('button');
@@ -60,9 +60,9 @@ function vitoria() {
     elementos.options.innerHTML = '';
     elementos.display.innerHTML = '<div style="font-size:4rem"> Parabéns! Você completou!</div>';
     var bar = document.getElementById('progress-bar');
-    if (bar) { bar.style.width = '100%'; bar.textContent = '10 / 10 '; }
+    if (bar) { bar.style.width = '100%'; bar.textContent = RODADAS + ' / ' + RODADAS; }
     if (typeof adicionarEstrelas === 'function') adicionarEstrelas(3);
     falar('Parabéns! Você completou o jogo!');
 }
 
-iniciarRodada();
+iniciarRodada();

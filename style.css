@@ -2596,3 +2596,83 @@ body.dentro-do-mundo header p { display: none; }
     .mundo-nome { font-size: 1.3rem; }
     .mundo-desc { display: none; }
 }
+
+/* ===== Modo 4 anos: esconde os jogos de ler e escrever ===== */
+body.modo-4-anos [data-dificil] { display: none !important; }
+
+/* ===== Painel dos pais: chave do modo 4 anos ===== */
+.admin-modo {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    text-align: left;
+    background: #F3EBFF;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    line-height: 1.35;
+}
+.admin-modo input { width: 26px; height: 26px; flex-shrink: 0; margin-top: 2px; }
+
+/* ===== Álbum de figurinhas ===== */
+.mundo-album { grid-column: 1 / -1; min-height: 150px; flex-direction: row; gap: 18px; }
+.mundo-album .mundo-icone { font-size: 4.5rem; }
+.mundo-album .mundo-nome { display: block; }
+.album-dica { text-align: center; color: #777; font-size: 1.1rem; margin: 0 10px 12px; }
+.album-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 14px;
+    padding: 10px;
+}
+.figurinha {
+    font: inherit;
+    aspect-ratio: 1;
+    border-radius: 22px;
+    border: 3px dashed #D5C6E8;
+    background: #F7F2FC;
+    color: #C9B8DD;
+    font-size: 2.6rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+.figurinha.tem {
+    border: 4px solid #FFF;
+    background: linear-gradient(135deg, #FFF6D6, #FFE0F0);
+    color: inherit;
+    font-size: 3.4rem;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.14);
+    animation: cardEntrance 0.4s ease-out backwards;
+}
+.figurinha:active { transform: scale(0.94); }
+
+.figurinha-popup {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    z-index: 10001;
+    background: linear-gradient(135deg, #B57EDC, #FF85A2);
+    color: #FFF;
+    border: 5px solid #FFF;
+    border-radius: 34px;
+    padding: 26px 40px;
+    text-align: center;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+    animation: figurinhaEntra 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.figurinha-popup.saindo { opacity: 0; transform: translate(-50%, -50%) scale(0.7); }
+.figurinha-popup-emoji { font-size: 7rem; line-height: 1.1; animation: iconBounce 1.2s ease-in-out infinite; }
+.figurinha-popup-titulo { font-size: 2rem; font-weight: 800; text-shadow: 1px 2px 0 rgba(0, 0, 0, 0.18); }
+.figurinha-popup-texto { font-size: 1.2rem; opacity: 0.95; }
+@keyframes figurinhaEntra {
+    0% { transform: translate(-50%, -50%) scale(0) rotate(-20deg); }
+    100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+}
+@media (max-width: 560px) {
+    .mundo-album { min-height: 120px; }
+    .mundo-album .mundo-icone { font-size: 3.4rem; }
+}

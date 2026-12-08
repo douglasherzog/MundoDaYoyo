@@ -24,12 +24,12 @@ const elementos = {
 let rodada = 0, pontos = 0, palavraAtual = null;
 
 function iniciarRodada() {
-    if (rodada >= 10) { vitoria(); return; }
+    if (rodada >= RODADAS) { vitoria(); return; }
     rodada++;
     palavraAtual = palavras[Math.floor(Math.random() * palavras.length)];
 
     var bar = document.getElementById('progress-bar');
-    if (bar) { bar.style.width = (rodada / 10 * 100) + '%'; bar.textContent = rodada + ' / 10'; }
+    if (bar) { bar.style.width = (rodada / RODADAS * 100) + '%'; bar.textContent = rodada + ' / ' + RODADAS; }
 
     elementos.emoji.textContent = palavraAtual.emoji;
     elementos.nome.textContent = palavraAtual.palavra;
@@ -51,7 +51,7 @@ function iniciarRodada() {
 
 function gerarErradas(correta) {
     var alfabeto = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').filter(function(l) { return l !== correta; });
-    return embaralhar(alfabeto).slice(0, 3);
+    return embaralhar(alfabeto).slice(0, YoyoModo.opcoes(4) - 1);
 }
 
 function verificar(letra) {
@@ -79,9 +79,9 @@ function vitoria() {
     elementos.emoji.textContent = '';
     elementos.nome.textContent = 'Parabéns!';
     var bar = document.getElementById('progress-bar');
-    if (bar) { bar.style.width = '100%'; bar.textContent = '10 / 10 '; }
+    if (bar) { bar.style.width = '100%'; bar.textContent = RODADAS + ' / ' + RODADAS; }
     if (typeof adicionarEstrelas === 'function') adicionarEstrelas(3);
     falar('Parabéns! Você completou o jogo!');
 }
 
-iniciarRodada();
+iniciarRodada();

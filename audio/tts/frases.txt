@@ -42,12 +42,19 @@ A
 Á
 ã
 Ã
+a abelha
 A baleia é o maior animal do mar!
 A bola é azul
+a borboleta
 A casa é grande
+a coroa
+a coruja
+a estrela
 A estrela brilhante é maior!
 A flor é bonita
 A florzinha é menor!
+a girafa
+a joaninha
 A joaninha está ao lado do cogumelo.
 A joaninha está atrás da pedra.
 A joaninha está debaixo da folha.
@@ -123,7 +130,9 @@ A palavra maçã começa com qual letra?
 A palavra peixe começa com qual letra?
 A palavra sol começa com qual letra?
 A palavra vaca começa com qual letra?
+a raposa
 A semente vira árvore e dá frutos!
+a tartaruga
 A vovó cozinha
 abacaxi
 abelha
@@ -843,6 +852,30 @@ FELIZ! Super feliz!
 Festa de Aniversário
 Ficou de boca aberta de surpresa
 Ficou grande!
+Figurinha nova: a abelha!
+Figurinha nova: a borboleta!
+Figurinha nova: a coroa!
+Figurinha nova: a coruja!
+Figurinha nova: a estrela!
+Figurinha nova: a girafa!
+Figurinha nova: a joaninha!
+Figurinha nova: a raposa!
+Figurinha nova: a tartaruga!
+Figurinha nova: o arco-íris!
+Figurinha nova: o bolo!
+Figurinha nova: o coala!
+Figurinha nova: o coração!
+Figurinha nova: o elefante!
+Figurinha nova: o flamingo!
+Figurinha nova: o foguete!
+Figurinha nova: o girassol!
+Figurinha nova: o golfinho!
+Figurinha nova: o leão!
+Figurinha nova: o panda!
+Figurinha nova: o pinguim!
+Figurinha nova: o polvo!
+Figurinha nova: o sorvete!
+Figurinha nova: o unicórnio!
 Fim de jogo! Tente de novo!
 FIM DE SEMANA
 FIM DE SEMANA! Você ganhou!
@@ -1411,6 +1444,7 @@ menino
 MÊS
 MÊS! 30 dias seguidos!
 mesa
+Meu álbum de figurinhas
 Meu aniversário!
 miau
 mil
@@ -1966,19 +2000,34 @@ NUVEM. êne u vê é ême
 o
 O
 ó
+o arco-íris
 O bebê ri
+o bolo
 O bolo é bom
 O cão corre
+o coala
+o coração
+o elefante
 O elefante é muito maior que o ratinho!
+o flamingo
+o foguete
 O gatinho é bem menor que o leão!
 O gato come peixe
+o girassol
+o golfinho
+o leão
 O menino pula
 O ônibus é muito maior que o carro!
 O ovo vira lagarta e depois borboleta!
 O pai faz carinho
+o panda
+o pinguim
+o polvo
 O prédio é bem maior que a casa!
 O remédio ajudou!
 O sol brilha
+o sorvete
+o unicórnio
 Oba! Brincar!
 Oba! Te amo!
 OBEDIENTE
@@ -2884,6 +2933,7 @@ setenta e seis
 setenta e sete
 setenta e três
 setenta e um
+Seu álbum está completo! Ganhou mais 3 estrelas!
 Sexta
 Shh! O unicórnio está dormindo!
 short
@@ -2927,6 +2977,7 @@ Tente outro item
 Tente outro lugar!
 Tente outro número
 Terça
+Termine um jogo para ganhar essa figurinha!
 tia
 TIA ALINE
 TIA TATI

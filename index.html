@@ -41,6 +41,11 @@
                     <span class="mundo-nome">Mundo das Brincadeiras</span>
                     <span class="mundo-desc">Jogos para se divertir</span>
                 </button>
+                <button type="button" class="mundo-card mundo-album" data-mundo="album" data-speak="Meu álbum de figurinhas" style="--cor1:#B57EDC;--cor2:#E0B0FF">
+                    <span class="mundo-icone">📒</span>
+                    <span class="mundo-nome">Meu Álbum</span>
+                    <span class="mundo-desc" id="album-contagem">Figurinhas que você ganhou</span>
+                </button>
             </div>
 
             <section class="mundo-jogos" data-mundo="letras" hidden>
@@ -59,27 +64,27 @@
                         <h2>Alfabeto</h2>
                         <p>Monte palavras letra por letra</p>
                     </a>
-                    <a href="letra-inicial.html" class="menu-card letter-card">
+                    <a href="letra-inicial.html" data-dificil class="menu-card letter-card">
                         <span class="menu-icon">🔍</span>
                         <h2>Letra Inicial</h2>
                         <p>Descubra a primeira letra da palavra</p>
                     </a>
-                    <a href="maiusculas.html" class="menu-card case-card">
+                    <a href="maiusculas.html" data-dificil class="menu-card case-card">
                         <span class="menu-icon">🔠</span>
                         <h2>Maiúsculas e Minúsculas</h2>
                         <p>Relacione as letras grandes e pequenas</p>
                     </a>
-                    <a href="palavras.html" class="menu-card words-card">
+                    <a href="palavras.html" data-dificil class="menu-card words-card">
                         <span class="menu-icon">✏️</span>
                         <h2>Formar Palavras</h2>
                         <p>Monte palavras com as letras soltas</p>
                     </a>
-                    <a href="ditado.html" class="menu-card spelling-card">
+                    <a href="ditado.html" data-dificil class="menu-card spelling-card">
                         <span class="menu-icon">✍️</span>
                         <h2>Ditado de Palavras</h2>
                         <p>Escute e digite a palavra</p>
                     </a>
-                    <a href="frases.html" class="menu-card">
+                    <a href="frases.html" data-dificil class="menu-card">
                         <span class="menu-icon">📝</span>
                         <h2>Frases</h2>
                         <p>Monte frases com palavras soltas</p>
@@ -89,7 +94,7 @@
                         <h2>Rimas</h2>
                         <p>Descubra palavras que rimam</p>
                     </a>
-                    <a href="ordem.html" class="menu-card order-card">
+                    <a href="ordem.html" data-dificil class="menu-card order-card">
                         <span class="menu-icon">🔤</span>
                         <h2>Ordem Alfabética</h2>
                         <p>Coloque as letras em ordem</p>
@@ -99,7 +104,7 @@
                         <h2>Opostos</h2>
                         <p>Encontre palavras opostas</p>
                     </a>
-                    <a href="magical.html" class="menu-card magical-card">
+                    <a href="magical.html" data-dificil class="menu-card magical-card">
                         <span class="menu-icon">🦄</span>
                         <h2>Mundo Mágico</h2>
                         <p>Palavras especiais de unicórnios e arco-íris</p>
@@ -158,7 +163,7 @@
                         <h2>Antes e Depois</h2>
                         <p>Coloque as figuras na ordem certa</p>
                     </a>
-                    <a href="relogio.html" class="menu-card clock-card">
+                    <a href="relogio.html" data-dificil class="menu-card clock-card">
                         <span class="menu-icon">🕐</span>
                         <h2>Aprendendo as Horas</h2>
                         <p>Leia o relógio</p>
@@ -263,6 +268,14 @@
                     </a>
                 </div>
             </section>
+            <section class="mundo-jogos" data-mundo="album" hidden>
+                <div class="mundo-topo" style="--cor1:#B57EDC;--cor2:#E0B0FF">
+                    <button type="button" class="mundo-voltar" data-speak="Voltar para os mundos">⬅️ Mundos</button>
+                    <h2>📒 Meu Álbum</h2>
+                </div>
+                <p class="album-dica">Termine um jogo para ganhar uma figurinha nova!</p>
+                <div class="album-grid" id="album-grid"></div>
+            </section>
         </main>
 
         <footer>
@@ -272,6 +285,8 @@
     </div>
 
     <script src="stars.js"></script>
+    <script src="modo.js"></script>
+    <script src="figurinhas.js"></script>
     <script src="tts.js"></script>
     <script src="sounds.js"></script>
     <script src="yoyo-mascot.js"></script>
@@ -303,6 +318,9 @@
             });
             lista.hidden = achou;
             document.body.classList.toggle('dentro-do-mundo', achou);
+            if (mundo === 'album' && window.YoyoFigurinhas) {
+                YoyoFigurinhas.montarAlbum(document.getElementById('album-grid'));
+            }
             if (achou) {
                 sessionStorage.setItem('mundoAberto', mundo);
                 if (falarNome) {
@@ -328,6 +346,10 @@
             });
         });
         mostrarMundo(sessionStorage.getItem('mundoAberto'), false);
+        if (window.YoyoFigurinhas) {
+            document.getElementById('album-contagem').textContent =
+                YoyoFigurinhas.quantas() + ' de ' + YoyoFigurinhas.lista.length + ' figurinhas';
+        }
 
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('sw.js').catch(() => {});

@@ -15,6 +15,10 @@
                     <button class="admin-tab" data-tab="progress">📊 Progresso</button>
                 </div>
                 <div class="admin-tab-content" id="admin-tab-settings">
+                    <label class="admin-modo">
+                        <input type="checkbox" id="admin-modo-4anos">
+                        <span><strong>Modo 4 anos</strong><br>Jogos mais fáceis: 5 rodadas, no máximo 3 opções e sem os jogos de ler e escrever.</span>
+                    </label>
                     <div class="admin-volume">
                         <label for="admin-volume-slider">Volume do sistema</label>
                         <input type="range" id="admin-volume-slider" min="0" max="100" value="70">
@@ -38,6 +42,15 @@
         `;
 
         document.body.appendChild(painel);
+
+        const modo = painel.querySelector("#admin-modo-4anos");
+        modo.checked = !!(window.YoyoModo && YoyoModo.ligado());
+        modo.addEventListener("change", () => {
+            if (!window.YoyoModo) return;
+            YoyoModo.definir(modo.checked);
+            // recarrega para o jogo aberto ja usar o modo novo
+            setTimeout(() => location.reload(), 300);
+        });
 
         const slider = painel.querySelector("#admin-volume-slider");
         const valor = painel.querySelector("#admin-volume-value");
@@ -191,6 +204,16 @@
         html += '</div>';
         container.innerHTML = html;
     }
+
+    // Sem teclado (tablet/celular): segurar o dedo 3 segundos no titulo abre o painel
+    let segurando = null;
+    document.addEventListener("pointerdown", (evento) => {
+        if (!evento.target.closest || !evento.target.closest("header h1")) return;
+        segurando = setTimeout(mostrarPainel, 3000);
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach((tipo) => {
+        document.addEventListener(tipo, () => { clearTimeout(segurando); segurando = null; });
+    });
 
     document.addEventListener("keydown", (evento) => {
         if (evento.ctrlKey && evento.shiftKey && evento.key.toLowerCase() === "a") {

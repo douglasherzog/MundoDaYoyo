@@ -23,9 +23,9 @@ const elementos = {
 const game = GameEngine.create({
     id: 'animais',
     data: animais,
-    totalRounds: 10,
+    totalRounds: RODADAS,
     minOptions: 2,
-    maxOptions: 4,
+    maxOptions: YoyoModo.opcoes(4),
     containerSelector: '#animals',
     feedbackSelector: '#feedback',
     displaySelector: '#animal-word',

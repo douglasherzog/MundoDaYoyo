@@ -115,6 +115,7 @@ function virarCarta(indice) {
                 elementos.feedback.textContent = '🎉 Você completou todas as fases!';
                 playSuccess();
                 falar('Parabéns, você completou todas as fases!');
+                if (window.YoyoFigurinhas) YoyoFigurinhas.ganhar();
             }
         }
     } else {

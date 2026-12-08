@@ -23,7 +23,7 @@ const elementos = {
 let round = 0, pontos = 0, atual = null, concluido = false, slotAtual = 0, opcoesRestantes = [];
 
 function carregarRodada() {
-    if (round >= 10) { vitoria(); return; }
+    if (round >= RODADAS) { vitoria(); return; }
     round++;
     atual = sequencias[Math.floor(Math.random() * sequencias.length)];
     concluido = false;
@@ -35,7 +35,7 @@ function carregarRodada() {
     elementos.dica.textContent = 'Clique na figura que vem primeiro!';
 
     var bar = document.getElementById('progress-bar');
-    if (bar) { bar.style.width = (round / 10 * 100) + '%'; bar.textContent = round + ' / 10'; }
+    if (bar) { bar.style.width = (round / RODADAS * 100) + '%'; bar.textContent = round + ' / ' + RODADAS; }
 
     elementos.slots.innerHTML = '';
     for (var i = 0; i < atual.ordem.length; i++) {
@@ -113,7 +113,7 @@ function vitoria() {
     elementos.feedback.innerHTML = '<div style="font-size:2rem"> Parabéns! Você completou o jogo!</div>';
     elementos.feedback.className = 'feedback success';
     var bar = document.getElementById('progress-bar');
-    if (bar) { bar.style.width = '100%'; bar.textContent = '10 / 10 '; }
+    if (bar) { bar.style.width = '100%'; bar.textContent = RODADAS + ' / ' + RODADAS; }
     if (typeof adicionarEstrelas === 'function') adicionarEstrelas(3);
     falar('Parabéns! Você completou o jogo!');
     var btn = document.createElement('button');

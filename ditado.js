@@ -32,7 +32,7 @@ let rodada = 0, pontos = 0, palavraAtual = null, tentativa = '', concluido = fal
 const alfabeto = 'aáâãbcçdeéêfghiíjklmnoóôõpqrstuúvwxyz'.split('');
 
 function iniciarRodada() {
-    if (rodada >= 10) { vitoria(); return; }
+    if (rodada >= RODADAS) { vitoria(); return; }
     rodada++;
     palavraAtual = palavras[Math.floor(Math.random() * palavras.length)];
     tentativa = '';
@@ -40,7 +40,7 @@ function iniciarRodada() {
     wrongCount = 0;
 
     var bar = document.getElementById('progress-bar');
-    if (bar) { bar.style.width = (rodada / 10 * 100) + '%'; bar.textContent = rodada + ' / 10'; }
+    if (bar) { bar.style.width = (rodada / RODADAS * 100) + '%'; bar.textContent = rodada + ' / ' + RODADAS; }
 
     if (elementos.emoji) elementos.emoji.textContent = palavraAtual.emoji;
     elementos.display.innerHTML = '';
@@ -124,7 +124,7 @@ function vitoria() {
     elementos.feedback.innerHTML = '<div style="font-size:2rem">Parabéns! Você completou o ditado!</div>';
     elementos.feedback.className = 'feedback success';
     var bar = document.getElementById('progress-bar');
-    if (bar) { bar.style.width = '100%'; bar.textContent = '10 / 10 '; }
+    if (bar) { bar.style.width = '100%'; bar.textContent = RODADAS + ' / ' + RODADAS; }
     if (typeof adicionarEstrelas === 'function') adicionarEstrelas(3);
     falar('Parabéns! Você completou o ditado!');
 }
@@ -137,4 +137,4 @@ elementos.btnCheck.addEventListener('click', verificar);
 
 elementos.btnClear.addEventListener('click', limpar);
 
-iniciarRodada();
+iniciarRodada();
