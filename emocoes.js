@@ -12,8 +12,8 @@ const emocoes = [
 ];
 
 const elementos = {
-    display: document.getElementById('emotion-display'),
-    options: document.getElementById('options'),
+    display: document.getElementById('emocao-emoji'),
+    options: document.getElementById('opcoes'),
     feedback: document.getElementById('feedback')
 };
 
@@ -70,4 +70,4 @@ function vitoria() {
     falar('Parabéns! Você completou o jogo!');
 }
 
-iniciarRodada();
+iniciarRodada();

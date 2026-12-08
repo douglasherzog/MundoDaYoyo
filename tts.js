@@ -100,9 +100,13 @@ function falarNoServidorLocal(texto) {
         });
 }
 
+var ultimaPergunta = '';
+const FALAS_DE_RESPOSTA = /^(tente|muito bem|isso|parab|boa|ótimo|otimo|quase|agora)/i;
+
 function falar(texto) {
     const textoLimpo = String(texto || '').replace(/\s+/g, ' ').trim();
     if (!textoLimpo) return;
+    if (!FALAS_DE_RESPOSTA.test(textoLimpo)) ultimaPergunta = textoLimpo;
 
     falaTtsAtual++;
     const falaId = falaTtsAtual;
@@ -125,3 +129,12 @@ if ('speechSynthesis' in window) {
     window.speechSynthesis.addEventListener('voiceschanged', selecionarVozPTBR);
     window.addEventListener('pageshow', () => window.speechSynthesis.resume());
 }
+
+// Botao "Ouvir": repete a ultima pergunta. Jogos que tem acao propria
+// registram depois e falam por cima (falar() cancela a fala anterior).
+(function () {
+    var btn = document.getElementById('btn-speak');
+    if (btn) btn.addEventListener('click', function () {
+        if (ultimaPergunta) falar(ultimaPergunta);
+    });
+})();

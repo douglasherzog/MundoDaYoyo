@@ -1,14 +1,14 @@
 const sequencias = [
-    { nome: 'árvore crescendo', ordem: ['','',''], explicacao: 'A semente vira árvore e dá frutos!' },
-    { nome: 'borboleta',        ordem: ['','',''], explicacao: 'O ovo vira lagarta e depois borboleta!' },
-    { nome: 'dia e noite',      ordem: ['','',''], explicacao: 'Amanhece, faz sol e depois anoitece!' },
-    { nome: 'tempo',            ordem: ['','',''], explicacao: 'Bebê vira criança e depois adulta!' },
-    { nome: 'chuva',            ordem: ['','',''], explicacao: 'Nuvem chove e depois aparece o arco-íris!' },
-    { nome: 'comida',           ordem: ['','',''], explicacao: 'Milho vira pipoca e a Yoyo come!' },
-    { nome: 'casa',             ordem: ['','',''], explicacao: 'Tijolos viram casa e depois lar doce lar!' },
-    { nome: 'neve',             ordem: ['','',''], explicacao: 'Nuvem traz neve e depois faz boneco!' },
-    { nome: 'pão',              ordem: ['','',''], explicacao: 'Trigo vira pão e depois sanduíche!' },
-    { nome: 'flor',             ordem: ['','',''], explicacao: 'Broto vira flor e depois murcha!' }
+    { nome: 'árvore crescendo', ordem: ['🌱','🌳','🍎'], explicacao: 'A semente vira árvore e dá frutos!' },
+    { nome: 'borboleta',        ordem: ['🥚','🐛','🦋'], explicacao: 'O ovo vira lagarta e depois borboleta!' },
+    { nome: 'dia e noite',      ordem: ['🌅','☀️','🌙'], explicacao: 'Amanhece, faz sol e depois anoitece!' },
+    { nome: 'tempo',            ordem: ['👶','👧','👩'], explicacao: 'Bebê vira criança e depois adulta!' },
+    { nome: 'chuva',            ordem: ['☁️','🌧️','🌈'], explicacao: 'Nuvem chove e depois aparece o arco-íris!' },
+    { nome: 'comida',           ordem: ['🌽','🍿','😋'], explicacao: 'Milho vira pipoca e a Yoyo come!' },
+    { nome: 'casa',             ordem: ['🧱','🏠','🏡'], explicacao: 'Tijolos viram casa e depois lar doce lar!' },
+    { nome: 'neve',             ordem: ['☁️','❄️','⛄'], explicacao: 'Nuvem traz neve e depois faz boneco!' },
+    { nome: 'pão',              ordem: ['🌾','🍞','🥪'], explicacao: 'Trigo vira pão e depois sanduíche!' },
+    { nome: 'flor',             ordem: ['🌱','🌷','🥀'], explicacao: 'Broto vira flor e depois murcha!' }
 ];
 
 const elementos = {

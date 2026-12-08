@@ -17,7 +17,7 @@ const frases = [
 ];
 
 const elementos = {
-    display: document.getElementById('sentence-display'),
+    display: document.getElementById('emoji'),
     slots: document.getElementById('sentence-slots'),
     words: document.getElementById('words'),
     feedback: document.getElementById('feedback'),
@@ -113,4 +113,4 @@ function vitoria() {
     falar('Parabéns! Você completou o jogo de frases!');
 }
 
-iniciarRodada();
+iniciarRodada();

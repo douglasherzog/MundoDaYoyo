@@ -8,7 +8,7 @@ const formas = [
 
 const elementos = {
     display: document.getElementById('shape-display'),
-    options: document.getElementById('options'),
+    options: document.getElementById('shapes'),
     feedback: document.getElementById('feedback')
 };
 
@@ -65,4 +65,4 @@ function vitoria() {
     falar('Parabéns! Você completou o jogo!');
 }
 
-iniciarRodada();
+iniciarRodada();

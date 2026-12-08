@@ -2106,6 +2106,7 @@ main > .spelling-buttons .btn-next {
     display: grid;
     grid-template-columns: repeat(var(--grid-cols, 4), 1fr);
     gap: 15px;
+    width: 100%;
     max-width: min(90vw, var(--grid-width, 500px));
     margin: 0 auto 30px;
 }
@@ -2500,4 +2501,18 @@ body.game-page main.game {
     overflow-y: auto;
     overflow-x: hidden;
     min-height: 0;
+}
+
+/* Ditado: teclas grandes para o touchpad */
+.spelling-key.spelling-key-grande {
+    min-width: 72px;
+    min-height: 72px;
+    font-size: 2.2rem;
+    margin: 6px;
+    border-radius: 16px;
+}
+#keyboard-area {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
 }

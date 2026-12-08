@@ -1,7 +1,7 @@
 const tiposSequencia = [
-    { nome: 'formas geométricas', itens: ['', '', '', '', '', ''] },
-    { nome: 'animais', itens: ['', '', '', '', '', ''] },
-    { nome: 'frutas', itens: ['', '', '', '', '', ''] },
+    { nome: 'formas geométricas', itens: ['🔵', '🔴', '🟢', '🟡', '🟣', '🟠'] },
+    { nome: 'animais', itens: ['🐶', '🐱', '🐭', '🐰', '🦊', '🐻'] },
+    { nome: 'frutas', itens: ['🍎', '🍌', '🍇', '🍊', '🍓', '🍉'] },
     { nome: 'números', itens: ['1', '2', '3', '4', '5', '6'] }
 ];
 
@@ -49,7 +49,8 @@ function carregarRodada() {
     if (bar) { bar.style.width = (round / 10 * 100) + '%'; bar.textContent = round + ' / 10'; }
 
     var opcoes = [respostaCorreta];
-    while (opcoes.length < 4) {
+    var tentativasOpc = 0;
+    while (opcoes.length < 4 && tentativasOpc++ < 100) {
         var item = tipo.itens[Math.floor(Math.random() * tipo.itens.length)];
         if (!opcoes.includes(item)) opcoes.push(item);
     }

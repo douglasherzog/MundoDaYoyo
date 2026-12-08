@@ -11,7 +11,7 @@ const palavras = [
     { palavra: 'flor', emoji: '🌸' },
     { palavra: 'cachorro', emoji: '🐶' },
     { palavra: 'pássaro', emoji: '🐦' },
-    { palavra: ' sapo', emoji: '🐸' },
+    { palavra: 'sapo', emoji: '🐸' },
     { palavra: 'pato', emoji: '🦆' },
     { palavra: 'coelho', emoji: '🐰' }
 ];
@@ -19,7 +19,7 @@ const palavras = [
 const elementos = {
     emoji: document.getElementById('spelling-emoji'),
     display: document.getElementById('spelling-word'),
-    keyboard: document.getElementById('spelling-keyboard'),
+    keyboard: document.getElementById('keyboard-area'),
     feedback: document.getElementById('feedback'),
     pontos: document.getElementById('pontos'),
     btnHear: document.getElementById('btn-hear'),
@@ -63,10 +63,17 @@ function atualizarSlots() {
 }
 
 function criarTeclado() {
+    // Teclado curto para a Yoyo: so as letras da palavra + algumas extras, bem grandes
     elementos.keyboard.innerHTML = '';
-    alfabeto.forEach(function(letra) {
+    var letras = [];
+    palavraAtual.palavra.split('').forEach(function(l) { if (letras.indexOf(l) < 0) letras.push(l); });
+    var extras = 'abcdefgilmnoprstuv'.split('').filter(function(l) { return letras.indexOf(l) < 0; });
+    extras = embaralhar(extras);
+    var total = Math.max(6, letras.length + 2);
+    while (letras.length < total && extras.length) letras.push(extras.pop());
+    embaralhar(letras).forEach(function(letra) {
         var btn = document.createElement('button');
-        btn.className = 'spelling-key';
+        btn.className = 'spelling-key spelling-key-grande';
         btn.textContent = letra;
         btn.addEventListener('click', function() { digitar(letra); });
         elementos.keyboard.appendChild(btn);
@@ -130,4 +137,4 @@ elementos.btnCheck.addEventListener('click', verificar);
 
 elementos.btnClear.addEventListener('click', limpar);
 
-iniciarRodada();
+iniciarRodada();

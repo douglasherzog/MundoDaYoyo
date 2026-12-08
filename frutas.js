@@ -17,8 +17,8 @@ const itens = [
 ];
 
 const elementos = {
-    display: document.getElementById('item-display'),
-    options: document.getElementById('options'),
+    display: document.getElementById('fruta-emoji'),
+    options: document.getElementById('opcoes'),
     feedback: document.getElementById('feedback')
 };
 
@@ -75,4 +75,4 @@ function vitoria() {
     falar('Parabéns! Você completou o jogo!');
 }
 
-iniciarRodada();
+iniciarRodada();

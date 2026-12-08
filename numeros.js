@@ -1,4 +1,4 @@
-const objetosDisponiveis = ['', '', '', '', '', '', '', ''];
+const objetosDisponiveis = ['🍎', '⭐', '🐱', '🌸', '🚗', '🎈', '🐶', '🍪'];
 
 const elementos = {
     objects: document.getElementById('objects'),

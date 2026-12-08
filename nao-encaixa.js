@@ -1,12 +1,12 @@
 const grupos = [
-    { categoria: 'fruta',     itens: ['','','','','','','',''], intrusos: ['','','',''] },
-    { categoria: 'animal',    itens: ['','','','','','','',''], intrusos: ['','','',''] },
-    { categoria: 'brinquedo', itens: ['','','','','','','',''], intrusos: ['','','',''] },
-    { categoria: 'transporte',itens: ['','','','','','','',''], intrusos: ['','','',''] },
-    { categoria: 'natureza',  itens: ['','','','','','','',''], intrusos: ['','','',''] },
-    { categoria: 'comida',    itens: ['','','','','','','',''], intrusos: ['','','',''] },
-    { categoria: 'roupa',     itens: ['','','','','','','',''], intrusos: ['','','',''] },
-    { categoria: 'cor',       itens: ['','','','','','','',''], intrusos: ['','','',''] }
+    { categoria: 'fruta',     itens: ['🍎','🍌','🍇','🍓','🍊','🍐','🍉','🍍'], intrusos: ['🐶','🐱','🚗','⭐'] },
+    { categoria: 'animal',    itens: ['🐶','🐱','🐰','🐦','🐟','🐘','🦁','🐧'], intrusos: ['🍎','🚗','🏠','⚽'] },
+    { categoria: 'brinquedo', itens: ['⚽','🎈','🧩','🎨','🪁','🧸','🚂','🪀'], intrusos: ['🐶','🍎','🌳','🏠'] },
+    { categoria: 'transporte',itens: ['🚗','🚌','✈️','🚲','🚂','🚢','🏍️','🚁'], intrusos: ['🐶','🍎','🌸','⭐'] },
+    { categoria: 'natureza',  itens: ['🌳','🌸','⭐','🌞','🌈','🏔️','🌊','🍀'], intrusos: ['🐶','🚗','🍪','⚽'] },
+    { categoria: 'comida',    itens: ['🍪','🍕','🍞','🥕','🌽','🥛','🍎','🍌'], intrusos: ['🐶','🚗','⭐','🎈'] },
+    { categoria: 'roupa',     itens: ['👕','👖','👗','👟','🧢','🧦','🧥','🧣'], intrusos: ['🐶','🍎','🚗','⚽'] },
+    { categoria: 'cor',       itens: ['🔴','🟢','🔵','🟡','🟠','🟣','⚫','⚪'], intrusos: ['🐶','🍎','🚗','⭐'] }
 ];
 
 const elementos = {
@@ -61,7 +61,7 @@ function selecionar(btn) {
         elementos.feedback.textContent = ' Isso! O ' + atual.intruso + ' não encaixa!';
         elementos.feedback.className = 'feedback success';
         playSuccess();
-        falar('Muito bem! O ' + atual.intruso + ' não encaixa com os outros!');
+        falar('Muito bem! Esse não encaixa com os outros!');
         setTimeout(carregarRodada, 1800);
     } else {
         wrongCount++;

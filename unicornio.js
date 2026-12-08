@@ -7,13 +7,13 @@ const STORAGE_KEY = 'mundodayoyo-unicornio';
 const TAREFAS_DIARIAS = [
     { id: 'cafe', nome: 'CAFÉ', emoji: '☀️', horaInicio: 6, horaFim: 10 },
     { id: 'dentes_manha', nome: 'DENTES', emoji: '🪥', horaInicio: 6, horaFim: 11 },
-    { id: 'almoco', nome: 'ALMOÇO', emoji: '�', horaInicio: 11, horaFim: 14 },
+    { id: 'almoco', nome: 'ALMOÇO', emoji: '🍽️', horaInicio: 11, horaFim: 14 },
     { id: 'dentes_almoco', nome: 'DENTES', emoji: '🪥', horaInicio: 11, horaFim: 15 },
     { id: 'banho', nome: 'BANHO', emoji: '🛁', horaInicio: 16, horaFim: 21 },
     { id: 'janta', nome: 'JANTA', emoji: '🌙', horaInicio: 17, horaFim: 21 },
     { id: 'dentes_noite', nome: 'DENTES', emoji: '🪥', horaInicio: 18, horaFim: 22 },
     { id: 'brincar', nome: 'BRINCAR', emoji: '⚽', horaInicio: 0, horaFim: 24 },
-    { id: 'carinho', nome: 'CARINHO', emoji: '�', horaInicio: 0, horaFim: 24 },
+    { id: 'carinho', nome: 'CARINHO', emoji: '💕', horaInicio: 0, horaFim: 24 },
 ];
 
 // Mensagens do unicórnio por ação
@@ -584,7 +584,7 @@ function atualizarAvatar() {
             mood.textContent = '🤒';
         } else if (estado.fome < 20) {
             unicorn.classList.add('mood-hungry');
-            mood.textContent = '�';
+            mood.textContent = '😋';
         } else if (estado.felicidade < 20 || media < 25) {
             unicorn.classList.add('mood-sad');
             mood.textContent = '😢';
@@ -610,10 +610,10 @@ function atualizarAvatar() {
             addIndicator(indicators, '🛁');
         }
         if (estado.felicidade < 25) {
-            addIndicator(indicators, '�');
+            addIndicator(indicators, '💔');
         }
         if (estado.energia < 15) {
-            addIndicator(indicators, '�');
+            addIndicator(indicators, '😴');
         }
         if (media >= 80) {
             addIndicator(indicators, '🌟');

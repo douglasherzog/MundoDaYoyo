@@ -14,8 +14,8 @@ const palavras = [
 ];
 
 const elementos = {
-    emoji: document.getElementById('word-emoji'),
-    nome: document.getElementById('word-name'),
+    emoji: document.getElementById('letter-word'),
+    nome: document.getElementById('letter-name'),
     options: document.getElementById('letters'),
     feedback: document.getElementById('feedback'),
     pontos: document.getElementById('pontos')
@@ -84,4 +84,4 @@ function vitoria() {
     falar('Parabéns! Você completou o jogo!');
 }
 
-iniciarRodada();
+iniciarRodada();

@@ -2,7 +2,7 @@ const emojis = ['🍎','🍌','🐶','🐱','🚗','🚌','🌳','🌻','⭐','�
 
 const elementos = {
     par: document.getElementById('par-imagens'),
-    options: document.getElementById('options'),
+    options: document.getElementById('opcoes'),
     feedback: document.getElementById('feedback'),
     pontos: document.getElementById('pontos')
 };
@@ -71,4 +71,4 @@ function vitoria() {
     falar('Parabéns! Você completou o jogo!');
 }
 
-iniciarRodada();
+iniciarRodada();
