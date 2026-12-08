@@ -19,6 +19,31 @@
                         <input type="checkbox" id="admin-modo-4anos">
                         <span><strong>Modo 4 anos</strong><br>Jogos mais fáceis: 5 rodadas, no máximo 3 opções e sem os jogos de ler e escrever.</span>
                     </label>
+                    <div class="admin-pausa">
+                        <strong>⏰ Lembrete de pausa</strong>
+                        <label>Pausa depois de
+                            <select id="admin-pausa-jogar">
+                                <option value="0">desligado</option>
+                                <option value="10">10 min</option>
+                                <option value="15">15 min</option>
+                                <option value="20">20 min</option>
+                                <option value="30">30 min</option>
+                                <option value="45">45 min</option>
+                                <option value="60">1 hora</option>
+                            </select>
+                            brincando
+                        </label>
+                        <label>A pausa dura
+                            <select id="admin-pausa-dura">
+                                <option value="2">2 min</option>
+                                <option value="3">3 min</option>
+                                <option value="5">5 min</option>
+                                <option value="10">10 min</option>
+                                <option value="15">15 min</option>
+                            </select>
+                        </label>
+                        <span id="admin-pausa-hoje" class="admin-pausa-hoje"></span>
+                    </div>
                     <div class="admin-offline" id="admin-offline">
                         <strong>📶 Jogar sem internet</strong>
                         <span id="admin-offline-texto">Verificando...</span>
@@ -59,6 +84,7 @@
         });
 
         ligarOffline();
+        ligarPausa();
 
         const slider = painel.querySelector("#admin-volume-slider");
         const valor = painel.querySelector("#admin-volume-value");
@@ -128,6 +154,33 @@
         criarPainel();
         painel.classList.add("visible");
         pedirStatusOffline();
+        mostrarTempoHoje();
+    }
+
+    // ----- Lembrete de pausa (pausa.js) -----
+    function ligarPausa() {
+        const jogar = painel.querySelector("#admin-pausa-jogar");
+        const dura = painel.querySelector("#admin-pausa-dura");
+        if (!window.YoyoPausa) { painel.querySelector(".admin-pausa").hidden = true; return; }
+        const c = YoyoPausa.config();
+        jogar.value = String(c.jogar);
+        dura.value = String(c.pausa);
+        const salvar = () => {
+            YoyoPausa.definir(parseInt(jogar.value, 10), parseInt(dura.value, 10));
+            dura.disabled = jogar.value === "0";
+        };
+        dura.disabled = jogar.value === "0";
+        jogar.addEventListener("change", salvar);
+        dura.addEventListener("change", salvar);
+    }
+
+    function mostrarTempoHoje() {
+        const alvo = painel && painel.querySelector("#admin-pausa-hoje");
+        if (!alvo || !window.YoyoPausa) return;
+        const m = YoyoPausa.minutosHoje();
+        const h = Math.floor(m / 60);
+        const tempo = h ? h + " h " + (m % 60) + " min" : m + " min";
+        alvo.textContent = "Hoje ela já brincou " + tempo + ".";
     }
 
     // ----- Modo sem internet: mostra quanto já está guardado no aparelho -----
