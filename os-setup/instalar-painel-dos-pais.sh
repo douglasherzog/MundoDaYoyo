@@ -13,7 +13,7 @@ if [ "$(id -u)" -ne 0 ]; then
 fi
 
 echo "1/2 Baixando o servidor do painel..."
-curl -fsSL "$REPO_RAW/admin-server.py" -o /usr/local/bin/mundodayoyo-admin-server.py
+curl -fsSL "$REPO_RAW/admin-server.py?v=$(date +%s)" -H "Cache-Control: no-cache" -o /usr/local/bin/mundodayoyo-admin-server.py
 chmod 755 /usr/local/bin/mundodayoyo-admin-server.py
 
 echo "2/2 Ligando o servico (inicia sozinho com o notebook)..."
