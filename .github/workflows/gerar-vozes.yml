@@ -1,0 +1,93 @@
+name: Gerar vozes (Piper)
+
+# Robo que grava a voz da Yoyo:
+# 1. junta todas as frases dos jogos (os-setup/coletar-frases.js)
+# 2. grava cada frase nova com o Piper, voz pt_BR (os-setup/gerar-vozes-piper.py)
+# 3. guarda os .mp3 e o manifest.json em audio/tts no proprio ramo
+# Nao roda no main: o main so recebe as vozes quando o Doug aprova o PR.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**', 'vozes/**']
+    paths:
+      - '*.js'
+      - '*.html'
+      - 'os-setup/coletar-frases.js'
+      - 'os-setup/gerar-vozes-piper.py'
+      - '.github/workflows/gerar-vozes.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vozes-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VOZ: pt_BR-faber-medium
+  VOZES_URL: https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR
+
+jobs:
+  vozes:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar ferramentas
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq sox ffmpeg
+          pip install -q piper-tts==1.9.0
+          npm init -y >/dev/null
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+
+      - name: Baixar vozes do Piper
+        run: |
+          mkdir -p /tmp/vozes
+          for v in faber/medium/pt_BR-faber-medium cadu/medium/pt_BR-cadu-medium jeff/medium/pt_BR-jeff-medium; do
+            n=$(basename $v)
+            curl -sSfL -o /tmp/vozes/$n.onnx      "$VOZES_URL/$v.onnx"
+            curl -sSfL -o /tmp/vozes/$n.onnx.json "$VOZES_URL/$v.onnx.json"
+          done
+          ls -la /tmp/vozes
+
+      - name: Juntar as frases dos jogos
+        run: node os-setup/coletar-frases.js
+
+      - name: Gravar as frases novas
+        run: python os-setup/gerar-vozes-piper.py --modelo /tmp/vozes/$VOZ.onnx
+
+      - name: Amostras para comparar vozes
+        run: |
+          printf '%s\n' 'Bem vinda ao fantástico mundo da Yoyo' 'Qual animal faz miau?' 'Muito bem! Você achou a cabeça' 'Parabéns! Você completou o jogo!' > /tmp/amostra.txt
+          gera() { python os-setup/gerar-vozes-piper.py --modelo /tmp/vozes/$1.onnx --pitch $2 --tempo $3 --frases /tmp/amostra.txt --saida amostras/$4 --sem-limpeza; }
+          gera pt_BR-faber-medium 300 1.05 1-faber-aguda
+          gera pt_BR-faber-medium 0 1 2-faber-natural
+          gera pt_BR-cadu-medium 300 1.05 3-cadu-aguda
+          gera pt_BR-jeff-medium 300 1.05 4-jeff-aguda
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: amostras-de-voz
+          path: amostras/
+
+      - name: Guardar as vozes no ramo
+        run: |
+          git config user.name "Robo das vozes"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio/tts
+          if git diff --cached --quiet; then echo "Nada novo."; exit 0; fi
+          git commit -q -m "Vozes gravadas com o Piper ($VOZ)"
+          git push
