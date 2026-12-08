@@ -395,6 +395,12 @@
 
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('sw.js').catch(() => {});
+            // guarda tudo no aparelho para jogar sem internet (sem pressa, em segundo plano)
+            navigator.serviceWorker.ready.then(function (reg) {
+                if (reg.active) reg.active.postMessage({ tipo: 'sincronizar' });
+            });
+            // pede ao navegador para não apagar a cópia guardada quando faltar espaço
+            if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
         }
     </script>
 </body>

@@ -19,6 +19,12 @@
                         <input type="checkbox" id="admin-modo-4anos">
                         <span><strong>Modo 4 anos</strong><br>Jogos mais fáceis: 5 rodadas, no máximo 3 opções e sem os jogos de ler e escrever.</span>
                     </label>
+                    <div class="admin-offline" id="admin-offline">
+                        <strong>📶 Jogar sem internet</strong>
+                        <span id="admin-offline-texto">Verificando...</span>
+                        <div class="admin-offline-barra"><div id="admin-offline-progresso"></div></div>
+                        <button id="admin-offline-baixar" class="admin-btn admin-offline-btn">📥 Guardar tudo agora</button>
+                    </div>
                     <div class="admin-volume">
                         <label for="admin-volume-slider">Volume do sistema</label>
                         <input type="range" id="admin-volume-slider" min="0" max="100" value="70">
@@ -51,6 +57,8 @@
             // recarrega para o jogo aberto ja usar o modo novo
             setTimeout(() => location.reload(), 300);
         });
+
+        ligarOffline();
 
         const slider = painel.querySelector("#admin-volume-slider");
         const valor = painel.querySelector("#admin-volume-value");
@@ -119,6 +127,45 @@
     function mostrarPainel() {
         criarPainel();
         painel.classList.add("visible");
+        pedirStatusOffline();
+    }
+
+    // ----- Modo sem internet: mostra quanto já está guardado no aparelho -----
+    function ligarOffline() {
+        const texto = painel.querySelector("#admin-offline-texto");
+        const barra = painel.querySelector("#admin-offline-progresso");
+        const botao = painel.querySelector("#admin-offline-baixar");
+        if (!("serviceWorker" in navigator) || location.protocol === "file:") {
+            texto.textContent = "Este navegador não guarda o jogo para usar sem internet.";
+            botao.hidden = true;
+            return;
+        }
+        navigator.serviceWorker.addEventListener("message", (e) => {
+            const d = e.data || {};
+            if (d.tipo !== "offline") return;
+            const feitos = d.app[0] + d.vozes[0];
+            const total = d.app[1] + d.vozes[1];
+            const pct = total ? Math.floor(feitos * 100 / total) : 0;
+            barra.style.width = pct + "%";
+            if (d.pronto) {
+                texto.textContent = "✅ Tudo guardado: funciona sem internet (" + d.vozes[1] + " falas).";
+            } else if (d.baixando) {
+                texto.textContent = "Guardando... " + pct + "% (" + d.vozes[0] + " de " + d.vozes[1] + " falas). Deixe a internet ligada.";
+            } else if (total) {
+                texto.textContent = "Guardado " + pct + "%. " + (d.erro ? "Ligue a internet e toque em Guardar tudo agora." : "Toque em Guardar tudo agora para terminar.");
+            } else {
+                texto.textContent = "Ainda não guardado. Ligue a internet e toque em Guardar tudo agora.";
+            }
+            botao.disabled = !!d.baixando;
+        });
+        botao.addEventListener("click", () => {
+            navigator.serviceWorker.ready.then((reg) => reg.active && reg.active.postMessage({ tipo: "sincronizar", forcar: true }));
+        });
+    }
+
+    function pedirStatusOffline() {
+        if (!("serviceWorker" in navigator) || location.protocol === "file:") return;
+        navigator.serviceWorker.ready.then((reg) => reg.active && reg.active.postMessage({ tipo: "status" }));
     }
 
     function esconderPainel() {

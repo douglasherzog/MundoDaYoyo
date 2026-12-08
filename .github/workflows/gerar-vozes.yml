@@ -13,6 +13,8 @@ on:
     paths:
       - '*.js'
       - '*.html'
+      - '*.css'
+      - 'os-setup/gerar-lista-offline.js'
       - 'os-setup/coletar-frases.js'
       - 'os-setup/gerar-vozes-piper.py'
       - '.github/workflows/gerar-vozes.yml'
@@ -83,11 +85,14 @@ jobs:
           name: amostras-de-voz
           path: amostras/
 
+      - name: Atualizar a lista do modo sem internet
+        run: node os-setup/gerar-lista-offline.js
+
       - name: Guardar as vozes no ramo
         run: |
           git config user.name "Robo das vozes"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add audio/tts
+          git add audio/tts offline.json
           if git diff --cached --quiet; then echo "Nada novo."; exit 0; fi
-          git commit -q -m "Vozes gravadas com o Piper ($VOZ)"
+          git commit -q -m "Vozes gravadas com o Piper ($VOZ) e lista do modo sem internet"
           git push

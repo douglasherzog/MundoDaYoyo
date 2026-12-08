@@ -2914,3 +2914,9 @@ body.modo-4-anos [data-dificil] { display: none !important; }
     .conq-grade { grid-template-columns: repeat(3, 1fr); }
 }
 .album-grid { display: block; padding: 10px 0; }
+
+/* ===== Painel dos pais: jogar sem internet ===== */
+.admin-offline { display: flex; flex-direction: column; gap: 6px; text-align: left; background: #F3F0FF; border-radius: 16px; padding: 12px 14px; margin: 12px 0; font-size: 0.95rem; }
+.admin-offline-barra { height: 12px; border-radius: 8px; background: #e0dcf5; overflow: hidden; }
+.admin-offline-barra div { height: 100%; width: 0; background: linear-gradient(90deg, #6c5ce7, #2ecc71); transition: width .4s ease; }
+.admin-offline-btn { align-self: flex-start; padding: 8px 14px; font-size: 0.95rem; }
