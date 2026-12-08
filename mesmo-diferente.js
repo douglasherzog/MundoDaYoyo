@@ -46,10 +46,10 @@ function verificar(resposta) {
     if (resposta === respostaCorreta) {
         pontos += 10;
         elementos.pontos.textContent = pontos;
-        elementos.feedback.textContent = ' Isso! São ' + respostaCorreta + 's!';
+        elementos.feedback.textContent = respostaCorreta === 'igual' ? ' Isso! São iguais!' : ' Isso! São diferentes!';
         elementos.feedback.className = 'feedback success';
         playSuccess();
-        falar('Isso! São ' + respostaCorreta + 's');
+        falar(respostaCorreta === 'igual' ? 'Isso! São iguais' : 'Isso! São diferentes');
         setTimeout(iniciarRodada, 1800);
     } else {
         pontos = Math.max(0, pontos - 2);
@@ -71,4 +71,4 @@ function vitoria() {
     falar('Parabéns! Você completou o jogo!');
 }
 
-iniciarRodada();
+iniciarRodada();
