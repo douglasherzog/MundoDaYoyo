@@ -154,7 +154,7 @@
         var gameCount = Object.keys(gamesPlayed).length;
         var totalPlays = Object.values(gamesPlayed).reduce(function (a, b) { return a + b; }, 0);
         var maxStreak = stats.maxStreak || 0;
-        var dailyStreak = stats.dailyStreak || 0;
+        var dailyStreak = window.YoyoAchievements ? YoyoAchievements.diasSeguidos() : (stats.dailyStreak || 0);
         var perfectGames = stats.perfectGames || 0;
 
         var badgeCount = earned.length;
