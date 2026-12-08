@@ -1015,6 +1015,7 @@ fa
 fada
 FADA
 FADA. êfe á dê á
+Falta um minutinho para a pausa.
 Fase 1! Encontre 2 pares!
 Fase 2! Encontre 3 pares!
 Fase 3! Encontre 4 pares!
@@ -1535,6 +1536,7 @@ Hmmm, que bom!
 Hoje a Yoyo vai brincar no parque!
 Hoje a Yoyo vai brincar no parque! Como a Yoyo se sente?
 Hoje é o aniversário do ursinho Bento!
+Hora da pausa! Vamos descansar os olhinhos, beber água e espreguiçar.
 Hora de descansar e dormir bem.
 Hora de dormir!
 Hora do banho! Fica cheirosa!
@@ -2884,6 +2886,7 @@ Primeiro café!
 Primeiro carinho!
 PRIMO HUMBERTO
 PRIMO ISAIAS
+Pronto! A pausa acabou. Pode voltar a brincar!
 Próximo
 pula
 Pula muito
