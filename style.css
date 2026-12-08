@@ -2939,3 +2939,13 @@ body.modo-4-anos [data-dificil] { display: none !important; }
     .historia-cena { font-size: 4.4rem; }
     .historia-texto { font-size: 1.2rem; }
 }
+
+/* ===== Emoções ===== */
+.emocao-cena { font-size: 6rem; line-height: 1.2; text-align: center; letter-spacing: 6px; }
+.emocao-cena.entrando { animation: historiaEntra .5s ease-out; }
+.emocao-texto { font-size: 1.5rem; font-weight: 700; color: #555; text-align: center; margin: 8px 12px; line-height: 1.4; }
+.emocao-opcao .cantiga-opcao-emoji { font-size: 3.6rem; }
+@media (max-width: 560px) {
+    .emocao-cena { font-size: 4.6rem; }
+    .emocao-texto { font-size: 1.2rem; }
+}
