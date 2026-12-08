@@ -2979,3 +2979,49 @@ html.em-pausa, html.em-pausa body { overflow: hidden; }
     .pausa-dicas li { font-size: 1rem; padding: 6px 10px; }
     .pausa-relogio { font-size: 2.6rem; }
 }
+
+/* ===== Desenhar e Colorir (novo) ===== */
+.desenho-jogo { display: flex; flex-direction: column; gap: 10px; }
+.desenho-figuras { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 8px; justify-content: center; flex-wrap: wrap; }
+.desenho-figura { width: 58px; height: 58px; border-radius: 16px; border: 3px solid #e0dcf5; background: #fff; font-size: 2rem; cursor: pointer; flex: 0 0 auto; padding: 0; }
+.desenho-figura.ativa { border-color: #6c5ce7; background: #F3F0FF; transform: scale(1.08); }
+.desenho-ferramentas { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.desenho-ferramenta, .desenho-acao { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 1.7rem; padding: 6px 12px; border-radius: 16px; border: 3px solid #e0dcf5; background: #fff; cursor: pointer; }
+.desenho-ferramenta span, .desenho-acao span { font-size: .8rem; font-weight: 700; color: #555; }
+.desenho-ferramenta.ativa { border-color: #6c5ce7; background: #F3F0FF; }
+.desenho-tamanho { width: 48px; height: 48px; border-radius: 50%; border: 3px solid #e0dcf5; background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.desenho-tamanho i { display: block; border-radius: 50%; background: #2d3436; }
+.desenho-tamanho.ativa { border-color: #6c5ce7; background: #F3F0FF; }
+.desenho-sep { width: 2px; height: 36px; background: #e0dcf5; }
+.desenho-cores { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.desenho-cor { width: 44px; height: 44px; border-radius: 50%; border: 3px solid rgba(0,0,0,.12); cursor: pointer; padding: 0; box-shadow: 0 2px 4px rgba(0,0,0,.15); }
+.desenho-cor.ativa { transform: scale(1.22); border: 4px solid #2d3436; }
+.desenho-papel { position: relative; width: 100%; max-width: 900px; margin: 0 auto; aspect-ratio: 900 / 640; background: #fff; border-radius: 18px; box-shadow: inset 0 0 0 3px #e0dcf5, 0 4px 12px rgba(0,0,0,.08); overflow: hidden; touch-action: none; cursor: crosshair; }
+.desenho-papel[data-ferramenta="balde"] { cursor: cell; }
+.desenho-papel canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#desenho-linhas { pointer-events: none; }
+.desenho-terminei { background: #00b894 !important; color: #fff !important; }
+.desenho-galeria-caixa h3 { text-align: center; margin: 6px 0; }
+.desenho-galeria { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; justify-content: center; flex-wrap: wrap; }
+.desenho-galeria img { width: 130px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.15); background: #fff; }
+@media (max-width: 560px) {
+    .desenho-figura { width: 46px; height: 46px; font-size: 1.5rem; border-radius: 12px; }
+    .desenho-figuras { flex-wrap: nowrap; justify-content: flex-start; }
+    .desenho-ferramenta, .desenho-acao { font-size: 1.3rem; padding: 4px 8px; }
+    .desenho-tamanho { width: 40px; height: 40px; }
+    .desenho-cor { width: 34px; height: 34px; }
+    .desenho-cores { gap: 6px; }
+    .desenho-galeria img { width: 96px; }
+}
+.desenho-mesa { display: flex; flex-direction: column; gap: 10px; }
+.desenho-lado { display: flex; flex-direction: column; gap: 10px; }
+@media (min-width: 900px) {
+    .desenho-mesa { flex-direction: row; align-items: flex-start; justify-content: center; }
+    .desenho-lado { width: 200px; flex: 0 0 200px; }
+    .desenho-ferramentas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .desenho-ferramentas .desenho-sep { display: none; }
+    .desenho-ferramenta, .desenho-acao { padding: 4px; font-size: 1.5rem; }
+    .desenho-tamanho { justify-self: center; }
+    .desenho-cores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; justify-items: center; }
+    .desenho-papel { flex: 1 1 auto; margin: 0; max-width: min(900px, calc((100vh - 330px) * 1.406)); }
+}
