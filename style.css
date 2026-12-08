@@ -2524,3 +2524,75 @@ body.game-page main.game {
     flex-wrap: wrap;
     justify-content: center;
 }
+
+/* ===== Menu em 4 mundos (cartões grandes para quem ainda não lê) ===== */
+.mundos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    padding: 10px;
+}
+.mundo-card {
+    font: inherit;
+    border: 4px solid #FFF;
+    border-radius: 32px;
+    background: linear-gradient(135deg, var(--cor1), var(--cor2));
+    color: #FFF;
+    min-height: 230px;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    text-shadow: 1px 2px 0 rgba(0, 0, 0, 0.18);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    animation: cardEntrance 0.5s ease-out backwards;
+    -webkit-tap-highlight-color: transparent;
+}
+.mundo-card:nth-child(2) { animation-delay: 0.08s; }
+.mundo-card:nth-child(3) { animation-delay: 0.16s; }
+.mundo-card:nth-child(4) { animation-delay: 0.24s; }
+.mundo-card:hover, .mundo-card:focus-visible { transform: scale(1.04) rotate(-1deg); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25); }
+.mundo-card:active { transform: scale(0.97); }
+.mundo-icone { font-size: 5.5rem; line-height: 1; animation: iconBounce 2.5s ease-in-out infinite; }
+.mundo-nome { font-size: 1.7rem; font-weight: 800; }
+.mundo-desc { font-size: 1.05rem; opacity: 0.95; }
+
+.mundo-topo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 4px 10px 14px;
+    padding: 12px 16px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, var(--cor1), var(--cor2));
+    color: #FFF;
+    text-shadow: 1px 2px 0 rgba(0, 0, 0, 0.18);
+}
+.mundo-topo h2 { font-size: 1.6rem; margin: 0; }
+.mundo-voltar {
+    font: inherit;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 18px;
+    padding: 12px 18px;
+    background: #FFF;
+    color: #555;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+.mundo-voltar:active { transform: scale(0.95); }
+body.dentro-do-mundo header p { display: none; }
+.mundos-grid[hidden], .mundo-jogos[hidden] { display: none; }
+
+@media (max-width: 560px) {
+    .mundos-grid { gap: 14px; padding: 4px; }
+    .mundo-card { min-height: 180px; border-radius: 26px; }
+    .mundo-icone { font-size: 4.2rem; }
+    .mundo-nome { font-size: 1.3rem; }
+    .mundo-desc { display: none; }
+}

@@ -21,30 +21,42 @@ const elementos = {
     btnNext: document.getElementById('btn-next')
 };
 
-function numeroPorExtenso(numero) {
-    const n = parseInt(numero, 10);
+const CENTENAS = ['', 'cento', 'duzentos', 'trezentos', 'quatrocentos', 'quinhentos',
+    'seiscentos', 'setecentos', 'oitocentos', 'novecentos'];
 
-    if (isNaN(n)) return '';
+function ate999(n) {
     if (nomesNumeros[n]) return nomesNumeros[n];
-
     if (n < 100) {
         const dezena = Math.floor(n / 10) * 10;
-        const unidade = n % 10;
-        if (unidade === 0) return nomesNumeros[dezena];
-        return nomesNumeros[dezena] + ' e ' + nomesNumeros[unidade];
+        return nomesNumeros[dezena] + ' e ' + nomesNumeros[n % 10];
     }
+    const resto = n % 100;
+    return CENTENAS[Math.floor(n / 100)] + (resto ? ' e ' + ate999(resto) : '');
+}
 
-    if (n < 1000) {
-        const centena = Math.floor(n / 100);
-        const resto = n % 100;
-        let texto = centena === 1 && resto === 0 ? 'cem' : nomesNumeros[centena] + ' centos';
-        if (resto > 0) {
-            texto += ' e ' + numeroPorExtenso(resto.toString());
-        }
-        return texto;
+// Partes da fala: numeros com milhar sao falados em 2 pedacos gravados
+// ("dois mil" + "e trezentos"), para nao precisar gravar 9 mil frases.
+function partesDoNumero(numero) {
+    const n = parseInt(numero, 10);
+    if (isNaN(n)) return [];
+    if (n < 1000) return [ate999(n)];
+    const milhar = Math.floor(n / 1000);
+    const resto = n % 1000;
+    const partes = [milhar === 1 ? 'mil' : ate999(milhar) + ' mil'];
+    if (resto) {
+        // "mil e cem", "mil e cinquenta", mas "mil duzentos e trinta"
+        const comE = resto < 100 || resto % 100 === 0;
+        partes.push((comE ? 'e ' : '') + ate999(resto));
     }
+    return partes;
+}
 
-    return n.toString();
+function numeroPorExtenso(numero) {
+    return partesDoNumero(numero).join(' ');
+}
+
+function falarNumero(numero) {
+    partesDoNumero(numero).forEach(function (parte) { falar(parte); });
 }
 
 function atualizarTela() {
@@ -77,7 +89,7 @@ function numeroSurpresa() {
     numeroAtual = numero.replace(/^0+/, '') || '0';
     atualizarTela();
     playSuccess();
-    falar(numeroPorExtenso(numeroAtual));
+    falarNumero(numeroAtual);
     elementos.feedback.textContent = '✨ Que número lindo!';
     elementos.feedback.className = 'feedback success';
 }
@@ -94,7 +106,7 @@ function criarTeclado() {
 
 elementos.btnSpeak.addEventListener('click', () => {
     if (numeroAtual) {
-        falar(numeroPorExtenso(numeroAtual));
+        falarNumero(numeroAtual);
     } else {
         falar('zero');
     }

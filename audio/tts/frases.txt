@@ -309,6 +309,105 @@ CEIA
 CEIA! Você ganhou!
 cem
 cenoura
+cento e cinco
+cento e cinquenta
+cento e cinquenta e cinco
+cento e cinquenta e dois
+cento e cinquenta e nove
+cento e cinquenta e oito
+cento e cinquenta e quatro
+cento e cinquenta e seis
+cento e cinquenta e sete
+cento e cinquenta e três
+cento e cinquenta e um
+cento e dez
+cento e dezenove
+cento e dezesseis
+cento e dezessete
+cento e dezoito
+cento e dois
+cento e doze
+cento e nove
+cento e noventa
+cento e noventa e cinco
+cento e noventa e dois
+cento e noventa e nove
+cento e noventa e oito
+cento e noventa e quatro
+cento e noventa e seis
+cento e noventa e sete
+cento e noventa e três
+cento e noventa e um
+cento e oitenta
+cento e oitenta e cinco
+cento e oitenta e dois
+cento e oitenta e nove
+cento e oitenta e oito
+cento e oitenta e quatro
+cento e oitenta e seis
+cento e oitenta e sete
+cento e oitenta e três
+cento e oitenta e um
+cento e oito
+cento e onze
+cento e quarenta
+cento e quarenta e cinco
+cento e quarenta e dois
+cento e quarenta e nove
+cento e quarenta e oito
+cento e quarenta e quatro
+cento e quarenta e seis
+cento e quarenta e sete
+cento e quarenta e três
+cento e quarenta e um
+cento e quatorze
+cento e quatro
+cento e quinze
+cento e seis
+cento e sessenta
+cento e sessenta e cinco
+cento e sessenta e dois
+cento e sessenta e nove
+cento e sessenta e oito
+cento e sessenta e quatro
+cento e sessenta e seis
+cento e sessenta e sete
+cento e sessenta e três
+cento e sessenta e um
+cento e sete
+cento e setenta
+cento e setenta e cinco
+cento e setenta e dois
+cento e setenta e nove
+cento e setenta e oito
+cento e setenta e quatro
+cento e setenta e seis
+cento e setenta e sete
+cento e setenta e três
+cento e setenta e um
+cento e três
+cento e treze
+cento e trinta
+cento e trinta e cinco
+cento e trinta e dois
+cento e trinta e nove
+cento e trinta e oito
+cento e trinta e quatro
+cento e trinta e seis
+cento e trinta e sete
+cento e trinta e três
+cento e trinta e um
+cento e um
+cento e vinte
+cento e vinte e cinco
+cento e vinte e dois
+cento e vinte e nove
+cento e vinte e oito
+cento e vinte e quatro
+cento e vinte e seis
+cento e vinte e sete
+cento e vinte e três
+cento e vinte e um
 cereja
 Cesta!
 chá
@@ -320,106 +419,7 @@ cheio
 chinelo
 chuva
 cinco
-cinco centos
-cinco centos e cinco
-cinco centos e cinquenta
-cinco centos e cinquenta e cinco
-cinco centos e cinquenta e dois
-cinco centos e cinquenta e nove
-cinco centos e cinquenta e oito
-cinco centos e cinquenta e quatro
-cinco centos e cinquenta e seis
-cinco centos e cinquenta e sete
-cinco centos e cinquenta e três
-cinco centos e cinquenta e um
-cinco centos e dez
-cinco centos e dezenove
-cinco centos e dezesseis
-cinco centos e dezessete
-cinco centos e dezoito
-cinco centos e dois
-cinco centos e doze
-cinco centos e nove
-cinco centos e noventa
-cinco centos e noventa e cinco
-cinco centos e noventa e dois
-cinco centos e noventa e nove
-cinco centos e noventa e oito
-cinco centos e noventa e quatro
-cinco centos e noventa e seis
-cinco centos e noventa e sete
-cinco centos e noventa e três
-cinco centos e noventa e um
-cinco centos e oitenta
-cinco centos e oitenta e cinco
-cinco centos e oitenta e dois
-cinco centos e oitenta e nove
-cinco centos e oitenta e oito
-cinco centos e oitenta e quatro
-cinco centos e oitenta e seis
-cinco centos e oitenta e sete
-cinco centos e oitenta e três
-cinco centos e oitenta e um
-cinco centos e oito
-cinco centos e onze
-cinco centos e quarenta
-cinco centos e quarenta e cinco
-cinco centos e quarenta e dois
-cinco centos e quarenta e nove
-cinco centos e quarenta e oito
-cinco centos e quarenta e quatro
-cinco centos e quarenta e seis
-cinco centos e quarenta e sete
-cinco centos e quarenta e três
-cinco centos e quarenta e um
-cinco centos e quatorze
-cinco centos e quatro
-cinco centos e quinze
-cinco centos e seis
-cinco centos e sessenta
-cinco centos e sessenta e cinco
-cinco centos e sessenta e dois
-cinco centos e sessenta e nove
-cinco centos e sessenta e oito
-cinco centos e sessenta e quatro
-cinco centos e sessenta e seis
-cinco centos e sessenta e sete
-cinco centos e sessenta e três
-cinco centos e sessenta e um
-cinco centos e sete
-cinco centos e setenta
-cinco centos e setenta e cinco
-cinco centos e setenta e dois
-cinco centos e setenta e nove
-cinco centos e setenta e oito
-cinco centos e setenta e quatro
-cinco centos e setenta e seis
-cinco centos e setenta e sete
-cinco centos e setenta e três
-cinco centos e setenta e um
-cinco centos e três
-cinco centos e treze
-cinco centos e trinta
-cinco centos e trinta e cinco
-cinco centos e trinta e dois
-cinco centos e trinta e nove
-cinco centos e trinta e oito
-cinco centos e trinta e quatro
-cinco centos e trinta e seis
-cinco centos e trinta e sete
-cinco centos e trinta e três
-cinco centos e trinta e um
-cinco centos e um
-cinco centos e vinte
-cinco centos e vinte e cinco
-cinco centos e vinte e dois
-cinco centos e vinte e nove
-cinco centos e vinte e oito
-cinco centos e vinte e quatro
-cinco centos e vinte e seis
-cinco centos e vinte e sete
-cinco centos e vinte e três
-cinco centos e vinte e um
+cinco mil
 cinquenta
 cinquenta e cinco
 cinquenta e dois
@@ -500,106 +500,7 @@ DISCIPULO! Você ganhou!
 doce
 doente
 dois
-dois centos
-dois centos e cinco
-dois centos e cinquenta
-dois centos e cinquenta e cinco
-dois centos e cinquenta e dois
-dois centos e cinquenta e nove
-dois centos e cinquenta e oito
-dois centos e cinquenta e quatro
-dois centos e cinquenta e seis
-dois centos e cinquenta e sete
-dois centos e cinquenta e três
-dois centos e cinquenta e um
-dois centos e dez
-dois centos e dezenove
-dois centos e dezesseis
-dois centos e dezessete
-dois centos e dezoito
-dois centos e dois
-dois centos e doze
-dois centos e nove
-dois centos e noventa
-dois centos e noventa e cinco
-dois centos e noventa e dois
-dois centos e noventa e nove
-dois centos e noventa e oito
-dois centos e noventa e quatro
-dois centos e noventa e seis
-dois centos e noventa e sete
-dois centos e noventa e três
-dois centos e noventa e um
-dois centos e oitenta
-dois centos e oitenta e cinco
-dois centos e oitenta e dois
-dois centos e oitenta e nove
-dois centos e oitenta e oito
-dois centos e oitenta e quatro
-dois centos e oitenta e seis
-dois centos e oitenta e sete
-dois centos e oitenta e três
-dois centos e oitenta e um
-dois centos e oito
-dois centos e onze
-dois centos e quarenta
-dois centos e quarenta e cinco
-dois centos e quarenta e dois
-dois centos e quarenta e nove
-dois centos e quarenta e oito
-dois centos e quarenta e quatro
-dois centos e quarenta e seis
-dois centos e quarenta e sete
-dois centos e quarenta e três
-dois centos e quarenta e um
-dois centos e quatorze
-dois centos e quatro
-dois centos e quinze
-dois centos e seis
-dois centos e sessenta
-dois centos e sessenta e cinco
-dois centos e sessenta e dois
-dois centos e sessenta e nove
-dois centos e sessenta e oito
-dois centos e sessenta e quatro
-dois centos e sessenta e seis
-dois centos e sessenta e sete
-dois centos e sessenta e três
-dois centos e sessenta e um
-dois centos e sete
-dois centos e setenta
-dois centos e setenta e cinco
-dois centos e setenta e dois
-dois centos e setenta e nove
-dois centos e setenta e oito
-dois centos e setenta e quatro
-dois centos e setenta e seis
-dois centos e setenta e sete
-dois centos e setenta e três
-dois centos e setenta e um
-dois centos e três
-dois centos e treze
-dois centos e trinta
-dois centos e trinta e cinco
-dois centos e trinta e dois
-dois centos e trinta e nove
-dois centos e trinta e oito
-dois centos e trinta e quatro
-dois centos e trinta e seis
-dois centos e trinta e sete
-dois centos e trinta e três
-dois centos e trinta e um
-dois centos e um
-dois centos e vinte
-dois centos e vinte e cinco
-dois centos e vinte e dois
-dois centos e vinte e nove
-dois centos e vinte e oito
-dois centos e vinte e quatro
-dois centos e vinte e seis
-dois centos e vinte e sete
-dois centos e vinte e três
-dois centos e vinte e um
+dois mil
 Domingo
 Dominó Clássico
 dormindo
@@ -607,21 +508,229 @@ Dormir
 DOUTORA
 DOUTORA! Curou a doença!
 doze
+duzentos
+duzentos e cinco
+duzentos e cinquenta
+duzentos e cinquenta e cinco
+duzentos e cinquenta e dois
+duzentos e cinquenta e nove
+duzentos e cinquenta e oito
+duzentos e cinquenta e quatro
+duzentos e cinquenta e seis
+duzentos e cinquenta e sete
+duzentos e cinquenta e três
+duzentos e cinquenta e um
+duzentos e dez
+duzentos e dezenove
+duzentos e dezesseis
+duzentos e dezessete
+duzentos e dezoito
+duzentos e dois
+duzentos e doze
+duzentos e nove
+duzentos e noventa
+duzentos e noventa e cinco
+duzentos e noventa e dois
+duzentos e noventa e nove
+duzentos e noventa e oito
+duzentos e noventa e quatro
+duzentos e noventa e seis
+duzentos e noventa e sete
+duzentos e noventa e três
+duzentos e noventa e um
+duzentos e oitenta
+duzentos e oitenta e cinco
+duzentos e oitenta e dois
+duzentos e oitenta e nove
+duzentos e oitenta e oito
+duzentos e oitenta e quatro
+duzentos e oitenta e seis
+duzentos e oitenta e sete
+duzentos e oitenta e três
+duzentos e oitenta e um
+duzentos e oito
+duzentos e onze
+duzentos e quarenta
+duzentos e quarenta e cinco
+duzentos e quarenta e dois
+duzentos e quarenta e nove
+duzentos e quarenta e oito
+duzentos e quarenta e quatro
+duzentos e quarenta e seis
+duzentos e quarenta e sete
+duzentos e quarenta e três
+duzentos e quarenta e um
+duzentos e quatorze
+duzentos e quatro
+duzentos e quinze
+duzentos e seis
+duzentos e sessenta
+duzentos e sessenta e cinco
+duzentos e sessenta e dois
+duzentos e sessenta e nove
+duzentos e sessenta e oito
+duzentos e sessenta e quatro
+duzentos e sessenta e seis
+duzentos e sessenta e sete
+duzentos e sessenta e três
+duzentos e sessenta e um
+duzentos e sete
+duzentos e setenta
+duzentos e setenta e cinco
+duzentos e setenta e dois
+duzentos e setenta e nove
+duzentos e setenta e oito
+duzentos e setenta e quatro
+duzentos e setenta e seis
+duzentos e setenta e sete
+duzentos e setenta e três
+duzentos e setenta e um
+duzentos e três
+duzentos e treze
+duzentos e trinta
+duzentos e trinta e cinco
+duzentos e trinta e dois
+duzentos e trinta e nove
+duzentos e trinta e oito
+duzentos e trinta e quatro
+duzentos e trinta e seis
+duzentos e trinta e sete
+duzentos e trinta e três
+duzentos e trinta e um
+duzentos e um
+duzentos e vinte
+duzentos e vinte e cinco
+duzentos e vinte e dois
+duzentos e vinte e nove
+duzentos e vinte e oito
+duzentos e vinte e quatro
+duzentos e vinte e seis
+duzentos e vinte e sete
+duzentos e vinte e três
+duzentos e vinte e um
 e
 E
 é
 É amarela e curva
 É amarelo e azedo
 É amarelo e tem grãozinhos
+e cem
+e cinco
+e cinquenta
+e cinquenta e cinco
+e cinquenta e dois
+e cinquenta e nove
+e cinquenta e oito
+e cinquenta e quatro
+e cinquenta e seis
+e cinquenta e sete
+e cinquenta e três
+e cinquenta e um
+e dez
+e dezenove
+e dezesseis
+e dezessete
+e dezoito
+e dois
+e doze
+e duzentos
 É laranja e os coelhos adoram
 É marrom e virou batata frita
+e nove
+e novecentos
+e noventa
+e noventa e cinco
+e noventa e dois
+e noventa e nove
+e noventa e oito
+e noventa e quatro
+e noventa e seis
+e noventa e sete
+e noventa e três
+e noventa e um
+e oitenta
+e oitenta e cinco
+e oitenta e dois
+e oitenta e nove
+e oitenta e oito
+e oitenta e quatro
+e oitenta e seis
+e oitenta e sete
+e oitenta e três
+e oitenta e um
+e oito
+e oitocentos
+e onze
+e quarenta
+e quarenta e cinco
+e quarenta e dois
+e quarenta e nove
+e quarenta e oito
+e quarenta e quatro
+e quarenta e seis
+e quarenta e sete
+e quarenta e três
+e quarenta e um
+e quatorze
+e quatro
+e quatrocentos
+e quinhentos
+e quinze
 É redonda e laranja
 É redondo e vermelho
+e seis
+e seiscentos
+e sessenta
+e sessenta e cinco
+e sessenta e dois
+e sessenta e nove
+e sessenta e oito
+e sessenta e quatro
+e sessenta e seis
+e sessenta e sete
+e sessenta e três
+e sessenta e um
+e sete
+e setecentos
+e setenta
+e setenta e cinco
+e setenta e dois
+e setenta e nove
+e setenta e oito
+e setenta e quatro
+e setenta e seis
+e setenta e sete
+e setenta e três
+e setenta e um
+e três
+e treze
+e trezentos
+e trinta
+e trinta e cinco
+e trinta e dois
+e trinta e nove
+e trinta e oito
+e trinta e quatro
+e trinta e seis
+e trinta e sete
+e trinta e três
+e trinta e um
+e um
 É verde e doce
 É verde e parece uma arvorezinha
 É verde por fora e vermelha por dentro
 É vermelha e crocante
 É vermelha e tem pontinhos
+e vinte
+e vinte e cinco
+e vinte e dois
+e vinte e nove
+e vinte e oito
+e vinte e quatro
+e vinte e seis
+e vinte e sete
+e vinte e três
+e vinte e um
 Eba! Cresci!
 êfe
 êle
@@ -1304,6 +1413,7 @@ MÊS! 30 dias seguidos!
 mesa
 Meu aniversário!
 miau
+mil
 MILAGRE
 MILAGRE! Você ganhou!
 milho
@@ -1674,6 +1784,10 @@ Muito bem! Você pescou uma lagosta!
 Muito bem! Você pescou uma lula!
 Muito bem! Você pescou uma tartaruga!
 Muito bem! VWXY
+Mundo das Brincadeiras
+Mundo das Descobertas
+Mundo das Letras
+Mundo dos Números
 muuu
 n
 N
@@ -1730,106 +1844,107 @@ Nova medalha: OBEDIENTE
 Nova medalha: OBEDIENTE!
 Nova medalha: RESSURREICAO
 nove
-nove centos
-nove centos e cinco
-nove centos e cinquenta
-nove centos e cinquenta e cinco
-nove centos e cinquenta e dois
-nove centos e cinquenta e nove
-nove centos e cinquenta e oito
-nove centos e cinquenta e quatro
-nove centos e cinquenta e seis
-nove centos e cinquenta e sete
-nove centos e cinquenta e três
-nove centos e cinquenta e um
-nove centos e dez
-nove centos e dezenove
-nove centos e dezesseis
-nove centos e dezessete
-nove centos e dezoito
-nove centos e dois
-nove centos e doze
-nove centos e nove
-nove centos e noventa
-nove centos e noventa e cinco
-nove centos e noventa e dois
-nove centos e noventa e nove
-nove centos e noventa e oito
-nove centos e noventa e quatro
-nove centos e noventa e seis
-nove centos e noventa e sete
-nove centos e noventa e três
-nove centos e noventa e um
-nove centos e oitenta
-nove centos e oitenta e cinco
-nove centos e oitenta e dois
-nove centos e oitenta e nove
-nove centos e oitenta e oito
-nove centos e oitenta e quatro
-nove centos e oitenta e seis
-nove centos e oitenta e sete
-nove centos e oitenta e três
-nove centos e oitenta e um
-nove centos e oito
-nove centos e onze
-nove centos e quarenta
-nove centos e quarenta e cinco
-nove centos e quarenta e dois
-nove centos e quarenta e nove
-nove centos e quarenta e oito
-nove centos e quarenta e quatro
-nove centos e quarenta e seis
-nove centos e quarenta e sete
-nove centos e quarenta e três
-nove centos e quarenta e um
-nove centos e quatorze
-nove centos e quatro
-nove centos e quinze
-nove centos e seis
-nove centos e sessenta
-nove centos e sessenta e cinco
-nove centos e sessenta e dois
-nove centos e sessenta e nove
-nove centos e sessenta e oito
-nove centos e sessenta e quatro
-nove centos e sessenta e seis
-nove centos e sessenta e sete
-nove centos e sessenta e três
-nove centos e sessenta e um
-nove centos e sete
-nove centos e setenta
-nove centos e setenta e cinco
-nove centos e setenta e dois
-nove centos e setenta e nove
-nove centos e setenta e oito
-nove centos e setenta e quatro
-nove centos e setenta e seis
-nove centos e setenta e sete
-nove centos e setenta e três
-nove centos e setenta e um
-nove centos e três
-nove centos e treze
-nove centos e trinta
-nove centos e trinta e cinco
-nove centos e trinta e dois
-nove centos e trinta e nove
-nove centos e trinta e oito
-nove centos e trinta e quatro
-nove centos e trinta e seis
-nove centos e trinta e sete
-nove centos e trinta e três
-nove centos e trinta e um
-nove centos e um
-nove centos e vinte
-nove centos e vinte e cinco
-nove centos e vinte e dois
-nove centos e vinte e nove
-nove centos e vinte e oito
-nove centos e vinte e quatro
-nove centos e vinte e seis
-nove centos e vinte e sete
-nove centos e vinte e três
-nove centos e vinte e um
+nove mil
+novecentos
+novecentos e cinco
+novecentos e cinquenta
+novecentos e cinquenta e cinco
+novecentos e cinquenta e dois
+novecentos e cinquenta e nove
+novecentos e cinquenta e oito
+novecentos e cinquenta e quatro
+novecentos e cinquenta e seis
+novecentos e cinquenta e sete
+novecentos e cinquenta e três
+novecentos e cinquenta e um
+novecentos e dez
+novecentos e dezenove
+novecentos e dezesseis
+novecentos e dezessete
+novecentos e dezoito
+novecentos e dois
+novecentos e doze
+novecentos e nove
+novecentos e noventa
+novecentos e noventa e cinco
+novecentos e noventa e dois
+novecentos e noventa e nove
+novecentos e noventa e oito
+novecentos e noventa e quatro
+novecentos e noventa e seis
+novecentos e noventa e sete
+novecentos e noventa e três
+novecentos e noventa e um
+novecentos e oitenta
+novecentos e oitenta e cinco
+novecentos e oitenta e dois
+novecentos e oitenta e nove
+novecentos e oitenta e oito
+novecentos e oitenta e quatro
+novecentos e oitenta e seis
+novecentos e oitenta e sete
+novecentos e oitenta e três
+novecentos e oitenta e um
+novecentos e oito
+novecentos e onze
+novecentos e quarenta
+novecentos e quarenta e cinco
+novecentos e quarenta e dois
+novecentos e quarenta e nove
+novecentos e quarenta e oito
+novecentos e quarenta e quatro
+novecentos e quarenta e seis
+novecentos e quarenta e sete
+novecentos e quarenta e três
+novecentos e quarenta e um
+novecentos e quatorze
+novecentos e quatro
+novecentos e quinze
+novecentos e seis
+novecentos e sessenta
+novecentos e sessenta e cinco
+novecentos e sessenta e dois
+novecentos e sessenta e nove
+novecentos e sessenta e oito
+novecentos e sessenta e quatro
+novecentos e sessenta e seis
+novecentos e sessenta e sete
+novecentos e sessenta e três
+novecentos e sessenta e um
+novecentos e sete
+novecentos e setenta
+novecentos e setenta e cinco
+novecentos e setenta e dois
+novecentos e setenta e nove
+novecentos e setenta e oito
+novecentos e setenta e quatro
+novecentos e setenta e seis
+novecentos e setenta e sete
+novecentos e setenta e três
+novecentos e setenta e um
+novecentos e três
+novecentos e treze
+novecentos e trinta
+novecentos e trinta e cinco
+novecentos e trinta e dois
+novecentos e trinta e nove
+novecentos e trinta e oito
+novecentos e trinta e quatro
+novecentos e trinta e seis
+novecentos e trinta e sete
+novecentos e trinta e três
+novecentos e trinta e um
+novecentos e um
+novecentos e vinte
+novecentos e vinte e cinco
+novecentos e vinte e dois
+novecentos e vinte e nove
+novecentos e vinte e oito
+novecentos e vinte e quatro
+novecentos e vinte e seis
+novecentos e vinte e sete
+novecentos e vinte e três
+novecentos e vinte e um
 noventa
 noventa e cinco
 noventa e dois
@@ -1882,106 +1997,107 @@ oitenta e sete
 oitenta e três
 oitenta e um
 oito
-oito centos
-oito centos e cinco
-oito centos e cinquenta
-oito centos e cinquenta e cinco
-oito centos e cinquenta e dois
-oito centos e cinquenta e nove
-oito centos e cinquenta e oito
-oito centos e cinquenta e quatro
-oito centos e cinquenta e seis
-oito centos e cinquenta e sete
-oito centos e cinquenta e três
-oito centos e cinquenta e um
-oito centos e dez
-oito centos e dezenove
-oito centos e dezesseis
-oito centos e dezessete
-oito centos e dezoito
-oito centos e dois
-oito centos e doze
-oito centos e nove
-oito centos e noventa
-oito centos e noventa e cinco
-oito centos e noventa e dois
-oito centos e noventa e nove
-oito centos e noventa e oito
-oito centos e noventa e quatro
-oito centos e noventa e seis
-oito centos e noventa e sete
-oito centos e noventa e três
-oito centos e noventa e um
-oito centos e oitenta
-oito centos e oitenta e cinco
-oito centos e oitenta e dois
-oito centos e oitenta e nove
-oito centos e oitenta e oito
-oito centos e oitenta e quatro
-oito centos e oitenta e seis
-oito centos e oitenta e sete
-oito centos e oitenta e três
-oito centos e oitenta e um
-oito centos e oito
-oito centos e onze
-oito centos e quarenta
-oito centos e quarenta e cinco
-oito centos e quarenta e dois
-oito centos e quarenta e nove
-oito centos e quarenta e oito
-oito centos e quarenta e quatro
-oito centos e quarenta e seis
-oito centos e quarenta e sete
-oito centos e quarenta e três
-oito centos e quarenta e um
-oito centos e quatorze
-oito centos e quatro
-oito centos e quinze
-oito centos e seis
-oito centos e sessenta
-oito centos e sessenta e cinco
-oito centos e sessenta e dois
-oito centos e sessenta e nove
-oito centos e sessenta e oito
-oito centos e sessenta e quatro
-oito centos e sessenta e seis
-oito centos e sessenta e sete
-oito centos e sessenta e três
-oito centos e sessenta e um
-oito centos e sete
-oito centos e setenta
-oito centos e setenta e cinco
-oito centos e setenta e dois
-oito centos e setenta e nove
-oito centos e setenta e oito
-oito centos e setenta e quatro
-oito centos e setenta e seis
-oito centos e setenta e sete
-oito centos e setenta e três
-oito centos e setenta e um
-oito centos e três
-oito centos e treze
-oito centos e trinta
-oito centos e trinta e cinco
-oito centos e trinta e dois
-oito centos e trinta e nove
-oito centos e trinta e oito
-oito centos e trinta e quatro
-oito centos e trinta e seis
-oito centos e trinta e sete
-oito centos e trinta e três
-oito centos e trinta e um
-oito centos e um
-oito centos e vinte
-oito centos e vinte e cinco
-oito centos e vinte e dois
-oito centos e vinte e nove
-oito centos e vinte e oito
-oito centos e vinte e quatro
-oito centos e vinte e seis
-oito centos e vinte e sete
-oito centos e vinte e três
-oito centos e vinte e um
+oito mil
+oitocentos
+oitocentos e cinco
+oitocentos e cinquenta
+oitocentos e cinquenta e cinco
+oitocentos e cinquenta e dois
+oitocentos e cinquenta e nove
+oitocentos e cinquenta e oito
+oitocentos e cinquenta e quatro
+oitocentos e cinquenta e seis
+oitocentos e cinquenta e sete
+oitocentos e cinquenta e três
+oitocentos e cinquenta e um
+oitocentos e dez
+oitocentos e dezenove
+oitocentos e dezesseis
+oitocentos e dezessete
+oitocentos e dezoito
+oitocentos e dois
+oitocentos e doze
+oitocentos e nove
+oitocentos e noventa
+oitocentos e noventa e cinco
+oitocentos e noventa e dois
+oitocentos e noventa e nove
+oitocentos e noventa e oito
+oitocentos e noventa e quatro
+oitocentos e noventa e seis
+oitocentos e noventa e sete
+oitocentos e noventa e três
+oitocentos e noventa e um
+oitocentos e oitenta
+oitocentos e oitenta e cinco
+oitocentos e oitenta e dois
+oitocentos e oitenta e nove
+oitocentos e oitenta e oito
+oitocentos e oitenta e quatro
+oitocentos e oitenta e seis
+oitocentos e oitenta e sete
+oitocentos e oitenta e três
+oitocentos e oitenta e um
+oitocentos e oito
+oitocentos e onze
+oitocentos e quarenta
+oitocentos e quarenta e cinco
+oitocentos e quarenta e dois
+oitocentos e quarenta e nove
+oitocentos e quarenta e oito
+oitocentos e quarenta e quatro
+oitocentos e quarenta e seis
+oitocentos e quarenta e sete
+oitocentos e quarenta e três
+oitocentos e quarenta e um
+oitocentos e quatorze
+oitocentos e quatro
+oitocentos e quinze
+oitocentos e seis
+oitocentos e sessenta
+oitocentos e sessenta e cinco
+oitocentos e sessenta e dois
+oitocentos e sessenta e nove
+oitocentos e sessenta e oito
+oitocentos e sessenta e quatro
+oitocentos e sessenta e seis
+oitocentos e sessenta e sete
+oitocentos e sessenta e três
+oitocentos e sessenta e um
+oitocentos e sete
+oitocentos e setenta
+oitocentos e setenta e cinco
+oitocentos e setenta e dois
+oitocentos e setenta e nove
+oitocentos e setenta e oito
+oitocentos e setenta e quatro
+oitocentos e setenta e seis
+oitocentos e setenta e sete
+oitocentos e setenta e três
+oitocentos e setenta e um
+oitocentos e três
+oitocentos e treze
+oitocentos e trinta
+oitocentos e trinta e cinco
+oitocentos e trinta e dois
+oitocentos e trinta e nove
+oitocentos e trinta e oito
+oitocentos e trinta e quatro
+oitocentos e trinta e seis
+oitocentos e trinta e sete
+oitocentos e trinta e três
+oitocentos e trinta e um
+oitocentos e um
+oitocentos e vinte
+oitocentos e vinte e cinco
+oitocentos e vinte e dois
+oitocentos e vinte e nove
+oitocentos e vinte e oito
+oitocentos e vinte e quatro
+oitocentos e vinte e seis
+oitocentos e vinte e sete
+oitocentos e vinte e três
+oitocentos e vinte e um
 Olha as peças que estão brilhando! Conta os pontinhos e encaixa onde tem o mesmo número!
 Olha as peças que estão brilhando! Conta os pontinhos e encaixa!
 Olha as peças que estão brilhando! Encaixa a peça com a mesma fruta!
@@ -2235,106 +2351,107 @@ quarenta e um
 Quarta
 quatorze
 quatro
-quatro centos
-quatro centos e cinco
-quatro centos e cinquenta
-quatro centos e cinquenta e cinco
-quatro centos e cinquenta e dois
-quatro centos e cinquenta e nove
-quatro centos e cinquenta e oito
-quatro centos e cinquenta e quatro
-quatro centos e cinquenta e seis
-quatro centos e cinquenta e sete
-quatro centos e cinquenta e três
-quatro centos e cinquenta e um
-quatro centos e dez
-quatro centos e dezenove
-quatro centos e dezesseis
-quatro centos e dezessete
-quatro centos e dezoito
-quatro centos e dois
-quatro centos e doze
-quatro centos e nove
-quatro centos e noventa
-quatro centos e noventa e cinco
-quatro centos e noventa e dois
-quatro centos e noventa e nove
-quatro centos e noventa e oito
-quatro centos e noventa e quatro
-quatro centos e noventa e seis
-quatro centos e noventa e sete
-quatro centos e noventa e três
-quatro centos e noventa e um
-quatro centos e oitenta
-quatro centos e oitenta e cinco
-quatro centos e oitenta e dois
-quatro centos e oitenta e nove
-quatro centos e oitenta e oito
-quatro centos e oitenta e quatro
-quatro centos e oitenta e seis
-quatro centos e oitenta e sete
-quatro centos e oitenta e três
-quatro centos e oitenta e um
-quatro centos e oito
-quatro centos e onze
-quatro centos e quarenta
-quatro centos e quarenta e cinco
-quatro centos e quarenta e dois
-quatro centos e quarenta e nove
-quatro centos e quarenta e oito
-quatro centos e quarenta e quatro
-quatro centos e quarenta e seis
-quatro centos e quarenta e sete
-quatro centos e quarenta e três
-quatro centos e quarenta e um
-quatro centos e quatorze
-quatro centos e quatro
-quatro centos e quinze
-quatro centos e seis
-quatro centos e sessenta
-quatro centos e sessenta e cinco
-quatro centos e sessenta e dois
-quatro centos e sessenta e nove
-quatro centos e sessenta e oito
-quatro centos e sessenta e quatro
-quatro centos e sessenta e seis
-quatro centos e sessenta e sete
-quatro centos e sessenta e três
-quatro centos e sessenta e um
-quatro centos e sete
-quatro centos e setenta
-quatro centos e setenta e cinco
-quatro centos e setenta e dois
-quatro centos e setenta e nove
-quatro centos e setenta e oito
-quatro centos e setenta e quatro
-quatro centos e setenta e seis
-quatro centos e setenta e sete
-quatro centos e setenta e três
-quatro centos e setenta e um
-quatro centos e três
-quatro centos e treze
-quatro centos e trinta
-quatro centos e trinta e cinco
-quatro centos e trinta e dois
-quatro centos e trinta e nove
-quatro centos e trinta e oito
-quatro centos e trinta e quatro
-quatro centos e trinta e seis
-quatro centos e trinta e sete
-quatro centos e trinta e três
-quatro centos e trinta e um
-quatro centos e um
-quatro centos e vinte
-quatro centos e vinte e cinco
-quatro centos e vinte e dois
-quatro centos e vinte e nove
-quatro centos e vinte e oito
-quatro centos e vinte e quatro
-quatro centos e vinte e seis
-quatro centos e vinte e sete
-quatro centos e vinte e três
-quatro centos e vinte e um
+quatro mil
+quatrocentos
+quatrocentos e cinco
+quatrocentos e cinquenta
+quatrocentos e cinquenta e cinco
+quatrocentos e cinquenta e dois
+quatrocentos e cinquenta e nove
+quatrocentos e cinquenta e oito
+quatrocentos e cinquenta e quatro
+quatrocentos e cinquenta e seis
+quatrocentos e cinquenta e sete
+quatrocentos e cinquenta e três
+quatrocentos e cinquenta e um
+quatrocentos e dez
+quatrocentos e dezenove
+quatrocentos e dezesseis
+quatrocentos e dezessete
+quatrocentos e dezoito
+quatrocentos e dois
+quatrocentos e doze
+quatrocentos e nove
+quatrocentos e noventa
+quatrocentos e noventa e cinco
+quatrocentos e noventa e dois
+quatrocentos e noventa e nove
+quatrocentos e noventa e oito
+quatrocentos e noventa e quatro
+quatrocentos e noventa e seis
+quatrocentos e noventa e sete
+quatrocentos e noventa e três
+quatrocentos e noventa e um
+quatrocentos e oitenta
+quatrocentos e oitenta e cinco
+quatrocentos e oitenta e dois
+quatrocentos e oitenta e nove
+quatrocentos e oitenta e oito
+quatrocentos e oitenta e quatro
+quatrocentos e oitenta e seis
+quatrocentos e oitenta e sete
+quatrocentos e oitenta e três
+quatrocentos e oitenta e um
+quatrocentos e oito
+quatrocentos e onze
+quatrocentos e quarenta
+quatrocentos e quarenta e cinco
+quatrocentos e quarenta e dois
+quatrocentos e quarenta e nove
+quatrocentos e quarenta e oito
+quatrocentos e quarenta e quatro
+quatrocentos e quarenta e seis
+quatrocentos e quarenta e sete
+quatrocentos e quarenta e três
+quatrocentos e quarenta e um
+quatrocentos e quatorze
+quatrocentos e quatro
+quatrocentos e quinze
+quatrocentos e seis
+quatrocentos e sessenta
+quatrocentos e sessenta e cinco
+quatrocentos e sessenta e dois
+quatrocentos e sessenta e nove
+quatrocentos e sessenta e oito
+quatrocentos e sessenta e quatro
+quatrocentos e sessenta e seis
+quatrocentos e sessenta e sete
+quatrocentos e sessenta e três
+quatrocentos e sessenta e um
+quatrocentos e sete
+quatrocentos e setenta
+quatrocentos e setenta e cinco
+quatrocentos e setenta e dois
+quatrocentos e setenta e nove
+quatrocentos e setenta e oito
+quatrocentos e setenta e quatro
+quatrocentos e setenta e seis
+quatrocentos e setenta e sete
+quatrocentos e setenta e três
+quatrocentos e setenta e um
+quatrocentos e três
+quatrocentos e treze
+quatrocentos e trinta
+quatrocentos e trinta e cinco
+quatrocentos e trinta e dois
+quatrocentos e trinta e nove
+quatrocentos e trinta e oito
+quatrocentos e trinta e quatro
+quatrocentos e trinta e seis
+quatrocentos e trinta e sete
+quatrocentos e trinta e três
+quatrocentos e trinta e um
+quatrocentos e um
+quatrocentos e vinte
+quatrocentos e vinte e cinco
+quatrocentos e vinte e dois
+quatrocentos e vinte e nove
+quatrocentos e vinte e oito
+quatrocentos e vinte e quatro
+quatrocentos e vinte e seis
+quatrocentos e vinte e sete
+quatrocentos e vinte e três
+quatrocentos e vinte e um
 quê
 Que carinho bom!
 Que comidinha boa!
@@ -2393,6 +2510,106 @@ Que linda menina! Escolha a ocasião!
 Que soninho!
 Que sorriso bonito!
 quente
+quinhentos
+quinhentos e cinco
+quinhentos e cinquenta
+quinhentos e cinquenta e cinco
+quinhentos e cinquenta e dois
+quinhentos e cinquenta e nove
+quinhentos e cinquenta e oito
+quinhentos e cinquenta e quatro
+quinhentos e cinquenta e seis
+quinhentos e cinquenta e sete
+quinhentos e cinquenta e três
+quinhentos e cinquenta e um
+quinhentos e dez
+quinhentos e dezenove
+quinhentos e dezesseis
+quinhentos e dezessete
+quinhentos e dezoito
+quinhentos e dois
+quinhentos e doze
+quinhentos e nove
+quinhentos e noventa
+quinhentos e noventa e cinco
+quinhentos e noventa e dois
+quinhentos e noventa e nove
+quinhentos e noventa e oito
+quinhentos e noventa e quatro
+quinhentos e noventa e seis
+quinhentos e noventa e sete
+quinhentos e noventa e três
+quinhentos e noventa e um
+quinhentos e oitenta
+quinhentos e oitenta e cinco
+quinhentos e oitenta e dois
+quinhentos e oitenta e nove
+quinhentos e oitenta e oito
+quinhentos e oitenta e quatro
+quinhentos e oitenta e seis
+quinhentos e oitenta e sete
+quinhentos e oitenta e três
+quinhentos e oitenta e um
+quinhentos e oito
+quinhentos e onze
+quinhentos e quarenta
+quinhentos e quarenta e cinco
+quinhentos e quarenta e dois
+quinhentos e quarenta e nove
+quinhentos e quarenta e oito
+quinhentos e quarenta e quatro
+quinhentos e quarenta e seis
+quinhentos e quarenta e sete
+quinhentos e quarenta e três
+quinhentos e quarenta e um
+quinhentos e quatorze
+quinhentos e quatro
+quinhentos e quinze
+quinhentos e seis
+quinhentos e sessenta
+quinhentos e sessenta e cinco
+quinhentos e sessenta e dois
+quinhentos e sessenta e nove
+quinhentos e sessenta e oito
+quinhentos e sessenta e quatro
+quinhentos e sessenta e seis
+quinhentos e sessenta e sete
+quinhentos e sessenta e três
+quinhentos e sessenta e um
+quinhentos e sete
+quinhentos e setenta
+quinhentos e setenta e cinco
+quinhentos e setenta e dois
+quinhentos e setenta e nove
+quinhentos e setenta e oito
+quinhentos e setenta e quatro
+quinhentos e setenta e seis
+quinhentos e setenta e sete
+quinhentos e setenta e três
+quinhentos e setenta e um
+quinhentos e três
+quinhentos e treze
+quinhentos e trinta
+quinhentos e trinta e cinco
+quinhentos e trinta e dois
+quinhentos e trinta e nove
+quinhentos e trinta e oito
+quinhentos e trinta e quatro
+quinhentos e trinta e seis
+quinhentos e trinta e sete
+quinhentos e trinta e três
+quinhentos e trinta e um
+quinhentos e um
+quinhentos e vinte
+quinhentos e vinte e cinco
+quinhentos e vinte e dois
+quinhentos e vinte e nove
+quinhentos e vinte e oito
+quinhentos e vinte e quatro
+quinhentos e vinte e seis
+quinhentos e vinte e sete
+quinhentos e vinte e três
+quinhentos e vinte e um
 Quinta
 quinze
 r
@@ -2440,106 +2657,107 @@ Segunda
 Segunda-feira
 Segunda-feira acabou! Você foi muito boa!
 seis
-seis centos
-seis centos e cinco
-seis centos e cinquenta
-seis centos e cinquenta e cinco
-seis centos e cinquenta e dois
-seis centos e cinquenta e nove
-seis centos e cinquenta e oito
-seis centos e cinquenta e quatro
-seis centos e cinquenta e seis
-seis centos e cinquenta e sete
-seis centos e cinquenta e três
-seis centos e cinquenta e um
-seis centos e dez
-seis centos e dezenove
-seis centos e dezesseis
-seis centos e dezessete
-seis centos e dezoito
-seis centos e dois
-seis centos e doze
-seis centos e nove
-seis centos e noventa
-seis centos e noventa e cinco
-seis centos e noventa e dois
-seis centos e noventa e nove
-seis centos e noventa e oito
-seis centos e noventa e quatro
-seis centos e noventa e seis
-seis centos e noventa e sete
-seis centos e noventa e três
-seis centos e noventa e um
-seis centos e oitenta
-seis centos e oitenta e cinco
-seis centos e oitenta e dois
-seis centos e oitenta e nove
-seis centos e oitenta e oito
-seis centos e oitenta e quatro
-seis centos e oitenta e seis
-seis centos e oitenta e sete
-seis centos e oitenta e três
-seis centos e oitenta e um
-seis centos e oito
-seis centos e onze
-seis centos e quarenta
-seis centos e quarenta e cinco
-seis centos e quarenta e dois
-seis centos e quarenta e nove
-seis centos e quarenta e oito
-seis centos e quarenta e quatro
-seis centos e quarenta e seis
-seis centos e quarenta e sete
-seis centos e quarenta e três
-seis centos e quarenta e um
-seis centos e quatorze
-seis centos e quatro
-seis centos e quinze
-seis centos e seis
-seis centos e sessenta
-seis centos e sessenta e cinco
-seis centos e sessenta e dois
-seis centos e sessenta e nove
-seis centos e sessenta e oito
-seis centos e sessenta e quatro
-seis centos e sessenta e seis
-seis centos e sessenta e sete
-seis centos e sessenta e três
-seis centos e sessenta e um
-seis centos e sete
-seis centos e setenta
-seis centos e setenta e cinco
-seis centos e setenta e dois
-seis centos e setenta e nove
-seis centos e setenta e oito
-seis centos e setenta e quatro
-seis centos e setenta e seis
-seis centos e setenta e sete
-seis centos e setenta e três
-seis centos e setenta e um
-seis centos e três
-seis centos e treze
-seis centos e trinta
-seis centos e trinta e cinco
-seis centos e trinta e dois
-seis centos e trinta e nove
-seis centos e trinta e oito
-seis centos e trinta e quatro
-seis centos e trinta e seis
-seis centos e trinta e sete
-seis centos e trinta e três
-seis centos e trinta e um
-seis centos e um
-seis centos e vinte
-seis centos e vinte e cinco
-seis centos e vinte e dois
-seis centos e vinte e nove
-seis centos e vinte e oito
-seis centos e vinte e quatro
-seis centos e vinte e seis
-seis centos e vinte e sete
-seis centos e vinte e três
-seis centos e vinte e um
+seis mil
+seiscentos
+seiscentos e cinco
+seiscentos e cinquenta
+seiscentos e cinquenta e cinco
+seiscentos e cinquenta e dois
+seiscentos e cinquenta e nove
+seiscentos e cinquenta e oito
+seiscentos e cinquenta e quatro
+seiscentos e cinquenta e seis
+seiscentos e cinquenta e sete
+seiscentos e cinquenta e três
+seiscentos e cinquenta e um
+seiscentos e dez
+seiscentos e dezenove
+seiscentos e dezesseis
+seiscentos e dezessete
+seiscentos e dezoito
+seiscentos e dois
+seiscentos e doze
+seiscentos e nove
+seiscentos e noventa
+seiscentos e noventa e cinco
+seiscentos e noventa e dois
+seiscentos e noventa e nove
+seiscentos e noventa e oito
+seiscentos e noventa e quatro
+seiscentos e noventa e seis
+seiscentos e noventa e sete
+seiscentos e noventa e três
+seiscentos e noventa e um
+seiscentos e oitenta
+seiscentos e oitenta e cinco
+seiscentos e oitenta e dois
+seiscentos e oitenta e nove
+seiscentos e oitenta e oito
+seiscentos e oitenta e quatro
+seiscentos e oitenta e seis
+seiscentos e oitenta e sete
+seiscentos e oitenta e três
+seiscentos e oitenta e um
+seiscentos e oito
+seiscentos e onze
+seiscentos e quarenta
+seiscentos e quarenta e cinco
+seiscentos e quarenta e dois
+seiscentos e quarenta e nove
+seiscentos e quarenta e oito
+seiscentos e quarenta e quatro
+seiscentos e quarenta e seis
+seiscentos e quarenta e sete
+seiscentos e quarenta e três
+seiscentos e quarenta e um
+seiscentos e quatorze
+seiscentos e quatro
+seiscentos e quinze
+seiscentos e seis
+seiscentos e sessenta
+seiscentos e sessenta e cinco
+seiscentos e sessenta e dois
+seiscentos e sessenta e nove
+seiscentos e sessenta e oito
+seiscentos e sessenta e quatro
+seiscentos e sessenta e seis
+seiscentos e sessenta e sete
+seiscentos e sessenta e três
+seiscentos e sessenta e um
+seiscentos e sete
+seiscentos e setenta
+seiscentos e setenta e cinco
+seiscentos e setenta e dois
+seiscentos e setenta e nove
+seiscentos e setenta e oito
+seiscentos e setenta e quatro
+seiscentos e setenta e seis
+seiscentos e setenta e sete
+seiscentos e setenta e três
+seiscentos e setenta e um
+seiscentos e três
+seiscentos e treze
+seiscentos e trinta
+seiscentos e trinta e cinco
+seiscentos e trinta e dois
+seiscentos e trinta e nove
+seiscentos e trinta e oito
+seiscentos e trinta e quatro
+seiscentos e trinta e seis
+seiscentos e trinta e sete
+seiscentos e trinta e três
+seiscentos e trinta e um
+seiscentos e um
+seiscentos e vinte
+seiscentos e vinte e cinco
+seiscentos e vinte e dois
+seiscentos e vinte e nove
+seiscentos e vinte e oito
+seiscentos e vinte e quatro
+seiscentos e vinte e seis
+seiscentos e vinte e sete
+seiscentos e vinte e três
+seiscentos e vinte e um
 sem acessório
 sem chapéu
 SEMANA
@@ -2555,106 +2773,107 @@ sessenta e sete
 sessenta e três
 sessenta e um
 sete
-sete centos
-sete centos e cinco
-sete centos e cinquenta
-sete centos e cinquenta e cinco
-sete centos e cinquenta e dois
-sete centos e cinquenta e nove
-sete centos e cinquenta e oito
-sete centos e cinquenta e quatro
-sete centos e cinquenta e seis
-sete centos e cinquenta e sete
-sete centos e cinquenta e três
-sete centos e cinquenta e um
-sete centos e dez
-sete centos e dezenove
-sete centos e dezesseis
-sete centos e dezessete
-sete centos e dezoito
-sete centos e dois
-sete centos e doze
-sete centos e nove
-sete centos e noventa
-sete centos e noventa e cinco
-sete centos e noventa e dois
-sete centos e noventa e nove
-sete centos e noventa e oito
-sete centos e noventa e quatro
-sete centos e noventa e seis
-sete centos e noventa e sete
-sete centos e noventa e três
-sete centos e noventa e um
-sete centos e oitenta
-sete centos e oitenta e cinco
-sete centos e oitenta e dois
-sete centos e oitenta e nove
-sete centos e oitenta e oito
-sete centos e oitenta e quatro
-sete centos e oitenta e seis
-sete centos e oitenta e sete
-sete centos e oitenta e três
-sete centos e oitenta e um
-sete centos e oito
-sete centos e onze
-sete centos e quarenta
-sete centos e quarenta e cinco
-sete centos e quarenta e dois
-sete centos e quarenta e nove
-sete centos e quarenta e oito
-sete centos e quarenta e quatro
-sete centos e quarenta e seis
-sete centos e quarenta e sete
-sete centos e quarenta e três
-sete centos e quarenta e um
-sete centos e quatorze
-sete centos e quatro
-sete centos e quinze
-sete centos e seis
-sete centos e sessenta
-sete centos e sessenta e cinco
-sete centos e sessenta e dois
-sete centos e sessenta e nove
-sete centos e sessenta e oito
-sete centos e sessenta e quatro
-sete centos e sessenta e seis
-sete centos e sessenta e sete
-sete centos e sessenta e três
-sete centos e sessenta e um
-sete centos e sete
-sete centos e setenta
-sete centos e setenta e cinco
-sete centos e setenta e dois
-sete centos e setenta e nove
-sete centos e setenta e oito
-sete centos e setenta e quatro
-sete centos e setenta e seis
-sete centos e setenta e sete
-sete centos e setenta e três
-sete centos e setenta e um
-sete centos e três
-sete centos e treze
-sete centos e trinta
-sete centos e trinta e cinco
-sete centos e trinta e dois
-sete centos e trinta e nove
-sete centos e trinta e oito
-sete centos e trinta e quatro
-sete centos e trinta e seis
-sete centos e trinta e sete
-sete centos e trinta e três
-sete centos e trinta e um
-sete centos e um
-sete centos e vinte
-sete centos e vinte e cinco
-sete centos e vinte e dois
-sete centos e vinte e nove
-sete centos e vinte e oito
-sete centos e vinte e quatro
-sete centos e vinte e seis
-sete centos e vinte e sete
-sete centos e vinte e três
-sete centos e vinte e um
+sete mil
+setecentos
+setecentos e cinco
+setecentos e cinquenta
+setecentos e cinquenta e cinco
+setecentos e cinquenta e dois
+setecentos e cinquenta e nove
+setecentos e cinquenta e oito
+setecentos e cinquenta e quatro
+setecentos e cinquenta e seis
+setecentos e cinquenta e sete
+setecentos e cinquenta e três
+setecentos e cinquenta e um
+setecentos e dez
+setecentos e dezenove
+setecentos e dezesseis
+setecentos e dezessete
+setecentos e dezoito
+setecentos e dois
+setecentos e doze
+setecentos e nove
+setecentos e noventa
+setecentos e noventa e cinco
+setecentos e noventa e dois
+setecentos e noventa e nove
+setecentos e noventa e oito
+setecentos e noventa e quatro
+setecentos e noventa e seis
+setecentos e noventa e sete
+setecentos e noventa e três
+setecentos e noventa e um
+setecentos e oitenta
+setecentos e oitenta e cinco
+setecentos e oitenta e dois
+setecentos e oitenta e nove
+setecentos e oitenta e oito
+setecentos e oitenta e quatro
+setecentos e oitenta e seis
+setecentos e oitenta e sete
+setecentos e oitenta e três
+setecentos e oitenta e um
+setecentos e oito
+setecentos e onze
+setecentos e quarenta
+setecentos e quarenta e cinco
+setecentos e quarenta e dois
+setecentos e quarenta e nove
+setecentos e quarenta e oito
+setecentos e quarenta e quatro
+setecentos e quarenta e seis
+setecentos e quarenta e sete
+setecentos e quarenta e três
+setecentos e quarenta e um
+setecentos e quatorze
+setecentos e quatro
+setecentos e quinze
+setecentos e seis
+setecentos e sessenta
+setecentos e sessenta e cinco
+setecentos e sessenta e dois
+setecentos e sessenta e nove
+setecentos e sessenta e oito
+setecentos e sessenta e quatro
+setecentos e sessenta e seis
+setecentos e sessenta e sete
+setecentos e sessenta e três
+setecentos e sessenta e um
+setecentos e sete
+setecentos e setenta
+setecentos e setenta e cinco
+setecentos e setenta e dois
+setecentos e setenta e nove
+setecentos e setenta e oito
+setecentos e setenta e quatro
+setecentos e setenta e seis
+setecentos e setenta e sete
+setecentos e setenta e três
+setecentos e setenta e um
+setecentos e três
+setecentos e treze
+setecentos e trinta
+setecentos e trinta e cinco
+setecentos e trinta e dois
+setecentos e trinta e nove
+setecentos e trinta e oito
+setecentos e trinta e quatro
+setecentos e trinta e seis
+setecentos e trinta e sete
+setecentos e trinta e três
+setecentos e trinta e um
+setecentos e um
+setecentos e vinte
+setecentos e vinte e cinco
+setecentos e vinte e dois
+setecentos e vinte e nove
+setecentos e vinte e oito
+setecentos e vinte e quatro
+setecentos e vinte e seis
+setecentos e vinte e sete
+setecentos e vinte e três
+setecentos e vinte e um
 setenta
 setenta e cinco
 setenta e dois
@@ -2738,107 +2957,108 @@ Toque nos ramos para agitar e dizer Hosana!
 touca
 tre
 três
-três centos
-três centos e cinco
-três centos e cinquenta
-três centos e cinquenta e cinco
-três centos e cinquenta e dois
-três centos e cinquenta e nove
-três centos e cinquenta e oito
-três centos e cinquenta e quatro
-três centos e cinquenta e seis
-três centos e cinquenta e sete
-três centos e cinquenta e três
-três centos e cinquenta e um
-três centos e dez
-três centos e dezenove
-três centos e dezesseis
-três centos e dezessete
-três centos e dezoito
-três centos e dois
-três centos e doze
-três centos e nove
-três centos e noventa
-três centos e noventa e cinco
-três centos e noventa e dois
-três centos e noventa e nove
-três centos e noventa e oito
-três centos e noventa e quatro
-três centos e noventa e seis
-três centos e noventa e sete
-três centos e noventa e três
-três centos e noventa e um
-três centos e oitenta
-três centos e oitenta e cinco
-três centos e oitenta e dois
-três centos e oitenta e nove
-três centos e oitenta e oito
-três centos e oitenta e quatro
-três centos e oitenta e seis
-três centos e oitenta e sete
-três centos e oitenta e três
-três centos e oitenta e um
-três centos e oito
-três centos e onze
-três centos e quarenta
-três centos e quarenta e cinco
-três centos e quarenta e dois
-três centos e quarenta e nove
-três centos e quarenta e oito
-três centos e quarenta e quatro
-três centos e quarenta e seis
-três centos e quarenta e sete
-três centos e quarenta e três
-três centos e quarenta e um
-três centos e quatorze
-três centos e quatro
-três centos e quinze
-três centos e seis
-três centos e sessenta
-três centos e sessenta e cinco
-três centos e sessenta e dois
-três centos e sessenta e nove
-três centos e sessenta e oito
-três centos e sessenta e quatro
-três centos e sessenta e seis
-três centos e sessenta e sete
-três centos e sessenta e três
-três centos e sessenta e um
-três centos e sete
-três centos e setenta
-três centos e setenta e cinco
-três centos e setenta e dois
-três centos e setenta e nove
-três centos e setenta e oito
-três centos e setenta e quatro
-três centos e setenta e seis
-três centos e setenta e sete
-três centos e setenta e três
-três centos e setenta e um
-três centos e três
-três centos e treze
-três centos e trinta
-três centos e trinta e cinco
-três centos e trinta e dois
-três centos e trinta e nove
-três centos e trinta e oito
-três centos e trinta e quatro
-três centos e trinta e seis
-três centos e trinta e sete
-três centos e trinta e três
-três centos e trinta e um
-três centos e um
-três centos e vinte
-três centos e vinte e cinco
-três centos e vinte e dois
-três centos e vinte e nove
-três centos e vinte e oito
-três centos e vinte e quatro
-três centos e vinte e seis
-três centos e vinte e sete
-três centos e vinte e três
-três centos e vinte e um
+três mil
 treze
+trezentos
+trezentos e cinco
+trezentos e cinquenta
+trezentos e cinquenta e cinco
+trezentos e cinquenta e dois
+trezentos e cinquenta e nove
+trezentos e cinquenta e oito
+trezentos e cinquenta e quatro
+trezentos e cinquenta e seis
+trezentos e cinquenta e sete
+trezentos e cinquenta e três
+trezentos e cinquenta e um
+trezentos e dez
+trezentos e dezenove
+trezentos e dezesseis
+trezentos e dezessete
+trezentos e dezoito
+trezentos e dois
+trezentos e doze
+trezentos e nove
+trezentos e noventa
+trezentos e noventa e cinco
+trezentos e noventa e dois
+trezentos e noventa e nove
+trezentos e noventa e oito
+trezentos e noventa e quatro
+trezentos e noventa e seis
+trezentos e noventa e sete
+trezentos e noventa e três
+trezentos e noventa e um
+trezentos e oitenta
+trezentos e oitenta e cinco
+trezentos e oitenta e dois
+trezentos e oitenta e nove
+trezentos e oitenta e oito
+trezentos e oitenta e quatro
+trezentos e oitenta e seis
+trezentos e oitenta e sete
+trezentos e oitenta e três
+trezentos e oitenta e um
+trezentos e oito
+trezentos e onze
+trezentos e quarenta
+trezentos e quarenta e cinco
+trezentos e quarenta e dois
+trezentos e quarenta e nove
+trezentos e quarenta e oito
+trezentos e quarenta e quatro
+trezentos e quarenta e seis
+trezentos e quarenta e sete
+trezentos e quarenta e três
+trezentos e quarenta e um
+trezentos e quatorze
+trezentos e quatro
+trezentos e quinze
+trezentos e seis
+trezentos e sessenta
+trezentos e sessenta e cinco
+trezentos e sessenta e dois
+trezentos e sessenta e nove
+trezentos e sessenta e oito
+trezentos e sessenta e quatro
+trezentos e sessenta e seis
+trezentos e sessenta e sete
+trezentos e sessenta e três
+trezentos e sessenta e um
+trezentos e sete
+trezentos e setenta
+trezentos e setenta e cinco
+trezentos e setenta e dois
+trezentos e setenta e nove
+trezentos e setenta e oito
+trezentos e setenta e quatro
+trezentos e setenta e seis
+trezentos e setenta e sete
+trezentos e setenta e três
+trezentos e setenta e um
+trezentos e três
+trezentos e treze
+trezentos e trinta
+trezentos e trinta e cinco
+trezentos e trinta e dois
+trezentos e trinta e nove
+trezentos e trinta e oito
+trezentos e trinta e quatro
+trezentos e trinta e seis
+trezentos e trinta e sete
+trezentos e trinta e três
+trezentos e trinta e um
+trezentos e um
+trezentos e vinte
+trezentos e vinte e cinco
+trezentos e vinte e dois
+trezentos e vinte e nove
+trezentos e vinte e oito
+trezentos e vinte e quatro
+trezentos e vinte e seis
+trezentos e vinte e sete
+trezentos e vinte e três
+trezentos e vinte e um
 triângulo
 Trigo vira pão e depois sanduíche!
 trinta
@@ -2862,105 +3082,6 @@ Uau! A joaninha ficou linda!
 um
 um baiacu
 um caranguejo
-um centos e cinco
-um centos e cinquenta
-um centos e cinquenta e cinco
-um centos e cinquenta e dois
-um centos e cinquenta e nove
-um centos e cinquenta e oito
-um centos e cinquenta e quatro
-um centos e cinquenta e seis
-um centos e cinquenta e sete
-um centos e cinquenta e três
-um centos e cinquenta e um
-um centos e dez
-um centos e dezenove
-um centos e dezesseis
-um centos e dezessete
-um centos e dezoito
-um centos e dois
-um centos e doze
-um centos e nove
-um centos e noventa
-um centos e noventa e cinco
-um centos e noventa e dois
-um centos e noventa e nove
-um centos e noventa e oito
-um centos e noventa e quatro
-um centos e noventa e seis
-um centos e noventa e sete
-um centos e noventa e três
-um centos e noventa e um
-um centos e oitenta
-um centos e oitenta e cinco
-um centos e oitenta e dois
-um centos e oitenta e nove
-um centos e oitenta e oito
-um centos e oitenta e quatro
-um centos e oitenta e seis
-um centos e oitenta e sete
-um centos e oitenta e três
-um centos e oitenta e um
-um centos e oito
-um centos e onze
-um centos e quarenta
-um centos e quarenta e cinco
-um centos e quarenta e dois
-um centos e quarenta e nove
-um centos e quarenta e oito
-um centos e quarenta e quatro
-um centos e quarenta e seis
-um centos e quarenta e sete
-um centos e quarenta e três
-um centos e quarenta e um
-um centos e quatorze
-um centos e quatro
-um centos e quinze
-um centos e seis
-um centos e sessenta
-um centos e sessenta e cinco
-um centos e sessenta e dois
-um centos e sessenta e nove
-um centos e sessenta e oito
-um centos e sessenta e quatro
-um centos e sessenta e seis
-um centos e sessenta e sete
-um centos e sessenta e três
-um centos e sessenta e um
-um centos e sete
-um centos e setenta
-um centos e setenta e cinco
-um centos e setenta e dois
-um centos e setenta e nove
-um centos e setenta e oito
-um centos e setenta e quatro
-um centos e setenta e seis
-um centos e setenta e sete
-um centos e setenta e três
-um centos e setenta e um
-um centos e três
-um centos e treze
-um centos e trinta
-um centos e trinta e cinco
-um centos e trinta e dois
-um centos e trinta e nove
-um centos e trinta e oito
-um centos e trinta e quatro
-um centos e trinta e seis
-um centos e trinta e sete
-um centos e trinta e três
-um centos e trinta e um
-um centos e um
-um centos e vinte
-um centos e vinte e cinco
-um centos e vinte e dois
-um centos e vinte e nove
-um centos e vinte e oito
-um centos e vinte e quatro
-um centos e vinte e seis
-um centos e vinte e sete
-um centos e vinte e três
-um centos e vinte e um
 um golfinho
 um peixe colorido
 um peixinho
@@ -3014,6 +3135,7 @@ viol
 você
 Você achou a joaninha todas as vezes!
 Você tocou todas! Linda música!
+Voltar para os mundos
 Voltou 3 dias seguidos!
 Voltou 7 dias seguidos!
 vovó

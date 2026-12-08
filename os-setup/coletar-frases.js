@@ -73,7 +73,7 @@ const RECEITAS = {
     'numeros.html': () => [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => 'Muito bem! São ' + numeroPorExtenso(n)),
     'formar-numeros.html': () => {
         const l = digitos.slice();
-        for (let n = 0; n <= 999; n++) l.push(numeroPorExtenso(String(n)));
+        for (let n = 0; n <= 9999; n++) l.push(...partesDoNumero(String(n)));
         return l;
     },
     'memorias.html': () => FASES.map((f, i) => 'Fase ' + (i + 1) + '! Encontre ' + f.pares + ' pares!'),
