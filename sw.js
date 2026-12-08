@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mundo-yoyo-v13';
+const CACHE_NAME = 'mundo-yoyo-v14';
 const ASSETS = [
     './',
     './index.html',
