@@ -2870,3 +2870,5 @@ body.modo-4-anos [data-dificil] { display: none !important; }
     .cantiga-opcao-emoji { font-size: 2.4rem; }
 }
 .rima-emoji { font-size: 6rem; line-height: 1.1; }
+.cantiga-letra.completando .cantiga-verso:not(.cantando) { display: none; }
+.cantiga-letra.completando .cantiga-verso.cantando { font-size: 1.6rem; transform: none; }

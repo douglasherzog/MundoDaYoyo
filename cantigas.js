@@ -175,6 +175,7 @@ function mostrarEscolha() {
 // ---------- Ouvir ----------
 function desenharLetra() {
     el.letra.innerHTML = '';
+    el.letra.classList.remove('completando');
     cantiga.versos.forEach((v, i) => {
         const d = document.createElement('div');
         d.className = 'cantiga-verso';
@@ -229,6 +230,7 @@ function completar() {
     const quantas = YoyoModo.ligado() ? 3 : cantiga.lacunas.length;
     lacunas = cantiga.lacunas.slice(0, quantas);
     lacunaAtual = 0;
+    el.letra.classList.add('completando'); // mostra so o verso da vez
     el.aviso.textContent = '🧩 Qual palavra falta?';
     proximaLacuna();
 }
@@ -268,6 +270,7 @@ function proximaLacuna() {
     });
     el.feedback.textContent = '';
     el.feedback.className = 'feedback';
+    el.opcoes.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     falar(perguntaLacuna(cantiga, l), { interromper: true });
 }
 
@@ -299,6 +302,7 @@ function verificar(op, botao, vazio) {
 function vitoria() {
     travado = true;
     el.opcoes.innerHTML = '';
+    el.letra.classList.remove('completando');
     el.letra.querySelectorAll('.cantiga-verso').forEach(v => v.classList.remove('cantando'));
     el.aviso.textContent = '🎉 Você completou a cantiga!';
     el.bicho.classList.add('dancando');
