@@ -46,6 +46,11 @@
                     <span class="mundo-nome">Meu Álbum</span>
                     <span class="mundo-desc" id="album-contagem">Figurinhas que você ganhou</span>
                 </button>
+                <button type="button" class="mundo-card mundo-album" data-mundo="conquistas" data-speak="Minhas conquistas" style="--cor1:#F7B731;--cor2:#FFD86B">
+                    <span class="mundo-icone">🏆</span>
+                    <span class="mundo-nome">Conquistas</span>
+                    <span class="mundo-desc" id="conquistas-contagem">Medalhas e dias seguidos</span>
+                </button>
             </div>
 
             <section class="mundo-jogos" data-mundo="letras" hidden>
@@ -296,6 +301,14 @@
                 <p class="album-dica">Termine um jogo para ganhar uma figurinha nova!</p>
                 <div class="album-grid" id="album-grid"></div>
             </section>
+            <section class="mundo-jogos" data-mundo="conquistas" hidden>
+                <div class="mundo-topo" style="--cor1:#F7B731;--cor2:#FFD86B">
+                    <button type="button" class="mundo-voltar" data-speak="Voltar para os mundos">⬅️ Mundos</button>
+                    <h2>🏆 Minhas Conquistas</h2>
+                </div>
+                <p class="album-dica">Toque numa medalha para ouvir o que ela é.</p>
+                <div class="conquistas-conteudo" id="conquistas-conteudo"></div>
+            </section>
         </main>
 
         <footer>
@@ -341,6 +354,9 @@
             if (mundo === 'album' && window.YoyoFigurinhas) {
                 YoyoFigurinhas.montarAlbum(document.getElementById('album-grid'));
             }
+            if (mundo === 'conquistas' && window.YoyoAchievements) {
+                YoyoAchievements.montarConquistas(document.getElementById('conquistas-conteudo'));
+            }
             if (achou) {
                 sessionStorage.setItem('mundoAberto', mundo);
                 if (falarNome) {
@@ -369,6 +385,12 @@
         if (window.YoyoFigurinhas) {
             document.getElementById('album-contagem').textContent =
                 YoyoFigurinhas.quantas() + ' de ' + YoyoFigurinhas.lista.length + ' figurinhas';
+        }
+        if (window.YoyoAchievements) {
+            var diasSeg = YoyoAchievements.diasSeguidos();
+            document.getElementById('conquistas-contagem').textContent =
+                (diasSeg > 0 ? '🔥 ' + diasSeg + (diasSeg === 1 ? ' dia' : ' dias') + ' · ' : '') +
+                YoyoAchievements.getEarnedBadges().length + ' medalhas';
         }
 
         if ('serviceWorker' in navigator) {

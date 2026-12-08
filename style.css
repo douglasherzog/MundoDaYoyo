@@ -2619,7 +2619,7 @@ body.modo-4-anos [data-dificil] { display: none !important; }
 .admin-modo input { width: 26px; height: 26px; flex-shrink: 0; margin-top: 2px; }
 
 /* ===== Álbum de figurinhas ===== */
-.mundo-album { grid-column: 1 / -1; min-height: 150px; flex-direction: row; gap: 18px; }
+.mundo-album { min-height: 150px; flex-direction: row; gap: 18px; }
 .mundo-album .mundo-icone { font-size: 4.5rem; }
 .mundo-album .mundo-nome { display: block; }
 .album-dica { text-align: center; color: #777; font-size: 1.1rem; margin: 0 10px 12px; }
@@ -2872,3 +2872,45 @@ body.modo-4-anos [data-dificil] { display: none !important; }
 .rima-emoji { font-size: 6rem; line-height: 1.1; }
 .cantiga-letra.completando .cantiga-verso:not(.cantando) { display: none; }
 .cantiga-letra.completando .cantiga-verso.cantando { font-size: 1.6rem; transform: none; }
+
+/* ===== Álbum por páginas ===== */
+.album-abas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 0 10px 6px; }
+.album-aba { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border: 3px solid #E6DAF5; border-radius: 18px; background: #fff; color: #7a5ea8; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+.album-aba-emoji { font-size: 1.8rem; }
+.album-aba small { color: #999; font-weight: 600; }
+.album-aba.ativa { background: linear-gradient(135deg, #B57EDC, #E0B0FF); border-color: #fff; color: #fff; box-shadow: 0 4px 12px rgba(181,126,220,.4); }
+.album-aba.ativa small { color: #fff; }
+.album-aba.completa::after { content: '✔'; color: #2ecc71; font-weight: 900; }
+.album-pagina { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 14px; padding: 10px; }
+
+/* ===== Página de conquistas ===== */
+.conquistas-conteudo { padding: 0 10px 10px; }
+.conq-dias { width: 100%; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center; text-align: left; padding: 16px 18px; border: 4px solid #fff; border-radius: 26px; background: linear-gradient(135deg, #FFF3D6, #FFE1E1); box-shadow: 0 6px 16px rgba(0,0,0,.12); cursor: pointer; font: inherit; color: #5a3d2b; }
+.conq-dias.acesa { background: linear-gradient(135deg, #FFE08A, #FF9F7A); }
+.conq-fogo { font-size: 3.6rem; line-height: 1; display: flex; align-items: center; gap: 4px; grid-row: span 1; }
+.conq-fogo span { font-size: 3rem; font-weight: 900; color: #fff; text-shadow: 2px 3px 0 rgba(0,0,0,.18); }
+.conq-dias-texto { display: flex; flex-direction: column; gap: 2px; }
+.conq-dias-texto strong { font-size: 1.5rem; }
+.conq-dias-texto small { font-size: 0.95rem; opacity: .85; }
+.conq-semana { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 6px; }
+.conq-dia { display: flex; flex-direction: column; align-items: center; padding: 6px 0; border-radius: 14px; background: rgba(255,255,255,.55); }
+.conq-dia b { font-size: 1.4rem; line-height: 1.2; color: #c9b8a8; }
+.conq-dia.jogou { background: #fff; }
+.conq-dia.hoje { outline: 3px solid #fff; }
+.conq-dia small { font-size: .8rem; font-weight: 700; }
+.conq-titulo { color: #6c5ce7; font-size: 1.4rem; margin: 18px 0 8px; text-align: center; }
+.conq-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 12px; }
+.conq-item { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 6px; border: 3px dashed #ddd; border-radius: 20px; background: #f5f5f5; font: inherit; cursor: pointer; }
+.conq-item .conq-icone { font-size: 2.6rem; filter: grayscale(1); opacity: .45; }
+.conq-item .conq-nome { font-size: .85rem; font-weight: 700; color: #999; text-align: center; line-height: 1.2; }
+.conq-item.tem { border: 4px solid #fff; background: linear-gradient(135deg, #FFF9C4, #FFD54F); box-shadow: 0 4px 12px rgba(255,213,79,.45); }
+.conq-item.acessorio.tem { background: linear-gradient(135deg, #E1BEE7, #F8BBD0); }
+.conq-item.tem .conq-icone { filter: none; opacity: 1; }
+.conq-item.tem .conq-nome { color: #5a4a2a; }
+.conq-cadeado { position: absolute; top: 6px; right: 8px; font-size: .9rem; }
+.conq-item:active { transform: scale(.94); }
+@media (max-width: 560px) {
+    .album-aba span:not(.album-aba-emoji) { font-size: .7rem; }
+    .conq-grade { grid-template-columns: repeat(3, 1fr); }
+}
+.album-grid { display: block; padding: 10px 0; }

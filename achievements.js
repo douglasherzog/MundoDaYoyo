@@ -7,21 +7,31 @@
     var TRACK_KEY = 'yoyo_stats';
 
     /* ===== BADGE DEFINITIONS ===== */
+    // desc = o que ela fez (quando já ganhou); meta = o que falta fazer (quando ainda não ganhou)
+    function figurinhasTenho() { return window.YoyoFigurinhas ? YoyoFigurinhas.quantas() : 0; }
+    function figurinhasTotal() { return window.YoyoFigurinhas ? YoyoFigurinhas.lista.length : 48; }
+    function cantigasFeitas() { try { return (JSON.parse(localStorage.getItem('yoyo_cantigas_feitas')) || []).length; } catch (e) { return 0; } }
     var BADGES = [
-        { id: 'first_star', icon: '⭐', name: 'Primeira Estrela', desc: 'Ganhou sua primeira estrela!', condition: function (s) { return s.totalStars >= 1; } },
-        { id: 'ten_stars', icon: '🌟', name: 'Dez Estrelas', desc: 'Juntou 10 estrelas!', condition: function (s) { return s.totalStars >= 10; } },
-        { id: 'fifty_stars', icon: '✨', name: 'Colecionadora', desc: 'Juntou 50 estrelas!', condition: function (s) { return s.totalStars >= 50; } },
-        { id: 'hundred_stars', icon: '💫', name: 'Centenária', desc: 'Juntou 100 estrelas!', condition: function (s) { return s.totalStars >= 100; } },
-        { id: 'streak3', icon: '🔥', name: 'Três Seguidos', desc: 'Acertou 3 sem errar!', condition: function (s) { return s.maxStreak >= 3; } },
-        { id: 'streak5', icon: '⚡', name: 'Cinco Seguidos', desc: 'Acertou 5 sem errar!', condition: function (s) { return s.maxStreak >= 5; } },
-        { id: 'streak10', icon: '🏆', name: 'Imparável!', desc: 'Acertou 10 sem errar!', condition: function (s) { return s.maxStreak >= 10; } },
-        { id: 'games5', icon: '🎮', name: 'Exploradora', desc: 'Jogou 5 jogos diferentes!', condition: function (s) { return Object.keys(s.gamesPlayed).length >= 5; } },
-        { id: 'games10', icon: '🗺️', name: 'Aventureira', desc: 'Jogou 10 jogos diferentes!', condition: function (s) { return Object.keys(s.gamesPlayed).length >= 10; } },
-        { id: 'games_all', icon: '👑', name: 'Rainha do Mundo', desc: 'Jogou todos os jogos!', condition: function (s) { return Object.keys(s.gamesPlayed).length >= 20; } },
-        { id: 'daily3', icon: '📅', name: 'Constância', desc: 'Voltou 3 dias seguidos!', condition: function (s) { return s.dailyStreak >= 3; } },
-        { id: 'daily7', icon: '🎖️', name: 'Semana Perfeita', desc: 'Voltou 7 dias seguidos!', condition: function (s) { return s.dailyStreak >= 7; } },
-        { id: 'perfect_game', icon: '💯', name: 'Jogo Perfeito', desc: 'Completou um jogo sem errar!', condition: function (s) { return s.perfectGames >= 1; } },
-        { id: 'perfect5', icon: '🎯', name: 'Perfeição', desc: '5 jogos perfeitos!', condition: function (s) { return s.perfectGames >= 5; } }
+        { id: 'first_star', icon: '⭐', name: 'Primeira Estrela', desc: 'Ganhou sua primeira estrela!', meta: 'Ganhe sua primeira estrela.', condition: function (s) { return s.totalStars >= 1; } },
+        { id: 'ten_stars', icon: '🌟', name: 'Dez Estrelas', desc: 'Juntou 10 estrelas!', meta: 'Junte 10 estrelas.', condition: function (s) { return s.totalStars >= 10; } },
+        { id: 'fifty_stars', icon: '✨', name: 'Colecionadora', desc: 'Juntou 50 estrelas!', meta: 'Junte 50 estrelas.', condition: function (s) { return s.totalStars >= 50; } },
+        { id: 'hundred_stars', icon: '💫', name: 'Centenária', desc: 'Juntou 100 estrelas!', meta: 'Junte 100 estrelas.', condition: function (s) { return s.totalStars >= 100; } },
+        { id: 'streak3', icon: '🔥', name: 'Três Seguidos', desc: 'Acertou 3 sem errar!', meta: 'Acerte 3 vezes sem errar.', condition: function (s) { return s.maxStreak >= 3; } },
+        { id: 'streak5', icon: '⚡', name: 'Cinco Seguidos', desc: 'Acertou 5 sem errar!', meta: 'Acerte 5 vezes sem errar.', condition: function (s) { return s.maxStreak >= 5; } },
+        { id: 'streak10', icon: '🏆', name: 'Imparável!', desc: 'Acertou 10 sem errar!', meta: 'Acerte 10 vezes sem errar.', condition: function (s) { return s.maxStreak >= 10; } },
+        { id: 'games5', icon: '🎮', name: 'Exploradora', desc: 'Jogou 5 jogos diferentes!', meta: 'Jogue 5 jogos diferentes.', condition: function (s) { return Object.keys(s.gamesPlayed || {}).length >= 5; } },
+        { id: 'games10', icon: '🗺️', name: 'Aventureira', desc: 'Jogou 10 jogos diferentes!', meta: 'Jogue 10 jogos diferentes.', condition: function (s) { return Object.keys(s.gamesPlayed || {}).length >= 10; } },
+        { id: 'games_all', icon: '👑', name: 'Rainha do Mundo', desc: 'Jogou 20 jogos diferentes!', meta: 'Jogue 20 jogos diferentes.', condition: function (s) { return Object.keys(s.gamesPlayed || {}).length >= 20; } },
+        { id: 'daily3', icon: '📅', name: 'Constância', desc: 'Jogou 3 dias seguidos!', meta: 'Jogue 3 dias seguidos.', condition: function (s) { return s.dailyStreak >= 3; } },
+        { id: 'daily7', icon: '🎖️', name: 'Semana Perfeita', desc: 'Jogou 7 dias seguidos!', meta: 'Jogue 7 dias seguidos.', condition: function (s) { return s.dailyStreak >= 7; } },
+        { id: 'daily14', icon: '🌞', name: 'Duas Semanas', desc: 'Jogou 14 dias seguidos!', meta: 'Jogue 14 dias seguidos.', condition: function (s) { return s.dailyStreak >= 14; } },
+        { id: 'daily30', icon: '🗓️', name: 'Mês Inteiro', desc: 'Jogou 30 dias seguidos!', meta: 'Jogue 30 dias seguidos.', condition: function (s) { return s.dailyStreak >= 30; } },
+        { id: 'perfect_game', icon: '💯', name: 'Jogo Perfeito', desc: 'Completou um jogo sem errar!', meta: 'Complete um jogo sem errar.', condition: function (s) { return s.perfectGames >= 1; } },
+        { id: 'perfect5', icon: '🎯', name: 'Perfeição', desc: '5 jogos perfeitos!', meta: 'Complete 5 jogos sem errar.', condition: function (s) { return s.perfectGames >= 5; } },
+        { id: 'album12', icon: '📗', name: 'Primeiras Figurinhas', desc: 'Juntou 12 figurinhas!', meta: 'Junte 12 figurinhas no álbum.', condition: function () { return figurinhasTenho() >= 12; } },
+        { id: 'album24', icon: '📘', name: 'Meio Álbum', desc: 'Juntou 24 figurinhas!', meta: 'Junte 24 figurinhas no álbum.', condition: function () { return figurinhasTenho() >= 24; } },
+        { id: 'album_full', icon: '📚', name: 'Álbum Completo', desc: 'Completou o álbum inteiro!', meta: 'Complete o álbum inteiro.', condition: function () { return figurinhasTenho() >= figurinhasTotal(); } },
+        { id: 'cantigas', icon: '🎶', name: 'Cantora', desc: 'Completou todas as cantigas!', meta: 'Complete as 6 cantigas.', condition: function () { return cantigasFeitas() >= 6; } }
     ];
 
     /* ===== COLLECTIBLES (unicorn accessories) ===== */
@@ -94,6 +104,28 @@
         checkBadges(stats);
     }
 
+    /* ===== DIAS SEGUIDOS JOGANDO ===== */
+    function chaveDia(d) {
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    function registrarDiaJogado(stats) {
+        var dias = stats.diasJogados || [];
+        var hoje = chaveDia(new Date());
+        if (dias.indexOf(hoje) === -1) dias.push(hoje);
+        stats.diasJogados = dias.slice(-90);
+        stats.melhorSequencia = Math.max(stats.melhorSequencia || 0, stats.dailyStreak || 0);
+    }
+    // Sequência atual: conta para trás a partir de hoje (ou de ontem, se hoje ainda não jogou)
+    function sequenciaAtual(stats) {
+        var dias = stats.diasJogados || [];
+        var d = new Date();
+        if (dias.indexOf(chaveDia(d)) === -1) d.setDate(d.getDate() - 1);
+        var n = 0;
+        while (dias.indexOf(chaveDia(d)) !== -1) { n++; d.setDate(d.getDate() - 1); }
+        return n;
+    }
+    function jogouHoje(stats) { return (stats.diasJogados || []).indexOf(chaveDia(new Date())) !== -1; }
+
     /* ===== DAILY BONUS ===== */
     function checkDailyBonus() {
         var stats = loadStats();
@@ -113,6 +145,7 @@
         }
 
         stats.lastVisit = today;
+        registrarDiaJogado(stats);
         saveStats(stats);
         checkBadges(stats);
 
@@ -165,6 +198,7 @@
             YoyoMascot.say('Nova conquista! ' + badge.name + '!');
         }
         if (typeof playVictory === 'function') playVictory();
+        if (typeof falar === 'function') falar('Nova conquista: ' + badge.name + '!');
 
         setTimeout(function () {
             popup.style.transition = 'opacity 0.5s, transform 0.5s';
@@ -174,55 +208,91 @@
         }, 3000);
     }
 
-    /* ===== BADGES PANEL (for menu page) ===== */
-    function createBadgesPanel() {
+    /* ===== PÁGINA DE CONQUISTAS (mundo "Conquistas" do menu) ===== */
+    var LETRAS_SEMANA = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
+
+    function fraseDias(n) {
+        if (n <= 0) return 'Jogue hoje para começar uma sequência!';
+        if (n === 1) return 'Um dia jogando! Volte amanhã para continuar!';
+        return n + ' dias seguidos jogando!';
+    }
+    function fraseBadge(b, tem) { return tem ? b.name + '! ' + b.desc : 'Para ganhar: ' + b.meta; }
+    function fraseAcessorio(c, tem) { return tem ? c.name + '!' : 'Junte ' + c.starsNeeded + ' estrelas para ganhar.'; }
+    function dizer(texto) { if (typeof falar === 'function') falar(texto, { interromper: true }); }
+
+    function montarConquistas(container) {
+        migrarDias();
         var stats = loadStats();
         var earned = loadEarnedBadges();
-        var collected = getEarnedCollectibles(stats.totalStars);
+        var estrelas = typeof carregarEstrelas === 'function' ? carregarEstrelas() : (stats.totalStars || 0);
+        var collected = getEarnedCollectibles(estrelas);
+        var seq = sequenciaAtual(stats);
+        var melhor = Math.max(stats.melhorSequencia || 0, seq);
+        container.innerHTML = '';
 
-        var panel = document.createElement('div');
-        panel.id = 'yoyo-badges-panel';
-        panel.style.cssText = [
-            'margin-top:30px', 'padding:25px', 'background:rgba(255,255,255,0.85)',
-            'border-radius:25px', 'box-shadow:0 5px 15px rgba(0,0,0,0.08)'
-        ].join(';');
-
-        var html = '<h2 style="text-align:center;color:#6c5ce7;font-size:2rem;margin-bottom:15px">🏆 Minhas Conquistas</h2>';
-
-        html += '<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:20px">';
-        BADGES.forEach(function (badge) {
-            var has = earned.indexOf(badge.id) !== -1;
-            html += '<div title="' + badge.name + ': ' + badge.desc + '" style="' +
-                'width:70px;height:70px;border-radius:15px;display:flex;align-items:center;justify-content:center;' +
-                'font-size:2.2rem;cursor:help;transition:transform 0.2s;' +
-                (has ? 'background:linear-gradient(135deg,#fff9c4,#ffd54f);box-shadow:0 3px 10px rgba(255,213,79,0.4)' : 'background:rgba(200,200,200,0.3);filter:grayscale(1);opacity:0.4') +
-                '" onmouseover="this.style.transform=\'scale(1.15)\'" onmouseout="this.style.transform=\'scale(1)\'">' +
-                badge.icon + '</div>';
-        });
-        html += '</div>';
-
-        html += '<h2 style="text-align:center;color:#6c5ce7;font-size:1.8rem;margin-bottom:15px">🦄 Acessórios do Unicórnio</h2>';
-        html += '<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">';
-        COLLECTIBLES.forEach(function (item) {
-            var has = collected.indexOf(item.id) !== -1;
-            html += '<div title="' + item.name + ' (' + item.starsNeeded + ' estrelas)" style="' +
-                'width:65px;height:65px;border-radius:15px;display:flex;align-items:center;justify-content:center;' +
-                'font-size:2rem;cursor:help;transition:transform 0.2s;' +
-                (has ? 'background:linear-gradient(135deg,#e1bee7,#f8bbd0);box-shadow:0 3px 10px rgba(225,190,231,0.5)' : 'background:rgba(200,200,200,0.3);filter:grayscale(1);opacity:0.4') +
-                '" onmouseover="this.style.transform=\'scale(1.15)\'" onmouseout="this.style.transform=\'scale(1)\'">' +
-                item.icon + '</div>';
-        });
-        html += '</div>';
-
-        if (stats.dailyStreak > 0) {
-            html += '<div style="text-align:center;margin-top:15px;font-size:1.2rem;color:#FF6B9D">📅 ' + stats.dailyStreak + ' dia' + (stats.dailyStreak > 1 ? 's' : '') + ' seguidos voltando!</div>';
+        // --- Dias seguidos ---
+        var caixa = document.createElement('button');
+        caixa.type = 'button';
+        caixa.className = 'conq-dias' + (seq > 0 ? ' acesa' : '');
+        var semana = '';
+        for (var i = 6; i >= 0; i--) {
+            var d = new Date(); d.setDate(d.getDate() - i);
+            var jogou = (stats.diasJogados || []).indexOf(chaveDia(d)) !== -1;
+            semana += '<span class="conq-dia' + (jogou ? ' jogou' : '') + (i === 0 ? ' hoje' : '') + '"><b>' + (jogou ? '⭐' : '·') + '</b><small>' + (i === 0 ? 'hoje' : LETRAS_SEMANA[d.getDay()]) + '</small></span>';
         }
+        caixa.innerHTML = '<div class="conq-fogo">' + (seq > 0 ? '🔥' : '🌱') + '<span>' + seq + '</span></div>' +
+            '<div class="conq-dias-texto"><strong>' + (seq === 1 ? '1 dia jogando' : seq + ' dias seguidos') + '</strong>' +
+            '<small>' + (jogouHoje(stats) ? 'Você já jogou hoje! 🎉' : (seq > 0 ? 'Jogue hoje para não perder a sequência!' : 'Jogue hoje para começar!')) + '</small>' +
+            '<small>Recorde: ' + melhor + ' dia' + (melhor === 1 ? '' : 's') + '</small></div>' +
+            '<div class="conq-semana">' + semana + '</div>';
+        caixa.addEventListener('click', function () { dizer(fraseDias(seq)); });
+        container.appendChild(caixa);
 
-        panel.innerHTML = html;
+        // --- Conquistas ---
+        var t1 = document.createElement('h3');
+        t1.className = 'conq-titulo';
+        t1.textContent = '🏆 Conquistas: ' + earned.length + ' de ' + BADGES.length;
+        container.appendChild(t1);
+        var grade = document.createElement('div');
+        grade.className = 'conq-grade';
+        BADGES.forEach(function (b) {
+            var tem = earned.indexOf(b.id) !== -1;
+            var el = document.createElement('button');
+            el.type = 'button';
+            el.className = 'conq-item' + (tem ? ' tem' : '');
+            el.innerHTML = '<span class="conq-icone">' + b.icon + '</span><span class="conq-nome">' + b.name + '</span>' + (tem ? '' : '<span class="conq-cadeado">🔒</span>');
+            el.addEventListener('click', function () { dizer(fraseBadge(b, tem)); });
+            grade.appendChild(el);
+        });
+        container.appendChild(grade);
 
-        var footer = document.querySelector('footer');
-        if (footer) footer.parentNode.insertBefore(panel, footer);
-        else document.querySelector('.container').appendChild(panel);
+        // --- Acessórios do unicórnio ---
+        var t2 = document.createElement('h3');
+        t2.className = 'conq-titulo';
+        t2.textContent = '🦄 Acessórios do Unicórnio';
+        container.appendChild(t2);
+        var grade2 = document.createElement('div');
+        grade2.className = 'conq-grade';
+        COLLECTIBLES.forEach(function (c) {
+            var tem = collected.indexOf(c.id) !== -1;
+            var el = document.createElement('button');
+            el.type = 'button';
+            el.className = 'conq-item acessorio' + (tem ? ' tem' : '');
+            el.innerHTML = '<span class="conq-icone">' + c.icon + '</span><span class="conq-nome">' + (tem ? c.name : c.starsNeeded + ' ⭐') + '</span>' + (tem ? '' : '<span class="conq-cadeado">🔒</span>');
+            el.addEventListener('click', function () { dizer(fraseAcessorio(c, tem)); });
+            grade2.appendChild(el);
+        });
+        container.appendChild(grade2);
+        return { conquistas: earned.length, dias: seq };
+    }
+
+    // Todas as frases faladas aqui (para gravar com o Piper)
+    function frasesConquistas() {
+        var f = [fraseDias(0), fraseDias(1)];
+        for (var n = 2; n <= 90; n++) f.push(fraseDias(n));
+        BADGES.forEach(function (b) { f.push(fraseBadge(b, true), fraseBadge(b, false), 'Nova conquista: ' + b.name + '!'); });
+        COLLECTIBLES.forEach(function (c) { f.push(fraseAcessorio(c, true), fraseAcessorio(c, false)); });
+        return f;
     }
 
     function getEarnedCollectibles(totalStars) {
@@ -237,12 +307,12 @@
             'background:linear-gradient(135deg,#ff9a9e,#fad0c4)', 'color:#fff',
             'padding:30px 50px', 'border-radius:30px', 'z-index:99999',
             'text-align:center', 'box-shadow:0 10px 40px rgba(255,154,158,0.5)',
-            'animation:badgePop 0.5s cubic-bezier(0.34,1.56,0.64,1)'
+            'animation:badgePop 0.5s cubic-bezier(0.34,1.56,0.64,1)', 'pointer-events:none'
         ].join(';');
         popup.innerHTML =
             '<div style="font-size:3.5rem;margin-bottom:10px">🎁</div>' +
             '<div style="font-size:1.8rem;font-weight:bold;margin-bottom:8px">Bônus Diário!</div>' +
-            '<div style="font-size:1.3rem;margin-bottom:5px">Você voltou ' + info.streak + ' dia' + (info.streak > 1 ? 's' : '') + ' seguidos!</div>' +
+            '<div style="font-size:1.3rem;margin-bottom:5px">' + (info.streak > 1 ? '🔥 ' + info.streak + ' dias seguidos jogando!' : 'Que bom te ver hoje!') + '</div>' +
             '<div style="font-size:2rem;font-weight:bold">+' + info.bonus + ' ⭐</div>';
         document.body.appendChild(popup);
 
@@ -264,23 +334,34 @@
     document.head.appendChild(badgeStyle);
 
     function init() {
-        var isMenu = window.location.pathname.endsWith('index.html') || window.location.pathname === '/' || window.location.pathname.endsWith('/');
-
-        if (isMenu) {
-            createBadgesPanel();
-            var bonus = checkDailyBonus();
-            if (bonus) {
-                setTimeout(function () { showDailyBonusPopup(bonus); }, 1500);
-            }
-        }
-
+        migrarDias();
         var gameMatch = window.location.pathname.match(/\/([a-z-]+)\.html/i);
         if (gameMatch && gameMatch[1] !== 'index') {
             trackGamePlayed(gameMatch[1]);
+            // primeiro jogo do dia: conta mais um dia seguido jogando e dá o bônus
+            var bonus = checkDailyBonus();
+            if (bonus) {
+                setTimeout(function () { showDailyBonusPopup(bonus); }, 1200);
+            }
         }
 
         var stars = typeof carregarEstrelas === 'function' ? carregarEstrelas() : 0;
         trackStars(stars);
+    }
+
+    // Quem já jogava antes: monta os dias seguidos a partir da última visita
+    function migrarDias() {
+        var stats = loadStats();
+        if (stats.diasJogados || !stats.lastVisit || !stats.dailyStreak) return;
+        var fim = new Date(stats.lastVisit);
+        if (isNaN(fim)) return;
+        var dias = [];
+        for (var i = stats.dailyStreak - 1; i >= 0; i--) {
+            var d = new Date(fim); d.setDate(d.getDate() - i); dias.push(chaveDia(d));
+        }
+        stats.diasJogados = dias;
+        stats.melhorSequencia = Math.max(stats.melhorSequencia || 0, stats.dailyStreak);
+        saveStats(stats);
     }
 
     if (document.readyState === 'loading') {
@@ -300,6 +381,10 @@
         getBadges: function () { return BADGES; },
         getEarnedBadges: loadEarnedBadges,
         getCollectibles: function () { return COLLECTIBLES; },
-        getEarnedCollectibles: function () { return getEarnedCollectibles(loadStats().totalStars); }
+        getEarnedCollectibles: function () { return getEarnedCollectibles(loadStats().totalStars); },
+        montarConquistas: montarConquistas,
+        frases: frasesConquistas,
+        diasSeguidos: function () { migrarDias(); return sequenciaAtual(loadStats()); },
+        verificar: function () { checkBadges(loadStats()); }
     };
 })();
