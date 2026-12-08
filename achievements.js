@@ -221,6 +221,7 @@
     function dizer(texto) { if (typeof falar === 'function') falar(texto, { interromper: true }); }
 
     function montarConquistas(container) {
+        migrarDias();
         var stats = loadStats();
         var earned = loadEarnedBadges();
         var estrelas = typeof carregarEstrelas === 'function' ? carregarEstrelas() : (stats.totalStars || 0);
@@ -383,7 +384,7 @@
         getEarnedCollectibles: function () { return getEarnedCollectibles(loadStats().totalStars); },
         montarConquistas: montarConquistas,
         frases: frasesConquistas,
-        diasSeguidos: function () { return sequenciaAtual(loadStats()); },
+        diasSeguidos: function () { migrarDias(); return sequenciaAtual(loadStats()); },
         verificar: function () { checkBadges(loadStats()); }
     };
 })();

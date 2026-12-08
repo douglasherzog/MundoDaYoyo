@@ -389,8 +389,8 @@
         if (window.YoyoAchievements) {
             var diasSeg = YoyoAchievements.diasSeguidos();
             document.getElementById('conquistas-contagem').textContent =
-                (diasSeg > 0 ? '🔥 ' + diasSeg + (diasSeg === 1 ? ' dia' : ' dias seguidos') + ' · ' : '') +
-                YoyoAchievements.getEarnedBadges().length + ' de ' + YoyoAchievements.getBadges().length + ' medalhas';
+                (diasSeg > 0 ? '🔥 ' + diasSeg + (diasSeg === 1 ? ' dia' : ' dias') + ' · ' : '') +
+                YoyoAchievements.getEarnedBadges().length + ' medalhas';
         }
 
         if ('serviceWorker' in navigator) {

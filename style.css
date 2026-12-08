@@ -2913,3 +2913,4 @@ body.modo-4-anos [data-dificil] { display: none !important; }
     .album-aba span:not(.album-aba-emoji) { font-size: .7rem; }
     .conq-grade { grid-template-columns: repeat(3, 1fr); }
 }
+.album-grid { display: block; padding: 10px 0; }
