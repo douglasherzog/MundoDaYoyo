@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cantigas - Mundo da Yoyo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="game-page">
+    <div class="container">
+        <header>
+            <h1>Cantigas da Yoyo</h1>
+            <p>Ouça, cante junto e complete a cantiga</p>
+        </header>
+
+        <main class="game">
+            <a href="index.html" class="btn-back"> Início</a>
+            <div class="score"> Pontos: <span id="pontos">0</span></div>
+
+            <div class="cantigas-escolha" id="cantigas-escolha"></div>
+
+            <div class="cantiga-palco" id="cantiga-palco" hidden>
+                <div class="cantiga-cabeca">
+                    <span class="cantiga-bicho" id="cantiga-bicho">🎶</span>
+                    <h2 class="cantiga-titulo" id="cantiga-titulo"></h2>
+                </div>
+                <div class="cantiga-aviso" id="cantiga-aviso"></div>
+                <div class="cantiga-letra" id="cantiga-letra"></div>
+                <div class="cantiga-opcoes" id="cantiga-opcoes"></div>
+                <div class="feedback" id="feedback"></div>
+                <div class="controls cantiga-botoes">
+                    <button class="btn-speak" id="btn-ouvir">▶️ Ouvir</button>
+                    <button class="btn-speak" id="btn-completar">🧩 Completar</button>
+                    <button class="btn-speak" id="btn-outra">🎶 Outra cantiga</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Feito com ❤️ para a Yoyo</p>
+            <p>✝️ Herzog Developer</p>
+        </footer>
+    </div>
+
+    <script src="stars.js"></script>
+    <script src="modo.js"></script>
+    <script src="figurinhas.js"></script>
+    <script src="sounds.js"></script>
+    <script src="yoyo-mascot.js"></script>
+    <script src="transitions.js"></script>
+    <script src="achievements.js"></script>
+    <script src="game-engine.js"></script>
+    <script src="tts.js"></script>
+    <script src="cantigas.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

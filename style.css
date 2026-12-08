@@ -2839,3 +2839,34 @@ body.modo-4-anos [data-dificil] { display: none !important; }
 .relatorio-barra .errado { background: #ff7675; }
 .relatorio-nota, .relatorio-vazio { font-size: 0.8rem; color: #888; margin-top: 8px; }
 .relatorio-zerar { margin-top: 8px; border: none; background: #eee; border-radius: 12px; padding: 6px 12px; cursor: pointer; }
+
+/* ===== Cantigas ===== */
+.cantigas-escolha { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 16px 0; }
+.cantigas-escolha[hidden], .cantiga-palco[hidden] { display: none; }
+.cantiga-cartao { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 10px; border: 4px solid #fff; border-radius: 24px; background: linear-gradient(135deg, #FFE5F1, #E8E4FF); box-shadow: 0 6px 16px rgba(0,0,0,.12); font-size: 1.15rem; font-weight: 700; color: #5a4a8a; cursor: pointer; }
+.cantiga-cartao:active { transform: scale(.95); }
+.cantiga-cartao-emoji { font-size: 3.4rem; }
+.cantiga-cartao.feita::after { content: '✔'; position: absolute; top: 8px; right: 12px; color: #2ecc71; font-size: 1.4rem; }
+.cantiga-cabeca { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 10px; }
+.cantiga-bicho { font-size: 3.4rem; display: inline-block; }
+.cantiga-bicho.dancando { animation: cantigaDanca 0.8s ease-in-out infinite alternate; }
+@keyframes cantigaDanca { from { transform: rotate(-12deg) translateY(0); } to { transform: rotate(12deg) translateY(-8px); } }
+.cantiga-titulo { color: #6c5ce7; margin: 0; font-size: 1.7rem; }
+.cantiga-aviso { text-align: center; font-size: 1.2rem; font-weight: 700; color: #e84393; margin: 6px 0 10px; min-height: 1.5em; }
+.cantiga-letra { background: #fff; border-radius: 20px; padding: 12px 16px; box-shadow: inset 0 0 0 3px #f1ecff; }
+.cantiga-verso { font-size: 1.3rem; line-height: 1.5; padding: 6px 10px; margin: 4px 0; border-radius: 12px; color: #888; transition: all .3s ease; }
+.cantiga-verso.cantando { color: #333; background: #FFF6C7; font-weight: 700; transform: scale(1.03); }
+.cantiga-lacuna { display: inline-block; min-width: 3.2em; text-align: center; border-bottom: 4px dashed #e84393; margin: 0 4px; }
+.cantiga-lacuna.preenchida { border-bottom: 4px solid #2ecc71; color: #27ae60; }
+.cantiga-opcoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 16px 0 6px; }
+.cantiga-opcao { display: flex; flex-direction: column; align-items: center; width: 120px; padding: 10px 6px; border: 4px solid #fff; border-radius: 22px; background: linear-gradient(135deg, #FFF6D6, #E8F4FF); box-shadow: 0 6px 16px rgba(0,0,0,.14); font-size: 1.05rem; font-weight: 700; color: #555; cursor: pointer; }
+.cantiga-opcao-emoji { font-size: 3rem; }
+.cantiga-opcao.certa { border-color: #6BCB77; transform: scale(1.08); }
+.cantiga-opcao.errada { opacity: .35; filter: grayscale(1); }
+.cantiga-botoes { flex-wrap: wrap; gap: 10px; }
+@media (max-width: 560px) {
+    .cantiga-verso { font-size: 1.1rem; }
+    .cantiga-opcao { width: 96px; }
+    .cantiga-opcao-emoji { font-size: 2.4rem; }
+}
+.rima-emoji { font-size: 6rem; line-height: 1.1; }
