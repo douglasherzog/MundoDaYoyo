@@ -3152,7 +3152,7 @@ body.nav-menu:not(.dentro-do-mundo) .container { padding-left: 12px; }
 }
 
 /* A música vai para perto das estrelas (o canto esquerdo é do botão de voltar) */
-#yoyo-music-btn { left: auto; right: 125px; }
+#yoyo-music-btn { left: auto; right: 160px; }
 /* Joaninha: o título da barra do jogo não fica embaixo do botão */
 body.tem-nav-voltar .barra-jogo { padding-left: 110px !important; }
 
