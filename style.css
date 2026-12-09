@@ -3155,3 +3155,14 @@ body.nav-menu:not(.dentro-do-mundo) .container { padding-left: 12px; }
 #yoyo-music-btn { left: auto; right: 125px; }
 /* Joaninha: o título da barra do jogo não fica embaixo do botão */
 body.tem-nav-voltar .barra-jogo { padding-left: 110px !important; }
+
+/* ===== Modo leve (navegacao.js liga em computador fraco) =====
+   Para as animações de enfeite que repintam a tela o tempo todo. */
+html.modo-leve body { animation: none !important; background-size: 100% 100% !important; }
+html.modo-leve header h1, html.modo-leve .mundo-icone, html.modo-leve .game-progress-bar, html.modo-leve .game-progress-bar *,
+html.modo-leve .yoyo-idle, html.modo-leve .yoyo-mascot .yoyo-tail, html.modo-leve .yoyo-mascot .yoyo-horn,
+html.modo-leve .yoyo-mascot .yoyo-sparkles, html.modo-leve .menu-icon { animation: none !important; }
+html.modo-leve .yoyo-mascot { filter: none !important; }
+html.modo-leve .cena-svg .pisca, html.modo-leve .cena-svg .ondas, html.modo-leve .cena-svg .salta,
+html.modo-leve .cena-svg .flutua, html.modo-leve .cena-nascimento.fim .raios { animation: none !important; }
+html.modo-leve .cena-svg .salta { opacity: 0; }

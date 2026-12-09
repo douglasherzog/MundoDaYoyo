@@ -58,6 +58,18 @@
         }
     };
 
+    // ----- Modo leve (computador fraco, como o notebook da Yoyo) -----
+    // Desliga só as animações de enfeite que ficam rodando sem parar (fundo
+    // arco-íris, brilhos, estrelinhas piscando). O que ajuda a jogar continua.
+    // Liga sozinho em processadores de 1 ou 2 núcleos; o adulto pode forçar com
+    // localStorage yoyo_modo_leve = '1' (ligado) ou '0' (desligado).
+    (function () {
+        var escolha = null;
+        try { escolha = localStorage.getItem('yoyo_modo_leve'); } catch (e) { /* ignora */ }
+        var fraco = (navigator.hardwareConcurrency || 4) <= 2;
+        if (escolha === '1' || (escolha !== '0' && fraco)) document.documentElement.classList.add('modo-leve');
+    })();
+
     var pagina = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
     var noMenu = pagina === 'index';
 
