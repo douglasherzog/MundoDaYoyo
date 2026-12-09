@@ -1,5 +1,5 @@
 {
- "versao": "5de372babae4",
+ "versao": "883374009dff",
  "arquivos": [
   "./",
   "./achievements.js",
@@ -66,6 +66,7 @@
   "./modo.js",
   "./nao-encaixa.html",
   "./nao-encaixa.js",
+  "./navegacao.js",
   "./numeros.html",
   "./numeros.js",
   "./ordem.html",
