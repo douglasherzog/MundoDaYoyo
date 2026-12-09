@@ -1,288 +1,245 @@
-const selectScreen = document.getElementById('select-screen');
-const occasionScreen = document.getElementById('occasion-screen');
-const dressScreen = document.getElementById('dress-screen');
-const dollSvg = document.getElementById('doll');
-const dollWrapper = document.getElementById('doll-wrapper');
-const leftOptions = document.getElementById('left-options');
-const rightOptions = document.getElementById('right-options');
-const stepTitle = document.getElementById('step-title');
-const stepHint = document.getElementById('step-hint');
-const celebration = document.getElementById('celebration');
-const celebTitle = document.getElementById('celeb-title');
-const finalDoll = document.getElementById('final-doll');
-const btnRestart = document.getElementById('btn-restart');
-const starsEl = document.getElementById('stars-count');
-const bgSelector = document.getElementById('bg-selector');
-const progressDots = document.getElementById('progress-dots');
+// ===== Vestir Boneco (Mundo da Yoyo) =====
+// Fluxo: escolher personagem -> pele e cabelo -> para onde vamos (ou "Do meu jeito")
+// -> vestir em 5 etapas -> desfile -> a foto vai para o "Meu Guarda-roupa".
+// Tudo leve: desenhos em SVG feitos aqui mesmo, animacoes so em CSS.
 
-let genero = null;
-let ocasiaoAtual = null;
-let etapaAtual = 0;
-let estado = {};
-let bloquearClick = false;
-let timeoutPendente = null;
-let expressao = 'neutral';
+/* ====== PERSONAGENS ====== */
+// g: 'f' ou 'm' (decide quais roupas aparecem). tamanho: adulto, crianca ou bebe.
+const PERSONAGENS = [
+    { id: 'yoyo',   nome: 'Yoyo',   emoji: '👧', g: 'f', tamanho: 'crianca', chamada: 'a Yoyo',   pele: 'clara', cor: 'castanho', estilo: 'longo_ondas', fala: 'Vamos vestir a Yoyo!' },
+    { id: 'menina', nome: 'Menina', emoji: '👧', g: 'f', tamanho: 'crianca', chamada: 'a menina', pele: 'clara', cor: 'loiro',    estilo: 'rabo_cavalo', fala: 'Que linda menina!' },
+    { id: 'menino', nome: 'Menino', emoji: '👦', g: 'm', tamanho: 'crianca', chamada: 'o menino', pele: 'clara', cor: 'castanho', estilo: 'curto',       fala: 'Que legal, um menino!' },
+    { id: 'mamae',  nome: 'Mamãe',  emoji: '👩', g: 'f', tamanho: 'adulto',  chamada: 'a Mamãe',  pele: 'clara', cor: 'preto',    estilo: 'longo_liso',  fala: 'Vamos vestir a Mamãe!' },
+    { id: 'papai',  nome: 'Papai',  emoji: '👨', g: 'm', tamanho: 'adulto',  chamada: 'o Papai',  pele: 'clara', cor: 'castanho', estilo: 'curto',       fala: 'Vamos vestir o Papai!', barba: true },
+    { id: 'elyah',  nome: 'Elyah',  emoji: '👶', g: 'm', tamanho: 'bebe',    chamada: 'o Elyah',  pele: 'clara', cor: 'castanho', estilo: 'curto',       fala: 'Vamos vestir o bebê Elyah!' },
+];
+const ESCALA_TAMANHO = { adulto: 1, crianca: 0.88, bebe: 0.72 };
 
-const CORES_CABELO = [
-    { id: 'preto', cor: '#3e2723', nome: 'preto' },
-    { id: 'castanho', cor: '#6d4c41', nome: 'castanho' },
-    { id: 'loiro', cor: '#f9a825', nome: 'loiro' },
-    { id: 'ruivo', cor: '#bf360c', nome: 'ruivo' },
-    { id: 'branco', cor: '#eceff1', nome: 'branco' },
-    { id: 'azul', cor: '#42a5f5', nome: 'azul' },
-    { id: 'rosa', cor: '#ec407a', nome: 'rosa' },
-    { id: 'roxo', cor: '#7b1fa2', nome: 'roxo' },
+const PELES = [
+    { id: 'clara',       nome: 'pele clara',       claro: '#ffe5d9', base: '#ffccbc', clarinho: '#fff0e8', linha: '#e0a999' },
+    { id: 'morena_clara',nome: 'pele morena clara', claro: '#f3cfae', base: '#e2ad84', clarinho: '#f7dcc3', linha: '#c08a63' },
+    { id: 'morena',      nome: 'pele morena',      claro: '#d7a173', base: '#b97b4d', clarinho: '#dfb088', linha: '#8f5a35' },
+    { id: 'negra',       nome: 'pele negra',       claro: '#94603f', base: '#6f4329', clarinho: '#a06c4b', linha: '#4e2c19' },
 ];
 
+const CORES_CABELO = [
+    { id: 'preto',    cor: '#3e2723', nome: 'cabelo preto' },
+    { id: 'castanho', cor: '#6d4c41', nome: 'cabelo castanho' },
+    { id: 'loiro',    cor: '#f9a825', nome: 'cabelo loiro' },
+    { id: 'ruivo',    cor: '#bf360c', nome: 'cabelo ruivo' },
+    { id: 'branco',   cor: '#eceff1', nome: 'cabelo branquinho' },
+    { id: 'azul',     cor: '#42a5f5', nome: 'cabelo azul' },
+    { id: 'rosa',     cor: '#ec407a', nome: 'cabelo rosa' },
+    { id: 'roxo',     cor: '#7b1fa2', nome: 'cabelo roxo' },
+];
+
+const ESTILOS_CABELO = [
+    { id: 'longo_liso',  nome: 'cabelo comprido' },
+    { id: 'longo_ondas', nome: 'cabelo ondulado' },
+    { id: 'cacheado',    nome: 'cabelo cacheado' },
+    { id: 'rabo_cavalo', nome: 'rabo de cavalo' },
+    { id: 'tranca',      nome: 'trança' },
+    { id: 'cocar',       nome: 'coque' },
+    { id: 'curto',       nome: 'cabelo curtinho' },
+    { id: 'careca',      nome: 'carequinha' },
+];
+
+/* ====== ROUPAS ====== */
+// g: 'f' = so aparece para personagens femininos. fala: o porque, dito quando acerta.
 const CABECA_OPCOES = [
-    { id: 'bone', nome: 'boné' }, { id: 'boina', nome: 'boina' },
-    { id: 'flores', nome: 'flores', g: 'f' }, { id: 'coroa', nome: 'coroa' },
-    { id: 'cowboy', nome: 'chapéu de cowboy' }, { id: 'pirata', nome: 'chapéu de pirata' },
-    { id: 'laco', nome: 'laço', g: 'f' }, { id: 'gorro', nome: 'gorro' },
-    { id: 'orelhas', nome: 'orelhas de gato', g: 'f' }, { id: 'nenhum', nome: 'sem chapéu' },
+    { id: 'bone',    nome: 'boné',             fala: 'O boné protege do sol!' },
+    { id: 'boina',   nome: 'boina',            fala: 'A boina é charmosa!' },
+    { id: 'flores',  nome: 'flores',  g: 'f',  fala: 'As flores enfeitam o cabelo!' },
+    { id: 'coroa',   nome: 'coroa',            fala: 'Com coroa, parece da realeza!' },
+    { id: 'cowboy',  nome: 'chapéu de cowboy', fala: 'Que chapéu bonito!' },
+    { id: 'pirata',  nome: 'chapéu de pirata', fala: 'Chapéu de pirata é para brincar!' },
+    { id: 'laco',    nome: 'laço',    g: 'f',  fala: 'O laço deixa o cabelo lindo!' },
+    { id: 'gorro',   nome: 'gorro',            fala: 'O gorro esquenta a cabeça!' },
+    { id: 'orelhas', nome: 'orelhas de gato', g: 'f', fala: 'Miau! Que gatinha fofa!' },
+    { id: 'nenhum',  nome: 'sem chapéu',       fala: 'Sem nada na cabeça, fica bem à vontade!' },
 ];
 
 const TRONCO_OPCOES = [
-    { id: 'rosa', nome: 'blusa rosa' }, { id: 'verde', nome: 'blusa verde' },
-    { id: 'azul', nome: 'blusa azul' }, { id: 'amarela', nome: 'blusa amarela' },
-    { id: 'roxo', nome: 'blusa roxa' }, { id: 'vestido', nome: 'vestido vermelho', g: 'f' },
-    { id: 'casaco', nome: 'casaco' }, { id: 'moletom', nome: 'moletom' },
-    { id: 'jaqueta', nome: 'jaqueta' }, { id: 'regata', nome: 'regata' },
+    { id: 'rosa',       nome: 'blusa rosa',      fala: 'A blusa é fresquinha!' },
+    { id: 'verde',      nome: 'blusa verde',     fala: 'A blusa é confortável!' },
+    { id: 'azul',       nome: 'blusa azul',      fala: 'A blusa é confortável!' },
+    { id: 'amarela',    nome: 'blusa amarela',   fala: 'A blusa é fresquinha!' },
+    { id: 'roxo',       nome: 'blusa roxa',      fala: 'A blusa roxa é bem bonita!' },
+    { id: 'vestido',    nome: 'vestido vermelho', g: 'f', fala: 'O vestido é lindo e já veste até as pernas!' },
+    { id: 'camisa',     nome: 'camisa social',   fala: 'A camisa social é bem arrumada!' },
+    { id: 'casaco',     nome: 'casaco',          fala: 'O casaco esquenta o corpo!' },
+    { id: 'moletom',    nome: 'moletom',         fala: 'O moletom é quentinho!' },
+    { id: 'jaqueta',    nome: 'jaqueta',         fala: 'A jaqueta protege do vento!' },
+    { id: 'capa_chuva', nome: 'capa de chuva',   fala: 'A capa de chuva não deixa molhar!' },
+    { id: 'regata',     nome: 'regata',          fala: 'A regata é bem fresquinha!' },
+    { id: 'pijama',     nome: 'blusa de pijama', fala: 'O pijama é macio para dormir!' },
 ];
 
 const PERNAS_OPCOES = [
-    { id: 'jeans', nome: 'calça jeans' }, { id: 'preto', nome: 'calça preta' },
-    { id: 'bege', nome: 'calça bege' }, { id: 'verde', nome: 'calça verde' },
-    { id: 'vermelha', nome: 'calça vermelha' }, { id: 'short', nome: 'short' },
-    { id: 'calca_grossa', nome: 'calça grossa' }, { id: 'legging', nome: 'legging', g: 'f' },
-    { id: 'saia_longa', nome: 'saia longa', g: 'f' }, { id: 'bermuda', nome: 'bermuda' },
+    { id: 'jeans',         nome: 'calça jeans',     fala: 'A calça jeans serve para tudo!' },
+    { id: 'preto',         nome: 'calça preta',     fala: 'A calça preta é arrumada!' },
+    { id: 'bege',          nome: 'calça bege',      fala: 'A calça bege é arrumada!' },
+    { id: 'verde',         nome: 'calça verde',     fala: 'A calça verde é colorida!' },
+    { id: 'vermelha',      nome: 'calça vermelha',  fala: 'A calça vermelha é colorida!' },
+    { id: 'short',         nome: 'short',           fala: 'O short é fresquinho!' },
+    { id: 'calca_grossa',  nome: 'calça grossa',    fala: 'A calça grossa esquenta as pernas!' },
+    { id: 'legging',       nome: 'legging', g: 'f', fala: 'A legging é boa para se mexer!' },
+    { id: 'saia_longa',    nome: 'saia longa', g: 'f', fala: 'A saia longa é bem bonita!' },
+    { id: 'bermuda',       nome: 'bermuda',         fala: 'A bermuda é fresquinha!' },
+    { id: 'calca_pijama',  nome: 'calça de pijama', fala: 'A calça de pijama é macia!' },
 ];
 
 const PES_OPCOES = [
-    { id: 'sapatilha', nome: 'sapatilha', g: 'f' }, { id: 'tenis_branco', nome: 'tênis branco' },
-    { id: 'bota_marrom', nome: 'bota marrom' }, { id: 'sandalia', nome: 'sandália' },
-    { id: 'salto', nome: 'salto', g: 'f' }, { id: 'galocha', nome: 'galocha' },
-    { id: 'chinelo', nome: 'chinelo' }, { id: 'tenis_fechado', nome: 'tênis fechado' },
-    { id: 'papete', nome: 'papete' }, { id: 'crocs', nome: 'crocs' },
+    { id: 'sapatilha',     nome: 'sapatilha', g: 'f', fala: 'A sapatilha é delicada!' },
+    { id: 'tenis_branco',  nome: 'tênis branco',    fala: 'O tênis é bom para andar!' },
+    { id: 'bota_marrom',   nome: 'bota marrom',     fala: 'A bota protege e esquenta os pés!' },
+    { id: 'sandalia',      nome: 'sandália',        fala: 'A sandália é fresquinha!' },
+    { id: 'salto',         nome: 'salto', g: 'f',   fala: 'O salto é chique!' },
+    { id: 'galocha',       nome: 'galocha',         fala: 'A galocha não deixa o pé molhar!' },
+    { id: 'chinelo',       nome: 'chinelo',         fala: 'O chinelo é fresquinho!' },
+    { id: 'tenis_fechado', nome: 'tênis fechado',   fala: 'O tênis fechado protege os pés!' },
+    { id: 'papete',        nome: 'papete',          fala: 'A papete é confortável!' },
+    { id: 'crocs',         nome: 'crocs',           fala: 'O crocs pode molhar sem problema!' },
+    { id: 'pantufa',       nome: 'pantufa',         fala: 'A pantufa é quentinha e macia!' },
 ];
 
 const ACESSORIOS_OPCOES = [
-    { id: 'relogio', nome: 'relógio' }, { id: 'pulseira', nome: 'pulseira', g: 'f' },
-    { id: 'cachecol', nome: 'cachecol' }, { id: 'luvas', nome: 'luvas' },
-    { id: 'touca', nome: 'touca' }, { id: 'oculos', nome: 'óculos' },
-    { id: 'mochila', nome: 'mochila' }, { id: 'cinto', nome: 'cinto' },
-    { id: 'cola', nome: 'cola', g: 'f' }, { id: 'nada', nome: 'sem acessório' },
+    { id: 'relogio',      nome: 'relógio',        fala: 'O relógio mostra as horas!' },
+    { id: 'pulseira',     nome: 'pulseira', g: 'f', fala: 'A pulseira enfeita o braço!' },
+    { id: 'cachecol',     nome: 'cachecol',       fala: 'O cachecol esquenta o pescoço!' },
+    { id: 'luvas',        nome: 'luvas',          fala: 'As luvas esquentam as mãos!' },
+    { id: 'touca',        nome: 'touca',          fala: 'A touca esquenta as orelhas!' },
+    { id: 'oculos',       nome: 'óculos de sol',  fala: 'O óculos de sol protege os olhos!' },
+    { id: 'mochila',      nome: 'mochila',        fala: 'Na mochila vão os cadernos!' },
+    { id: 'cinto',        nome: 'cinto',          fala: 'O cinto segura a calça!' },
+    { id: 'cola',         nome: 'colar', g: 'f',  fala: 'O colar enfeita!' },
+    { id: 'guarda_chuva', nome: 'guarda-chuva',   fala: 'O guarda-chuva protege da chuva!' },
+    { id: 'ursinho',      nome: 'ursinho',        fala: 'O ursinho faz companhia para dormir!' },
+    { id: 'biblia',       nome: 'Bíblia',         fala: 'A Bíblia vai junto para a igreja!' },
+    { id: 'nada',         nome: 'sem acessório',  fala: 'Sem acessório também fica lindo!' },
 ];
 
 const ETAPAS = [
-    { id: 'cabeca', nome: 'Cabeça', emoji: '🧢', hint: 'Escolha o que colocar na cabeça!' },
-    { id: 'tronco', nome: 'Tronco', emoji: '👕', hint: 'Agora vamos vestir o tronco!' },
-    { id: 'pernas', nome: 'Pernas', emoji: '👖', hint: 'Vamos vestir as pernas!' },
-    { id: 'pes', nome: 'Pés', emoji: '👟', hint: 'Escolha os calçados!' },
-    { id: 'acessorios', nome: 'Acessórios', emoji: '⌚', hint: 'Escolha um acessório!' },
+    { id: 'cabeca',     nome: 'Cabeça',     emoji: '🧢', hint: 'Escolha o que colocar na cabeça!' },
+    { id: 'tronco',     nome: 'Corpo',      emoji: '👕', hint: 'Agora vamos vestir o corpo!' },
+    { id: 'pernas',     nome: 'Pernas',     emoji: '👖', hint: 'Vamos vestir as pernas!' },
+    { id: 'pes',        nome: 'Pés',        emoji: '👟', hint: 'Escolha os calçados!' },
+    { id: 'acessorios', nome: 'Acessórios', emoji: '🎒', hint: 'Escolha um acessório!' },
 ];
 
+/* ====== CENÁRIOS ====== */
+// deco: emojis animados por cima do fundo (poucos, para o notebook antigo aguentar)
+const CENAS = {
+    quarto: { emoji: '🛏️', nome: 'quarto' },
+    jardim: { emoji: '🌸', nome: 'jardim' },
+    praia:  { emoji: '🏖️', nome: 'praia' },
+    neve:   { emoji: '❄️', nome: 'neve' },
+    chuva:  { emoji: '🌧️', nome: 'chuva' },
+    festa:  { emoji: '🎈', nome: 'festa' },
+    noite:  { emoji: '🌙', nome: 'noite' },
+    igreja: { emoji: '⛪', nome: 'igreja' },
+    palco:  { emoji: '🎭', nome: 'palco' },
+};
+
+/* ====== PARA ONDE VAMOS ====== */
+// dica: dita com carinho quando a escolha nao combina. para: completa "Você vestiu ... para ___".
 const OCASIOES = [
-    { id: 'parque_inverno', nome: 'Parque no Inverno', emoji: '🧣', bg: 'quarto', descricao: 'Está frio! Vamos brincar no parque!',
+    { id: 'parque_inverno', nome: 'Parque no Inverno', emoji: '🧣', cena: 'neve', para: 'brincar no frio',
+      descricao: 'Está frio! Vamos brincar no parque!', dica: 'Está frio! Precisamos de algo quentinho.',
       corretas: {
-        menina: { cabeca: ['gorro','boina','cowboy'], tronco: ['casaco','moletom','jaqueta'], pernas: ['jeans','calca_grossa','preto'], pes: ['bota_marrom','tenis_fechado','galocha'], acessorios: ['cachecol','luvas','touca'] },
+        menina: { cabeca: ['gorro','boina','cowboy'], tronco: ['casaco','moletom','jaqueta'], pernas: ['jeans','calca_grossa','legging'], pes: ['bota_marrom','tenis_fechado','galocha'], acessorios: ['cachecol','luvas','touca'] },
         menino: { cabeca: ['gorro','boina','cowboy'], tronco: ['casaco','moletom','jaqueta'], pernas: ['jeans','calca_grossa','preto'], pes: ['bota_marrom','tenis_fechado','galocha'], acessorios: ['cachecol','luvas','touca'] }
       } },
-    { id: 'escola', nome: 'Ir para a Escola', emoji: '🏫', bg: 'jardim', descricao: 'Vamos arrumar a roupa da escola!',
+    { id: 'escola', nome: 'Ir para a Escola', emoji: '🏫', cena: 'jardim', para: 'ir para a escola',
+      descricao: 'Vamos arrumar a roupa da escola!', dica: 'Para a escola, algo confortável para aprender e brincar.',
       corretas: {
-        menina: { cabeca: ['nenhum','bone','laco'], tronco: ['verde','azul','amarela'], pernas: ['jeans','preto','bege'], pes: ['tenis_branco','tenis_fechado','sapatilha'], acessorios: ['mochila','relogio','cinto'] },
+        menina: { cabeca: ['nenhum','bone','laco'], tronco: ['verde','azul','amarela'], pernas: ['jeans','legging','bege'], pes: ['tenis_branco','tenis_fechado','sapatilha'], acessorios: ['mochila','relogio','cinto'] },
         menino: { cabeca: ['nenhum','bone','boina'], tronco: ['verde','azul','amarela'], pernas: ['jeans','preto','bege'], pes: ['tenis_branco','tenis_fechado','papete'], acessorios: ['mochila','relogio','cinto'] }
       } },
-    { id: 'praia', nome: 'Praia de Mar', emoji: '🏖️', bg: 'praia', descricao: 'Vamos à praia! Sol e mar!',
+    { id: 'praia', nome: 'Praia de Mar', emoji: '🏖️', cena: 'praia', para: 'ir à praia',
+      descricao: 'Vamos à praia! Sol e mar!', dica: 'Na praia faz calor! Precisamos de algo fresquinho.',
       corretas: {
-        menina: { cabeca: ['coroa','flores','nenhum'], tronco: ['regata','vestido','amarela'], pernas: ['short','bermuda','saia_longa'], pes: ['chinelo','sandalia','crocs'], acessorios: ['oculos','nada','pulseira'] },
-        menino: { cabeca: ['coroa','nenhum','bone'], tronco: ['regata','amarela','azul'], pernas: ['short','bermuda','jeans'], pes: ['chinelo','crocs','papete'], acessorios: ['oculos','nada','relogio'] }
+        menina: { cabeca: ['bone','flores','nenhum'], tronco: ['regata','vestido','amarela'], pernas: ['short','bermuda','saia_longa'], pes: ['chinelo','sandalia','crocs'], acessorios: ['oculos','nada','pulseira'] },
+        menino: { cabeca: ['bone','nenhum','cowboy'], tronco: ['regata','amarela','azul'], pernas: ['short','bermuda'], pes: ['chinelo','crocs','papete'], acessorios: ['oculos','nada','relogio'] }
       } },
-    { id: 'piscina', nome: 'Piscina no Clube', emoji: '🏊', bg: 'praia', descricao: 'Vamos nadar na piscina!',
+    { id: 'piscina', nome: 'Piscina no Clube', emoji: '🏊', cena: 'praia', para: 'ir à piscina',
+      descricao: 'Vamos nadar na piscina!', dica: 'Na piscina, algo leve e fresquinho.',
       corretas: {
-        menina: { cabeca: ['nenhum','bone','laco'], tronco: ['regata','rosa','azul'], pernas: ['short','bermuda','legging'], pes: ['chinelo','crocs','sandalia'], acessorios: ['oculos','nada','pulseira'] },
-        menino: { cabeca: ['nenhum','bone','boina'], tronco: ['regata','rosa','azul'], pernas: ['short','bermuda','jeans'], pes: ['chinelo','crocs','sandalia'], acessorios: ['oculos','nada','relogio'] }
+        menina: { cabeca: ['nenhum','bone','laco'], tronco: ['regata','rosa','azul'], pernas: ['short','bermuda'], pes: ['chinelo','crocs','sandalia'], acessorios: ['oculos','nada','pulseira'] },
+        menino: { cabeca: ['nenhum','bone'], tronco: ['regata','rosa','azul'], pernas: ['short','bermuda'], pes: ['chinelo','crocs','sandalia'], acessorios: ['oculos','nada','relogio'] }
       } },
-    { id: 'academia', nome: 'Academia com a Mamãe', emoji: '💪', bg: 'palco', descricao: 'Vamos fazer exercício!',
+    { id: 'academia', nome: 'Academia com a Mamãe', emoji: '💪', cena: 'palco', para: 'fazer exercício',
+      descricao: 'Vamos fazer exercício!', dica: 'Para o exercício, algo confortável para se mexer.',
       corretas: {
-        menina: { cabeca: ['nenhum','bone','laco'], tronco: ['regata','rosa','verde'], pernas: ['legging','short','bermuda'], pes: ['tenis_branco','tenis_fechado','papete'], acessorios: ['relogio','nada','pulseira'] },
-        menino: { cabeca: ['nenhum','bone','boina'], tronco: ['regata','rosa','verde'], pernas: ['short','bermuda','jeans'], pes: ['tenis_branco','tenis_fechado','papete'], acessorios: ['relogio','nada','cinto'] }
+        menina: { cabeca: ['nenhum','bone','laco'], tronco: ['regata','rosa','verde'], pernas: ['legging','short','bermuda'], pes: ['tenis_branco','tenis_fechado'], acessorios: ['relogio','nada','pulseira'] },
+        menino: { cabeca: ['nenhum','bone'], tronco: ['regata','rosa','verde'], pernas: ['short','bermuda'], pes: ['tenis_branco','tenis_fechado'], acessorios: ['relogio','nada'] }
       } },
-    { id: 'shopping', nome: 'Passeio no Shopping', emoji: '🛍️', bg: 'quarto', descricao: 'Vamos passear no shopping!',
+    { id: 'shopping', nome: 'Passeio no Shopping', emoji: '🛍️', cena: 'quarto', para: 'passear no shopping',
+      descricao: 'Vamos passear no shopping!', dica: 'Para passear, algo bonito e confortável.',
       corretas: {
         menina: { cabeca: ['laco','flores','bone'], tronco: ['roxo','vestido','azul'], pernas: ['jeans','saia_longa','legging'], pes: ['sapatilha','tenis_branco','salto'], acessorios: ['pulseira','relogio','oculos'] },
         menino: { cabeca: ['bone','boina','nenhum'], tronco: ['roxo','azul','verde'], pernas: ['jeans','preto','bege'], pes: ['tenis_branco','papete','crocs'], acessorios: ['relogio','oculos','cinto'] }
       } },
-    { id: 'vovo', nome: 'Casa da Vovó', emoji: '👵', bg: 'jardim', descricao: 'Vamos visitar a vovó!',
+    { id: 'vovo', nome: 'Casa da Vovó', emoji: '👵', cena: 'jardim', para: 'visitar a vovó',
+      descricao: 'Vamos visitar a vovó!', dica: 'Na casa da vovó, algo bonito e confortável.',
       corretas: {
         menina: { cabeca: ['flores','laco','nenhum'], tronco: ['verde','rosa','amarela'], pernas: ['jeans','saia_longa','bege'], pes: ['sapatilha','tenis_branco','sandalia'], acessorios: ['pulseira','relogio','nada'] },
         menino: { cabeca: ['nenhum','bone','boina'], tronco: ['verde','azul','amarela'], pernas: ['jeans','bege','preto'], pes: ['tenis_branco','papete','sandalia'], acessorios: ['relogio','cinto','nada'] }
       } },
-    { id: 'festa', nome: 'Festa de Aniversário', emoji: '🎂', bg: 'palco', descricao: 'Vamos caprichar para a festa!',
+    { id: 'festa', nome: 'Festa de Aniversário', emoji: '🎂', cena: 'festa', para: 'a festa',
+      descricao: 'Vamos caprichar para a festa!', dica: 'Na festa, vamos caprichar no visual!',
       corretas: {
         menina: { cabeca: ['coroa','laco','flores'], tronco: ['vestido','roxo','rosa'], pernas: ['saia_longa','legging','jeans'], pes: ['salto','sapatilha','sandalia'], acessorios: ['pulseira','relogio','cola'] },
-        menino: { cabeca: ['coroa','boina','cowboy'], tronco: ['roxo','azul','casaco'], pernas: ['jeans','preto','bege'], pes: ['tenis_branco','papete','sandalia'], acessorios: ['relogio','cinto','oculos'] }
+        menino: { cabeca: ['coroa','boina','cowboy'], tronco: ['camisa','roxo','azul'], pernas: ['jeans','preto','bege'], pes: ['tenis_branco','papete','sandalia'], acessorios: ['relogio','cinto','oculos'] }
+      } },
+    { id: 'chuva', nome: 'Dia de Chuva', emoji: '🌧️', cena: 'chuva', para: 'o dia de chuva',
+      descricao: 'Está chovendo! Vamos sair sem molhar!', dica: 'Na chuva, precisamos de algo que não deixe molhar.',
+      corretas: {
+        menina: { cabeca: ['bone','gorro','boina'], tronco: ['capa_chuva','casaco','jaqueta'], pernas: ['jeans','calca_grossa','legging'], pes: ['galocha','bota_marrom','tenis_fechado'], acessorios: ['guarda_chuva','mochila','luvas'] },
+        menino: { cabeca: ['bone','gorro','boina'], tronco: ['capa_chuva','casaco','jaqueta'], pernas: ['jeans','calca_grossa','preto'], pes: ['galocha','bota_marrom','tenis_fechado'], acessorios: ['guarda_chuva','mochila','luvas'] }
+      } },
+    { id: 'dormir', nome: 'Hora de Dormir', emoji: '🌙', cena: 'noite', para: 'dormir',
+      descricao: 'Já é noite! Hora de pôr o pijama!', dica: 'Para dormir, algo bem macio e confortável.',
+      corretas: {
+        menina: { cabeca: ['nenhum','laco','gorro'], tronco: ['pijama','moletom','regata'], pernas: ['calca_pijama','legging','short'], pes: ['pantufa','chinelo','crocs'], acessorios: ['ursinho','nada','touca'] },
+        menino: { cabeca: ['nenhum','gorro'], tronco: ['pijama','moletom','regata'], pernas: ['calca_pijama','short','bermuda'], pes: ['pantufa','chinelo','crocs'], acessorios: ['ursinho','nada','touca'] }
+      } },
+    { id: 'igreja', nome: 'Igreja no Domingo', emoji: '⛪', cena: 'igreja', para: 'ir à igreja',
+      descricao: 'Domingo é dia de ir à igreja!', dica: 'Para a igreja, algo bonito e arrumado.',
+      corretas: {
+        menina: { cabeca: ['nenhum','laco','flores'], tronco: ['vestido','camisa','roxo'], pernas: ['saia_longa','jeans','bege'], pes: ['sapatilha','salto','tenis_branco'], acessorios: ['biblia','pulseira','relogio'] },
+        menino: { cabeca: ['nenhum','boina'], tronco: ['camisa','azul','casaco'], pernas: ['bege','preto','jeans'], pes: ['tenis_branco','tenis_fechado','bota_marrom'], acessorios: ['biblia','relogio','cinto'] }
       } },
 ];
 
-const BG_CLASSES = { quarto: 'bg-quarto', jardim: 'bg-jardim', praia: 'bg-praia', palco: 'bg-palco' };
+// Frases do modo "Do meu jeito" (sem certo nem errado)
+const FRASES_LIVRE = ['Ficou lindo!', 'Que charme!', 'Adorei essa!', 'Que estilo!'];
 
-function atualizarEstrelas() { if (typeof obterEstrelas === 'function') starsEl.textContent = obterEstrelas(); }
+/* ====== DADOS GUARDADOS NO APARELHO ====== */
+const CHAVE_APARENCIA = 'yoyo_vestir_aparencia';
+const CHAVE_GUARDA_ROUPA = 'yoyo_guarda_roupa';
+const MAX_FOTOS = 24;
 
-function getIconForOption(etapaId, optId) {
-    if (etapaId === 'cabeca') return iconHead(optId);
-    if (etapaId === 'tronco') return iconTrunk(optId);
-    if (etapaId === 'pernas') return iconLegs(optId);
-    if (etapaId === 'pes') return iconFeet(optId);
-    if (etapaId === 'acessorios') return iconAcc(optId);
-    return '';
-}
+function lerJSON(chave, padrao) { try { return JSON.parse(localStorage.getItem(chave)) || padrao; } catch (e) { return padrao; } }
+function gravarJSON(chave, valor) { try { localStorage.setItem(chave, JSON.stringify(valor)); } catch (e) {} }
 
-function getOpcoes(etapaId) {
-    let lista;
-    if (etapaId === 'cabeca') lista = CABECA_OPCOES;
-    else if (etapaId === 'tronco') lista = TRONCO_OPCOES;
-    else if (etapaId === 'pernas') lista = PERNAS_OPCOES;
-    else if (etapaId === 'pes') lista = PES_OPCOES;
-    else if (etapaId === 'acessorios') lista = ACESSORIOS_OPCOES;
-    else return [];
-    return lista.filter(o => !o.g || o.g === genero);
-}
+/* ====== DESENHO DO BONECO ====== */
+let contadorSvg = 0;
+function acharPele(id) { return PELES.find(p => p.id === id) || PELES[0]; }
+function acharCorCabelo(id) { const c = CORES_CABELO.find(x => x.id === id); return c ? c.cor : '#6d4c41'; }
 
-function selecionarPersonagem(g) {
-    genero = g;
-    selectScreen.style.display = 'none';
-    occasionScreen.style.display = 'block';
-    renderizarOcasioes();
-    setTimeout(() => falar(g === 'menina' ? 'Que linda menina! Escolha a ocasião!' : 'Que legal menino! Escolha a ocasião!'), 300);
-}
-
-function renderizarOcasioes() {
-    const grid = document.getElementById('occasion-grid');
-    grid.innerHTML = '';
-    OCASIOES.forEach(oc => {
-        const card = document.createElement('button');
-        card.className = 'occasion-card';
-        card.innerHTML = '<span class="occ-emoji">' + oc.emoji + '</span><span class="occ-name">' + oc.nome + '</span>';
-        card.onclick = () => selecionarOcasiao(oc);
-        grid.appendChild(card);
-    });
-}
-
-function selecionarOcasiao(oc) {
-    ocasiaoAtual = oc;
-    occasionScreen.style.display = 'none';
-    dressScreen.style.display = 'flex';
-    etapaAtual = 0;
-    bloquearClick = false;
-    expressao = 'neutral';
-    if (timeoutPendente) { clearTimeout(timeoutPendente); timeoutPendente = null; }
-    estado = { cabeca: null, tronco: null, pernas: null, pes: null, acessorios: null,
-               cabelo_cor: 'castanho', cabelo_estilo: genero === 'menina' ? 'longo_liso' : 'curto' };
-    dollWrapper.className = 'doll-wrapper ' + (BG_CLASSES[oc.bg] || '');
-    bgSelector.querySelectorAll('.bg-btn').forEach(b => b.classList.toggle('active', b.dataset.bg === oc.bg));
-    renderizarEtapa();
-    renderizarBoneco();
-    atualizarEstrelas();
-    setTimeout(() => falar(oc.descricao), 300);
-}
-
-function renderizarEtapa() {
-    const etapa = ETAPAS[etapaAtual];
-    stepTitle.textContent = etapa.nome + ' ' + etapa.emoji;
-    stepHint.textContent = etapa.hint;
-    progressDots.innerHTML = '';
-    ETAPAS.forEach((e, i) => {
-        const dot = document.createElement('span');
-        dot.className = 'dot' + (i < etapaAtual ? ' done' : '') + (i === etapaAtual ? ' active' : '');
-        dot.textContent = i < etapaAtual ? '✓' : (i + 1);
-        progressDots.appendChild(dot);
-    });
-
-    const opcoes = getOpcoes(etapa.id);
-    const corretas = (ocasiaoAtual.corretas[genero] && ocasiaoAtual.corretas[genero][etapa.id]) || [];
-    const metade = Math.ceil(opcoes.length / 2);
-
-    function buildOptions(list, container) {
-        container.innerHTML = '';
-        list.forEach(o => {
-            const btn = document.createElement('button');
-            const isCorrect = corretas.includes(o.id);
-            btn.className = 'opt-btn' + (isCorrect ? ' hint-pulse' : '');
-            btn.innerHTML = getIconForOption(etapa.id, o.id) + '<span class="opt-check">✓</span>';
-            btn.title = o.nome;
-            btn.onclick = (e) => escolherOpcao(etapa.id, o, isCorrect, e.currentTarget);
-            container.appendChild(btn);
-        });
-    }
-    buildOptions(opcoes.slice(0, metade), leftOptions);
-    buildOptions(opcoes.slice(metade), rightOptions);
-}
-
-function escolherOpcao(etapaId, opcao, isCorrect, btnEl) {
-    if (bloquearClick) return;
-    bloquearClick = true;
-    if (timeoutPendente) { clearTimeout(timeoutPendente); timeoutPendente = null; }
-
-    estado[etapaId] = opcao.id;
-    renderizarBoneco();
-    document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
-    if (btnEl) btnEl.classList.add('active');
-    document.querySelectorAll('.hint-pulse').forEach(b => b.classList.remove('hint-pulse'));
-
-    if (isCorrect) {
-        expressao = 'happy';
-        renderizarBoneco();
-        criarSparkle();
-        falar('Muito bem! ' + opcao.nome + '!');
-        if (typeof playSuccess === 'function') playSuccess();
-
-        timeoutPendente = setTimeout(() => {
-            expressao = 'neutral';
-            etapaAtual++;
-            bloquearClick = false;
-            timeoutPendente = null;
-            if (etapaAtual >= ETAPAS.length) {
-                finalizarFase();
-            } else {
-                renderizarEtapa();
-                renderizarBoneco();
-                setTimeout(() => falar(ETAPAS[etapaAtual].hint), 300);
-            }
-        }, 1500);
-    } else {
-        expressao = 'sad';
-        renderizarBoneco();
-        falar('Hmm, ' + opcao.nome + ' não é o melhor para ' + ocasiaoAtual.nome + '. Tente os que estão piscando!');
-        if (typeof playError === 'function') playError();
-
-        timeoutPendente = setTimeout(() => {
-            expressao = 'neutral';
-            bloquearClick = false;
-            timeoutPendente = null;
-            document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
-            const opcoes = getOpcoes(etapaId);
-            const corretas = (ocasiaoAtual.corretas[genero] && ocasiaoAtual.corretas[genero][etapaId]) || [];
-            opcoes.forEach(o => {
-                if (corretas.includes(o.id)) {
-                    document.querySelectorAll('.opt-btn').forEach(b => { if (b.title === o.nome) b.classList.add('hint-pulse'); });
-                }
-            });
-            estado[etapaId] = null;
-            renderizarBoneco();
-        }, 2000);
-    }
-}
-
-function corCabelo() { const c = CORES_CABELO.find(x => x.id === estado.cabelo_cor); return c ? c.cor : '#6d4c41'; }
-
-/* ====== DOLL SVG RENDERING ====== */
-function renderizarBoneco() {
-    const cc = corCabelo();
+// cfg: { p: personagem, ap: {pele, cor, estilo}, estado, expressao }
+// Devolve o conteúdo do <svg viewBox="0 0 220 460">.
+function montarSvgBoneco(cfg) {
+    const estado = cfg.estado || {};
+    const expressao = cfg.expressao || 'neutral';
+    const p = cfg.p;
+    const ap = cfg.ap;
+    const isGirl = p.g === 'f';
+    const cc = acharCorCabelo(ap.cor);
     const ccLight = shadeColor(cc, 15);
-    const isGirl = genero === 'menina';
     const cx = 110;
-    const estilo = estado.cabelo_estilo || (isGirl ? 'longo_liso' : 'curto');
+    const estilo = ap.estilo || 'curto';
     let svg = '';
 
     svg += '<defs>';
@@ -502,41 +459,38 @@ function renderizarBoneco() {
     }
 
     // === HAIR (front) ===
+    // A franja termina acima das sobrancelhas: os olhos ficam sempre à mostra.
     if (estilo !== 'careca') {
-        if (estilo === 'longo_liso' || estilo === 'longo_ondas') {
-            svg += '<path d="M' + (cx-50) + ' 95 Q' + (cx-55) + ' 55 ' + cx + ' 45 Q' + (cx+55) + ' 55 ' + (cx+50) + ' 95 L' + (cx+50) + ' 105 Q' + (cx+40) + ' 100 ' + (cx+35) + ' 105 L' + (cx-35) + ' 105 Q' + (cx-40) + ' 100 ' + (cx-50) + ' 105 Z" fill="url(#hairG)"/>';
-            svg += '<path d="M' + (cx-35) + ' 80 Q' + (cx-25) + ' 68 ' + cx + ' 65 Q' + (cx+25) + ' 68 ' + (cx+35) + ' 80 L' + (cx+35) + ' 92 Q' + (cx+20) + ' 85 ' + cx + ' 88 Q' + (cx-20) + ' 85 ' + (cx-35) + ' 92 Z" fill="url(#hairG)"/>';
-            if (estilo === 'longo_ondas') {
-                svg += '<path d="M' + (cx-48) + ' 130 Q' + (cx-52) + ' 145 ' + (cx-46) + ' 160 Q' + (cx-52) + ' 170 ' + (cx-44) + ' 178" fill="none" stroke="url(#hairG)" stroke-width="8" stroke-linecap="round"/>';
-                svg += '<path d="M' + (cx+48) + ' 130 Q' + (cx+52) + ' 145 ' + (cx+46) + ' 160 Q' + (cx+52) + ' 170 ' + (cx+44) + ' 178" fill="none" stroke="url(#hairG)" stroke-width="8" stroke-linecap="round"/>';
-            }
-        } else if (estilo === 'curto') {
-            if (isGirl) {
-                svg += '<path d="M' + (cx-48) + ' 92 Q' + (cx-52) + ' 55 ' + cx + ' 45 Q' + (cx+52) + ' 55 ' + (cx+48) + ' 92 L' + (cx+48) + ' 105 Q' + (cx+40) + ' 100 ' + (cx+35) + ' 105 L' + (cx-35) + ' 105 Q' + (cx-40) + ' 100 ' + (cx-48) + ' 105 Z" fill="url(#hairG)"/>';
-                svg += '<path d="M' + (cx-35) + ' 78 Q' + (cx-20) + ' 65 ' + cx + ' 63 Q' + (cx+20) + ' 65 ' + (cx+35) + ' 78 L' + (cx+35) + ' 90 Q' + (cx+20) + ' 85 ' + cx + ' 88 Q' + (cx-20) + ' 85 ' + (cx-35) + ' 90 Z" fill="url(#hairG)"/>';
-            } else {
-                svg += '<path d="M' + (cx-50) + ' 90 Q' + (cx-52) + ' 55 ' + cx + ' 48 Q' + (cx+52) + ' 55 ' + (cx+50) + ' 90 L' + (cx+50) + ' 100 Q' + (cx+40) + ' 95 ' + (cx+30) + ' 97 L' + (cx-30) + ' 97 Q' + (cx-40) + ' 95 ' + (cx-50) + ' 100 Z" fill="url(#hairG)"/>';
-            }
+        const capa = '<path d="M' + (cx-50) + ' 102 Q' + (cx-56) + ' 52 ' + cx + ' 44 Q' + (cx+56) + ' 52 ' + (cx+50) + ' 102 L' + (cx+45) + ' 102 Q' + (cx+44) + ' 80 ' + (cx+34) + ' 73 Q' + (cx+18) + ' 79 ' + (cx+6) + ' 74 Q' + (cx-8) + ' 80 ' + (cx-20) + ' 74 Q' + (cx-32) + ' 79 ' + (cx-36) + ' 73 Q' + (cx-44) + ' 80 ' + (cx-45) + ' 102 Z" fill="url(#hairG)"/>';
+        if (estilo === 'curto' && !isGirl) {
+            svg += '<path d="M' + (cx-48) + ' 96 Q' + (cx-53) + ' 52 ' + cx + ' 46 Q' + (cx+53) + ' 52 ' + (cx+48) + ' 96 L' + (cx+44) + ' 96 Q' + (cx+42) + ' 76 ' + (cx+30) + ' 70 Q' + (cx+12) + ' 76 ' + (cx-2) + ' 70 Q' + (cx-16) + ' 76 ' + (cx-30) + ' 70 Q' + (cx-42) + ' 76 ' + (cx-44) + ' 96 Z" fill="url(#hairG)"/>';
+        } else {
+            svg += capa;
+        }
+        if (estilo === 'curto' && isGirl) {
+            svg += '<path d="M' + (cx-50) + ' 96 Q' + (cx-56) + ' 112 ' + (cx-44) + ' 120 L' + (cx-44) + ' 100 Z M' + (cx+50) + ' 96 Q' + (cx+56) + ' 112 ' + (cx+44) + ' 120 L' + (cx+44) + ' 100 Z" fill="url(#hairG)"/>';
+        } else if (estilo === 'longo_ondas') {
+            svg += '<path d="M' + (cx-48) + ' 130 Q' + (cx-52) + ' 145 ' + (cx-46) + ' 160 Q' + (cx-52) + ' 170 ' + (cx-44) + ' 178" fill="none" stroke="url(#hairG)" stroke-width="8" stroke-linecap="round"/>';
+            svg += '<path d="M' + (cx+48) + ' 130 Q' + (cx+52) + ' 145 ' + (cx+46) + ' 160 Q' + (cx+52) + ' 170 ' + (cx+44) + ' 178" fill="none" stroke="url(#hairG)" stroke-width="8" stroke-linecap="round"/>';
         } else if (estilo === 'rabo_cavalo') {
-            svg += '<path d="M' + (cx-48) + ' 93 Q' + (cx-52) + ' 58 ' + cx + ' 48 Q' + (cx+52) + ' 58 ' + (cx+48) + ' 93 L' + (cx+48) + ' 105 Q' + (cx+40) + ' 101 ' + (cx+35) + ' 105 L' + (cx-35) + ' 105 Q' + (cx-40) + ' 101 ' + (cx-48) + ' 105 Z" fill="url(#hairG)"/>';
-            svg += '<path d="M' + (cx+45) + ' 85 Q' + (cx+70) + ' 105 ' + (cx+65) + ' 165 Q' + (cx+60) + ' 175 ' + (cx+50) + ' 170 Q' + (cx+55) + ' 125 ' + (cx+40) + ' 100 Z" fill="url(#hairG)"/>';
+            svg += '<path d="M' + (cx+45) + ' 70 Q' + (cx+74) + ' 95 ' + (cx+66) + ' 160 Q' + (cx+60) + ' 172 ' + (cx+52) + ' 166 Q' + (cx+58) + ' 120 ' + (cx+42) + ' 88 Z" fill="url(#hairG)"/>';
+            svg += '<circle cx="' + (cx+48) + '" cy="76" r="5" fill="#ec407a"/>';
         } else if (estilo === 'tranca') {
-            svg += '<path d="M' + (cx-48) + ' 93 Q' + (cx-52) + ' 58 ' + cx + ' 48 Q' + (cx+52) + ' 58 ' + (cx+48) + ' 93 L' + (cx+48) + ' 105 Q' + (cx+40) + ' 101 ' + (cx+35) + ' 105 L' + (cx-35) + ' 105 Q' + (cx-40) + ' 101 ' + (cx-48) + ' 105 Z" fill="url(#hairG)"/>';
-            svg += '<path d="M' + (cx-20) + ' 105 L' + (cx+20) + ' 105 L' + (cx+18) + ' 135 L' + (cx+22) + ' 145 L' + (cx+18) + ' 155 L' + (cx+22) + ' 165 L' + (cx+18) + ' 175 L' + (cx+22) + ' 185" fill="none" stroke="url(#hairG)" stroke-width="7" stroke-linecap="round"/>';
-        } else if (estilo === 'cocar') {
-            svg += '<path d="M' + (cx-48) + ' 93 Q' + (cx-52) + ' 58 ' + cx + ' 48 Q' + (cx+52) + ' 58 ' + (cx+48) + ' 93 L' + (cx+48) + ' 105 Q' + (cx+40) + ' 101 ' + (cx+35) + ' 105 L' + (cx-35) + ' 105 Q' + (cx-40) + ' 101 ' + (cx-48) + ' 105 Z" fill="url(#hairG)"/>';
-            svg += '<circle cx="' + cx + '" cy="65" r="22" fill="url(#hairG)" opacity="0.85"/>';
-        } else if (estilo === 'moicano') {
-            svg += '<path d="M' + (cx-50) + ' 90 Q' + (cx-52) + ' 55 ' + cx + ' 48 Q' + (cx+52) + ' 55 ' + (cx+50) + ' 90 L' + (cx+50) + ' 100 Q' + (cx+40) + ' 95 ' + (cx+30) + ' 97 L' + (cx-30) + ' 97 Q' + (cx-40) + ' 95 ' + (cx-50) + ' 100 Z" fill="url(#hairG)"/>';
-            svg += '<path d="M' + (cx-25) + ' 55 L' + (cx+25) + ' 55 L' + (cx+20) + ' 38 L' + (cx-20) + ' 38 Z" fill="url(#hairG)"/>';
-        } else if (estilo === 'lateral') {
-            svg += '<path d="M' + (cx-55) + ' 90 Q' + (cx-55) + ' 55 ' + cx + ' 48 Q' + (cx+55) + ' 55 ' + (cx+55) + ' 90 L' + (cx+55) + ' 100 Q' + (cx+45) + ' 95 ' + (cx+35) + ' 97 L' + (cx-35) + ' 97 Q' + (cx-45) + ' 95 ' + (cx-55) + ' 100 Z" fill="url(#hairG)"/>';
-        } else if (estilo === 'cacheado') {
-            for (let px = (cx-48); px <= (cx+48); px += 13) {
-                svg += '<circle cx="' + px + '" cy="75" r="13" fill="url(#hairG)"/>';
-                svg += '<circle cx="' + px + '" cy="90" r="11" fill="url(#hairG)"/>';
+            for (let y = 104; y <= 176; y += 12) {
+                svg += '<ellipse cx="' + (cx + 50 + ((y / 12) % 2 ? 2 : -2)) + '" cy="' + y + '" rx="8" ry="8" fill="url(#hairG)" stroke="' + shadeColor(cc, -30) + '" stroke-width="1"/>';
             }
-            svg += '<circle cx="' + cx + '" cy="60" r="15" fill="url(#hairG)"/>';
+            svg += '<circle cx="' + (cx+50) + '" cy="186" r="5" fill="#ec407a"/>';
+        } else if (estilo === 'cocar') {
+            svg += '<circle cx="' + cx + '" cy="42" r="20" fill="url(#hairG)"/>';
+            svg += '<path d="M' + (cx-16) + ' 54 Q' + cx + ' 60 ' + (cx+16) + ' 54" fill="none" stroke="#ec407a" stroke-width="4" stroke-linecap="round"/>';
+        } else if (estilo === 'cacheado') {
+            for (let ang = 190; ang <= 350; ang += 20) {
+                const r = ang * Math.PI / 180;
+                svg += '<circle cx="' + (cx + Math.cos(r) * 48).toFixed(1) + '" cy="' + (92 + Math.sin(r) * 46).toFixed(1) + '" r="13" fill="url(#hairG)"/>';
+            }
+            [[-52, 108], [52, 108], [-50, 128], [50, 128]].forEach(function (c) {
+                svg += '<circle cx="' + (cx + c[0]) + '" cy="' + c[1] + '" r="11" fill="url(#hairG)"/>';
+            });
         }
     }
     // Hair shine
@@ -588,6 +542,16 @@ function renderizarBoneco() {
         }
     }
 
+    // Barba do Papai
+    if (p.barba) {
+        svg += '<path d="M' + (cx-40) + ' 112 Q' + (cx-38) + ' 150 ' + cx + ' 156 Q' + (cx+38) + ' 150 ' + (cx+40) + ' 112 Q' + (cx+32) + ' 138 ' + (cx+18) + ' 145 Q' + cx + ' 151 ' + (cx-18) + ' 145 Q' + (cx-32) + ' 138 ' + (cx-40) + ' 112 Z" fill="url(#hairG)" opacity="0.95"/>';
+        svg += '<path d="M' + (cx-16) + ' 122 Q' + cx + ' 116 ' + (cx+16) + ' 122" fill="none" stroke="url(#hairG)" stroke-width="5" stroke-linecap="round"/>';
+    }
+    // Brincos da Mamãe
+    if (p.id === 'mamae') {
+        svg += '<circle cx="' + (cx-47) + '" cy="118" r="4" fill="#ffd54f" stroke="#f9a825" stroke-width="1"/>';
+        svg += '<circle cx="' + (cx+47) + '" cy="118" r="4" fill="#ffd54f" stroke="#f9a825" stroke-width="1"/>';
+    }
     svg += '</g>'; // end doll-head
 
     // === ACESSORIOS ===
@@ -622,77 +586,669 @@ function renderizarBoneco() {
             svg += '<rect x="' + (cx-40) + '" y="262" width="80" height="8" fill="#5d4037" stroke="#3e2723" stroke-width="1"/>';
             svg += '<rect x="' + (cx-6) + '" y="262" width="12" height="8" fill="#ffd700"/>';
         } else if (estado.acessorios === 'cola') {
-            svg += '<circle cx="' + (cx+55) + '" cy="230" r="5" fill="#4caf50" stroke="#2e7d32" stroke-width="1.5"/>';
-            svg += '<path d="M' + (cx+55) + ' 235 L' + (cx+55) + ' 255" stroke="#4caf50" stroke-width="2"/>';
-            svg += '<circle cx="' + (cx+53) + '" cy="228" r="1.5" fill="#fff"/>';
+            svg += '<path d="M' + (cx-22) + ' 172 Q' + cx + ' 200 ' + (cx+22) + ' 172" fill="none" stroke="#ffd54f" stroke-width="2"/>';
+            [[-18, 180], [-10, 188], [10, 188], [18, 180]].forEach(function (c) { svg += '<circle cx="' + (cx + c[0]) + '" cy="' + c[1] + '" r="3" fill="#f48fb1"/>'; });
+            svg += '<path d="M' + cx + ' 191 L' + (cx+6) + ' 198 L' + cx + ' 207 L' + (cx-6) + ' 198 Z" fill="#e91e63" stroke="#ad1457" stroke-width="1"/>';
         }
     }
 
-    dollSvg.innerHTML = svg;
-    dollWrapper.classList.remove('expr-happy', 'expr-sad', 'expr-neutral');
+
+    // === Detalhes das roupas novas (por cima da peça base) ===
+    if (estado.tronco === 'pijama') {
+        [[cx-22, 200], [cx+18, 215], [cx-10, 240], [cx+24, 252], [cx-26, 260]].forEach(function (s) {
+            svg += '<path d="M' + s[0] + ' ' + (s[1]-6) + ' L' + (s[0]+2) + ' ' + (s[1]-1) + ' L' + (s[0]+7) + ' ' + (s[1]-1) + ' L' + (s[0]+3) + ' ' + (s[1]+2) + ' L' + (s[0]+5) + ' ' + (s[1]+7) + ' L' + s[0] + ' ' + (s[1]+4) + ' L' + (s[0]-5) + ' ' + (s[1]+7) + ' L' + (s[0]-3) + ' ' + (s[1]+2) + ' L' + (s[0]-7) + ' ' + (s[1]-1) + ' L' + (s[0]-2) + ' ' + (s[1]-1) + ' Z" fill="#fff59d"/>';
+        });
+    }
+    if (estado.tronco === 'camisa') {
+        svg += '<path d="M' + (cx-20) + ' 172 L' + cx + ' 192 L' + (cx-6) + ' 172 Z M' + (cx+20) + ' 172 L' + cx + ' 192 L' + (cx+6) + ' 172 Z" fill="#fff" stroke="#90a4ae" stroke-width="1.5"/>';
+        [205, 225, 245].forEach(function (y) { svg += '<circle cx="' + cx + '" cy="' + y + '" r="2.2" fill="#90a4ae"/>'; });
+        svg += '<line x1="' + cx + '" y1="192" x2="' + cx + '" y2="270" stroke="#b0bec5" stroke-width="1"/>';
+    }
+    if (estado.tronco === 'capa_chuva') {
+        [200, 222, 244].forEach(function (y) { svg += '<rect x="' + (cx-4) + '" y="' + y + '" width="8" height="5" rx="2" fill="#ef6c00"/>'; });
+        svg += '<path d="M' + (cx-34) + ' 190 Q' + (cx-30) + ' 230 ' + (cx-34) + ' 265" fill="none" stroke="#fff" stroke-width="3" opacity="0.5" stroke-linecap="round"/>';
+    }
+    if (estado.pernas === 'calca_pijama' && estado.tronco !== 'vestido') {
+        [[cx-22, 310], [cx+20, 330], [cx-20, 360], [cx+22, 375]].forEach(function (s) {
+            svg += '<circle cx="' + s[0] + '" cy="' + s[1] + '" r="3" fill="#fff59d"/>';
+        });
+    }
+    if (estado.pes === 'pantufa') {
+        svg += '<circle cx="' + (cx-24) + '" cy="396" r="6" fill="#fff" stroke="#f8bbd0" stroke-width="1.5"/>';
+        svg += '<circle cx="' + (cx+24) + '" cy="396" r="6" fill="#fff" stroke="#f8bbd0" stroke-width="1.5"/>';
+        svg += '<circle cx="' + (cx-27) + '" cy="391" r="2.5" fill="#f48fb1"/><circle cx="' + (cx-21) + '" cy="391" r="2.5" fill="#f48fb1"/>';
+        svg += '<circle cx="' + (cx+21) + '" cy="391" r="2.5" fill="#f48fb1"/><circle cx="' + (cx+27) + '" cy="391" r="2.5" fill="#f48fb1"/>';
+    }
+    if (estado.acessorios === 'guarda_chuva') {
+        svg += '<path d="M' + (cx+50) + ' 280 L' + (cx+66) + ' 150" stroke="#5d4037" stroke-width="3" stroke-linecap="round"/>';
+        svg += '<path d="M' + (cx+50) + ' 280 Q' + (cx+44) + ' 292 ' + (cx+38) + ' 284" fill="none" stroke="#5d4037" stroke-width="3" stroke-linecap="round"/>';
+        svg += '<path d="M' + (cx+18) + ' 158 Q' + (cx+60) + ' 108 ' + (cx+108) + ' 152 Q' + (cx+96) + ' 146 ' + (cx+86) + ' 156 Q' + (cx+74) + ' 146 ' + (cx+62) + ' 154 Q' + (cx+50) + ' 144 ' + (cx+40) + ' 154 Q' + (cx+30) + ' 146 ' + (cx+18) + ' 158 Z" fill="#e53935" stroke="#b71c1c" stroke-width="2"/>';
+        svg += '<path d="M' + (cx+40) + ' 154 Q' + (cx+52) + ' 120 ' + (cx+63) + ' 128 M' + (cx+86) + ' 156 Q' + (cx+76) + ' 120 ' + (cx+63) + ' 128" fill="none" stroke="#ffcdd2" stroke-width="1.5"/>';
+    }
+    if (estado.acessorios === 'ursinho') {
+        const ux = cx - 56, uy = 282;
+        svg += '<circle cx="' + (ux-9) + '" cy="' + (uy-18) + '" r="5" fill="#a1887f" stroke="#6d4c41" stroke-width="1"/>';
+        svg += '<circle cx="' + (ux+9) + '" cy="' + (uy-18) + '" r="5" fill="#a1887f" stroke="#6d4c41" stroke-width="1"/>';
+        svg += '<ellipse cx="' + ux + '" cy="' + (uy+10) + '" rx="13" ry="15" fill="#a1887f" stroke="#6d4c41" stroke-width="1.5"/>';
+        svg += '<circle cx="' + ux + '" cy="' + (uy-10) + '" r="11" fill="#a1887f" stroke="#6d4c41" stroke-width="1.5"/>';
+        svg += '<circle cx="' + (ux-4) + '" cy="' + (uy-12) + '" r="1.6" fill="#3e2723"/><circle cx="' + (ux+4) + '" cy="' + (uy-12) + '" r="1.6" fill="#3e2723"/>';
+        svg += '<ellipse cx="' + ux + '" cy="' + (uy-6) + '" rx="4" ry="3" fill="#d7ccc8"/><circle cx="' + ux + '" cy="' + (uy-7) + '" r="1.4" fill="#3e2723"/>';
+        svg += '<ellipse cx="' + ux + '" cy="' + (uy+12) + '" rx="7" ry="8" fill="#d7ccc8"/>';
+    }
+    if (estado.acessorios === 'biblia') {
+        svg += '<rect x="' + (cx-70) + '" y="256" width="26" height="34" rx="3" fill="#4e342e" stroke="#3e2723" stroke-width="1.5"/>';
+        svg += '<rect x="' + (cx-46) + '" y="258" width="3" height="30" fill="#fff8e1"/>';
+        svg += '<path d="M' + (cx-57) + ' 263 L' + (cx-57) + ' 283 M' + (cx-63) + ' 270 L' + (cx-51) + ' 270" stroke="#ffd54f" stroke-width="3" stroke-linecap="round"/>';
+    }
+
+    // Cor da pele escolhida
+    const pele = acharPele(ap.pele);
+    svg = svg.replace(/#ffe5d9/g, pele.claro).replace(/#ffccbc/g, pele.base)
+             .replace(/#fff0e8/g, pele.clarinho).replace(/#e0a999/g, pele.linha);
+    // Ids únicos: vários bonecos na mesma tela (guarda-roupa, cabelos) não misturam as cores
+    const uid = 'b' + (++contadorSvg) + '_';
+    svg = svg.replace(/(skinG2|skinG|cheekG|hairG)/g, uid + '$1');
+    // Tamanho: adulto, criança ou bebê (os pés ficam sempre no mesmo chão)
+    const esc = ESCALA_TAMANHO[p.tamanho] || 1;
+    return '<g transform="translate(110 412) scale(' + esc + ') translate(-110 -412)">' + svg + '</g>';
+}
+
+/* ====== ESTADO DO JOGO ====== */
+const $ = (id) => document.getElementById(id);
+const dollSvg = $('doll');
+const dollWrapper = $('doll-wrapper');
+const cenaDeco = $('cena-deco');
+const leftOptions = $('left-options');
+const rightOptions = $('right-options');
+const stepTitle = $('step-title');
+const stepHint = $('step-hint');
+const progressDots = $('progress-dots');
+const bgSelector = $('bg-selector');
+const celebration = $('celebration');
+
+let personagem = null;      // da lista PERSONAGENS
+let aparencia = null;       // { pele, cor, estilo }
+let ocasiaoAtual = null;    // null = "Do meu jeito"
+let modoLivre = false;
+let etapaAtual = 0;
+let estado = {};
+let opcoesDaEtapa = [];
+let bloquearClick = false;
+let timeoutPendente = null;
+let expressao = 'neutral';
+let cenaAtual = 'quarto';
+let telaAntesDoGuardaRoupa = 'select-screen';
+let fotoAberta = -1;
+
+/* ====== AJUDANTES ====== */
+function mostrarTela(id) {
+    document.querySelectorAll('.vestir-tela').forEach(t => { t.hidden = t.id !== id; });
+    window.scrollTo(0, 0);
+    document.body.classList.toggle('vestindo', id === 'dress-screen');
+}
+
+// O boneco ocupa a altura que sobra na tela, para os pés nunca ficarem cortados
+function ajustarAltura() {
+    const topo = dollWrapper.getBoundingClientRect().top + window.scrollY;
+    const resto = bgSelector.offsetHeight + 22; // seletor de cenário + respiro
+    const alt = Math.max(300, Math.min(540, window.innerHeight - topo - resto));
+    dollWrapper.style.setProperty('--alt', alt + 'px');
+}
+window.addEventListener('resize', () => { if (!$('dress-screen').hidden) ajustarAltura(); });
+
+// Passou o dedo e parou em cima: a voz fala o nome (ajuda quem ainda não lê)
+function falarAoParar(el, texto) {
+    let t = null;
+    el.addEventListener('mouseenter', () => { clearTimeout(t); t = setTimeout(() => falar(texto), 450); });
+    el.addEventListener('mouseleave', () => clearTimeout(t));
+    el.addEventListener('click', () => clearTimeout(t));
+}
+
+function som(nome) { if (typeof window[nome] === 'function') window[nome](); }
+
+function limparEspera() { if (timeoutPendente) { clearTimeout(timeoutPendente); timeoutPendente = null; } }
+
+function chaveGenero() { return personagem.g === 'f' ? 'menina' : 'menino'; }
+
+function listaDaEtapa(etapaId) {
+    return { cabeca: CABECA_OPCOES, tronco: TRONCO_OPCOES, pernas: PERNAS_OPCOES, pes: PES_OPCOES, acessorios: ACESSORIOS_OPCOES }[etapaId] || [];
+}
+function opcoesPara(etapaId, g) { return listaDaEtapa(etapaId).filter(o => !o.g || o.g === g); }
+
+function corretasDe(etapaId) {
+    if (!ocasiaoAtual) return [];
+    const c = ocasiaoAtual.corretas[chaveGenero()];
+    return (c && c[etapaId]) || [];
+}
+
+function iconeDaOpcao(etapaId, optId) {
+    if (etapaId === 'cabeca') return iconHead(optId);
+    if (etapaId === 'tronco') return iconTrunk(optId);
+    if (etapaId === 'pernas') return iconLegs(optId);
+    if (etapaId === 'pes') return iconFeet(optId);
+    if (etapaId === 'acessorios') return iconAcc(optId);
+    return '';
+}
+
+// Recorte só da cabeça (acompanha o tamanho: adulto, criança ou bebê)
+function viewBoxCabeca(p) {
+    const e = ESCALA_TAMANHO[p.tamanho] || 1;
+    return (110 - 76 * e).toFixed(1) + ' ' + (412 - 394 * e).toFixed(1) + ' ' + (152 * e).toFixed(1) + ' ' + (152 * e).toFixed(1);
+}
+
+function svgBoneco(cfg, viewBox) {
+    return '<svg viewBox="' + (viewBox || '0 0 220 460') + '" xmlns="http://www.w3.org/2000/svg">' + montarSvgBoneco(cfg) + '</svg>';
+}
+
+/* ====== 1. ESCOLHER O BONECO ====== */
+function renderPersonagens() {
+    const grid = $('char-grid');
+    grid.innerHTML = '';
+    PERSONAGENS.forEach(p => {
+        const b = document.createElement('button');
+        b.className = 'char-btn';
+        b.innerHTML = '<span class="char-emoji">' + p.emoji + '</span><span>' + p.nome + '</span>';
+        b.onclick = () => escolherPersonagem(p);
+        falarAoParar(b, p.nome);
+        grid.appendChild(b);
+    });
+}
+
+function escolherPersonagem(p) {
+    personagem = p;
+    const salvas = lerJSON(CHAVE_APARENCIA, {});
+    aparencia = Object.assign({ pele: p.pele, cor: p.cor, estilo: p.estilo }, salvas[p.id] || {});
+    som('playPop');
+    mostrarTela('look-screen');
+    renderLook();
+    falar(p.fala);
+    falar('Escolha a pele e o cabelo!');
+}
+
+/* ====== 2. PELE E CABELO ====== */
+function salvarAparencia() {
+    const salvas = lerJSON(CHAVE_APARENCIA, {});
+    salvas[personagem.id] = aparencia;
+    gravarJSON(CHAVE_APARENCIA, salvas);
+}
+
+function renderLook() {
+    $('look-title').textContent = personagem.nome + ' ' + personagem.emoji;
+    $('look-doll').innerHTML = svgBoneco({ p: personagem, ap: aparencia, estado: {}, expressao: 'happy' });
+
+    const peles = $('look-peles');
+    peles.innerHTML = '';
+    PELES.forEach(pl => {
+        const b = document.createElement('button');
+        b.className = 'swatch' + (aparencia.pele === pl.id ? ' active' : '');
+        b.style.background = 'linear-gradient(135deg,' + pl.claro + ',' + pl.base + ')';
+        b.title = pl.nome;
+        b.onclick = () => { aparencia.pele = pl.id; salvarAparencia(); som('playPop'); renderLook(); };
+        falarAoParar(b, pl.nome);
+        peles.appendChild(b);
+    });
+
+    const cores = $('look-cores');
+    cores.innerHTML = '';
+    CORES_CABELO.forEach(c => {
+        const b = document.createElement('button');
+        b.className = 'swatch' + (aparencia.cor === c.id ? ' active' : '');
+        b.style.background = c.cor;
+        b.title = c.nome;
+        b.onclick = () => { aparencia.cor = c.id; salvarAparencia(); som('playPop'); renderLook(); };
+        falarAoParar(b, c.nome);
+        cores.appendChild(b);
+    });
+
+    const estilos = $('look-estilos');
+    estilos.innerHTML = '';
+    ESTILOS_CABELO.forEach(e => {
+        const b = document.createElement('button');
+        b.className = 'estilo-btn' + (aparencia.estilo === e.id ? ' active' : '');
+        b.title = e.nome;
+        b.innerHTML = svgBoneco({ p: personagem, ap: Object.assign({}, aparencia, { estilo: e.id }), estado: {} }, viewBoxCabeca(personagem));
+        b.onclick = () => { aparencia.estilo = e.id; salvarAparencia(); som('playPop'); renderLook(); falar(e.nome); };
+        falarAoParar(b, e.nome);
+        estilos.appendChild(b);
+    });
+}
+
+/* ====== 3. PARA ONDE VAMOS ====== */
+function renderOcasioes() {
+    const grid = $('occasion-grid');
+    grid.innerHTML = '';
+    const livre = document.createElement('button');
+    livre.className = 'occasion-card occ-livre';
+    livre.innerHTML = '<span class="occ-emoji">🎨</span><span class="occ-name">Do meu jeito</span>';
+    livre.onclick = () => iniciarVestir(null);
+    falarAoParar(livre, 'Do meu jeito');
+    grid.appendChild(livre);
+    OCASIOES.forEach(oc => {
+        const card = document.createElement('button');
+        card.className = 'occasion-card';
+        card.innerHTML = '<span class="occ-emoji">' + oc.emoji + '</span><span class="occ-name">' + oc.nome + '</span>';
+        card.onclick = () => iniciarVestir(oc);
+        falarAoParar(card, oc.nome);
+        grid.appendChild(card);
+    });
+}
+
+function irParaOcasioes() {
+    limparEspera();
+    bloquearClick = false;
+    celebration.hidden = true;
+    renderOcasioes();
+    mostrarTela('occasion-screen');
+}
+
+/* ====== 4. VESTIR ====== */
+function iniciarVestir(oc) {
+    ocasiaoAtual = oc;
+    modoLivre = !oc;
+    etapaAtual = 0;
+    bloquearClick = false;
+    expressao = 'neutral';
+    limparEspera();
+    estado = { cabeca: null, tronco: null, pernas: null, pes: null, acessorios: null };
+    som('playPop');
+    mostrarTela('dress-screen');
+    aplicarCena(oc ? oc.cena : 'quarto');
+    renderEtapa();
+    renderBoneco();
+    ajustarAltura();
+    requestAnimationFrame(ajustarAltura);
+    falar(oc ? oc.descricao : 'Vista do seu jeito!');
+}
+
+function pularPernas() { return estado.tronco === 'vestido'; }
+
+function montarOpcoesDaEtapa(etapaId) {
+    let lista = opcoesPara(etapaId, personagem.g);
+    const corretas = corretasDe(etapaId);
+    // Modo 4 anos: menos coisas para escolher (as certas + 3 outras)
+    if (!modoLivre && window.YoyoModo && YoyoModo.ligado()) {
+        const outras = lista.filter(o => !corretas.includes(o.id)).sort(() => Math.random() - 0.5).slice(0, 3);
+        lista = lista.filter(o => corretas.includes(o.id) || outras.includes(o));
+    }
+    return lista;
+}
+
+function renderEtapa() {
+    const etapa = ETAPAS[etapaAtual];
+    stepTitle.textContent = etapa.nome + ' ' + etapa.emoji;
+    stepHint.textContent = modoLivre ? 'Escolha a que você quiser!' : etapa.hint;
+    $('step-mode').textContent = modoLivre ? '🎨 Do meu jeito' : ocasiaoAtual.emoji + ' ' + ocasiaoAtual.nome;
+
+    progressDots.innerHTML = '';
+    ETAPAS.forEach((e, i) => {
+        const dot = document.createElement('button');
+        const pulada = e.id === 'pernas' && pularPernas() && i !== etapaAtual;
+        dot.className = 'dot' + (i < etapaAtual || pulada ? ' done' : '') + (i === etapaAtual ? ' active' : '');
+        dot.textContent = (i < etapaAtual || pulada) ? '✓' : e.emoji;
+        dot.title = e.nome;
+        // No "Do meu jeito" dá para voltar e trocar uma peça
+        if (modoLivre && i < etapaAtual && !pulada) {
+            dot.classList.add('voltar');
+            dot.onclick = () => { if (bloquearClick) return; etapaAtual = i; som('playClick'); renderEtapa(); falar(ETAPAS[i].hint); };
+        } else {
+            dot.disabled = true;
+        }
+        progressDots.appendChild(dot);
+    });
+
+    opcoesDaEtapa = montarOpcoesDaEtapa(etapa.id);
+    const corretas = corretasDe(etapa.id);
+    const metade = Math.ceil(opcoesDaEtapa.length / 2);
+    function montar(lista, container) {
+        container.innerHTML = '';
+        lista.forEach(o => {
+            const btn = document.createElement('button');
+            const certa = corretas.includes(o.id);
+            btn.className = 'opt-btn' + (certa ? ' hint-pulse' : '') + (estado[etapa.id] === o.id ? ' active' : '');
+            btn.innerHTML = iconeDaOpcao(etapa.id, o.id) + '<span class="opt-check">✓</span>';
+            btn.title = o.nome;
+            btn.dataset.id = o.id;
+            btn.onclick = (ev) => escolherOpcao(etapa.id, o, certa, ev.currentTarget);
+            falarAoParar(btn, o.nome);
+            container.appendChild(btn);
+        });
+    }
+    montar(opcoesDaEtapa.slice(0, metade), leftOptions);
+    montar(opcoesDaEtapa.slice(metade), rightOptions);
+}
+
+function escolherOpcao(etapaId, opcao, certa, btnEl) {
+    if (bloquearClick) return;
+    bloquearClick = true;
+    limparEspera();
+    animarVoo(btnEl);
+    document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
+    btnEl.classList.add('active');
+    estado[etapaId] = opcao.id;
+
+    if (modoLivre) {
+        expressao = 'happy';
+        setTimeout(() => { renderBoneco(); girar(); criarSparkle(); }, 380);
+        som('playMagic');
+        falar(FRASES_LIVRE[Math.floor(Math.random() * FRASES_LIVRE.length)]);
+        timeoutPendente = setTimeout(avancar, 1300);
+    } else if (certa) {
+        expressao = 'happy';
+        setTimeout(() => { renderBoneco(); girar(); criarSparkle(); criarSparkle(); }, 380);
+        som('playSuccess');
+        falar('Muito bem! ' + opcao.nome + '!');
+        falar(opcao.fala);
+        document.querySelectorAll('.hint-pulse').forEach(b => b.classList.remove('hint-pulse'));
+        timeoutPendente = setTimeout(avancar, 1900);
+    } else {
+        // Errar sem tristeza: o boneco experimenta, pensa e a voz explica com carinho
+        expressao = 'think';
+        setTimeout(renderBoneco, 380);
+        if (typeof registrarResposta === 'function') registrarResposta(false);
+        som('playPop');
+        falar(ocasiaoAtual.dica);
+        falar('Tente os que estão piscando!');
+        timeoutPendente = setTimeout(() => {
+            timeoutPendente = null;
+            expressao = 'neutral';
+            estado[etapaId] = null;
+            btnEl.classList.remove('active');
+            btnEl.classList.add('experimentado');
+            renderBoneco();
+            bloquearClick = false;
+        }, 1700);
+    }
+}
+
+function proximaEtapaVazia(de) {
+    for (let i = de; i < ETAPAS.length; i++) {
+        const id = ETAPAS[i].id;
+        if (id === 'pernas' && pularPernas()) continue;
+        if (!estado[id]) return i;
+    }
+    return ETAPAS.length;
+}
+
+function avancar() {
+    timeoutPendente = null;
+    expressao = 'neutral';
+    bloquearClick = false;
+    etapaAtual++;
+    if (etapaAtual < ETAPAS.length && ETAPAS[etapaAtual].id === 'pernas' && pularPernas()) {
+        estado.pernas = null;
+        etapaAtual++;
+    }
+    // No "Do meu jeito", se voltou para trocar uma peça, segue para a próxima ainda vazia
+    if (modoLivre) etapaAtual = proximaEtapaVazia(etapaAtual);
+    if (etapaAtual >= ETAPAS.length) { finalizar(); return; }
+    renderEtapa();
+    renderBoneco();
+    falar(ETAPAS[etapaAtual].hint);
+}
+
+function renderBoneco() {
+    dollSvg.innerHTML = montarSvgBoneco({ p: personagem, ap: aparencia, estado: estado, expressao: expressao });
+    dollWrapper.classList.remove('expr-happy', 'expr-think', 'expr-neutral');
     dollWrapper.classList.add('expr-' + expressao);
+}
+
+/* ====== ANIMAÇÕES ====== */
+// A peça sai do botão e voa até o boneco
+function animarVoo(btn) {
+    const icone = btn && btn.querySelector('svg');
+    if (!icone) return;
+    const de = icone.getBoundingClientRect();
+    const para = dollWrapper.getBoundingClientRect();
+    const voo = document.createElement('div');
+    voo.className = 'peca-voando';
+    voo.style.left = de.left + 'px';
+    voo.style.top = de.top + 'px';
+    voo.style.width = de.width + 'px';
+    voo.style.height = de.height + 'px';
+    voo.appendChild(icone.cloneNode(true));
+    document.body.appendChild(voo);
+    const dx = para.left + para.width / 2 - (de.left + de.width / 2);
+    const dy = para.top + para.height / 2 - (de.top + de.height / 2);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+        voo.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(1.7) rotate(20deg)';
+        voo.style.opacity = '0';
+    }));
+    setTimeout(() => voo.remove(), 520);
+}
+
+function girar() {
+    dollWrapper.classList.remove('giro');
+    void dollWrapper.offsetWidth;
+    dollWrapper.classList.add('giro');
 }
 
 function criarSparkle() {
     const s = document.createElement('div');
     s.className = 'sparkle';
-    s.textContent = ['✨','⭐','💫','🌟'][Math.floor(Math.random()*4)];
-    s.style.left = (30 + Math.random()*40) + '%';
-    s.style.top = (20 + Math.random()*60) + '%';
+    s.textContent = ['✨', '⭐', '💫', '🌟'][Math.floor(Math.random() * 4)];
+    s.style.left = (20 + Math.random() * 60) + '%';
+    s.style.top = (15 + Math.random() * 60) + '%';
     dollWrapper.appendChild(s);
     setTimeout(() => s.remove(), 800);
-}
-
-function finalizarFase() {
-    bloquearClick = false;
-    if (timeoutPendente) { clearTimeout(timeoutPendente); timeoutPendente = null; }
-    expressao = 'happy';
-    renderizarBoneco();
-    const svgClone = dollSvg.cloneNode(true);
-    svgClone.setAttribute('viewBox', '0 0 220 460');
-    finalDoll.innerHTML = '';
-    finalDoll.appendChild(svgClone);
-    celebTitle.textContent = 'Você vestiu para ' + ocasiaoAtual.nome + '! ' + ocasiaoAtual.emoji;
-    celebration.style.display = 'flex';
-    falar('Parabéns! Você vestiu a boneca para ' + ocasiaoAtual.nome + '!');
-    if (window.YoyoFigurinhas) YoyoFigurinhas.ganhar();
-    if (typeof playSuccess === 'function') playSuccess();
-    if (typeof adicionarEstrelas === 'function') adicionarEstrelas(3);
-    atualizarEstrelas();
-    for (let i = 0; i < 40; i++) setTimeout(() => criarConfetti(), i*50);
 }
 
 function criarConfetti() {
     const c = document.createElement('div');
     c.className = 'confetti';
-    c.style.left = Math.random()*100 + 'vw';
-    c.style.background = ['#e91e63','#9c27b0','#3f51b5','#03a9f4','#009688','#ffeb3b','#ff9800','#f44336'][Math.floor(Math.random()*8)];
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = ['#e91e63', '#9c27b0', '#3f51b5', '#03a9f4', '#009688', '#ffeb3b', '#ff9800', '#f44336'][Math.floor(Math.random() * 8)];
     c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
-    c.style.animationDuration = (2 + Math.random()*2) + 's';
+    c.style.animationDuration = (2 + Math.random() * 2) + 's';
     document.body.appendChild(c);
     setTimeout(() => c.remove(), 4000);
 }
 
-function reiniciar() {
-    if (timeoutPendente) { clearTimeout(timeoutPendente); timeoutPendente = null; }
-    bloquearClick = false;
-    expressao = 'neutral';
-    celebration.style.display = 'none';
-    dressScreen.style.display = 'none';
-    occasionScreen.style.display = 'block';
-    genero = null; ocasiaoAtual = null; etapaAtual = 0; estado = {};
-    leftOptions.innerHTML = ''; rightOptions.innerHTML = '';
-    dollWrapper.className = 'doll-wrapper';
+// Palmas feitas com o som do próprio navegador (sem arquivo para baixar)
+function aplausos() {
+    try {
+        const ctx = (typeof audioCtx !== 'undefined') ? audioCtx : null;
+        if (!ctx) return;
+        if (ctx.state === 'suspended') ctx.resume();
+        const dur = 0.06;
+        const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+        for (let i = 0; i < 26; i++) {
+            const t = ctx.currentTime + Math.random() * 2;
+            const src = ctx.createBufferSource();
+            src.buffer = buf;
+            const filtro = ctx.createBiquadFilter();
+            filtro.type = 'bandpass';
+            filtro.frequency.value = 1200 + Math.random() * 1200;
+            const g = ctx.createGain();
+            g.gain.value = 0.25 + Math.random() * 0.2;
+            src.connect(filtro); filtro.connect(g); g.connect(ctx.destination);
+            src.start(t);
+        }
+    } catch (e) {}
 }
 
-document.querySelectorAll('.char-btn').forEach(btn => { btn.onclick = () => selecionarPersonagem(btn.dataset.genero); });
-btnRestart.onclick = reiniciar;
-bgSelector.querySelectorAll('.bg-btn').forEach(btn => {
-    btn.onclick = () => {
-        dollWrapper.className = 'doll-wrapper ' + (BG_CLASSES[btn.dataset.bg] || '');
-        bgSelector.querySelectorAll('.bg-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-    };
-});
+/* ====== CENÁRIOS VIVOS ====== */
+// [emoji, quantidade, animação]
+const DECO = {
+    quarto: [['🧸', 1, 'parado canto'], ['⭐', 3, 'pisca']],
+    jardim: [['🌸', 4, 'chao'], ['🦋', 2, 'voa']],
+    praia:  [['☀️', 1, 'sol'], ['🌊', 4, 'onda'], ['🐚', 1, 'chao']],
+    neve:   [['❄️', 10, 'cai']],
+    chuva:  [['💧', 12, 'cai rapido'], ['☁️', 2, 'nuvem']],
+    festa:  [['🎈', 5, 'sobe'], ['🎉', 2, 'pisca']],
+    noite:  [['🌙', 1, 'lua'], ['⭐', 6, 'pisca']],
+    igreja: [['🕊️', 1, 'voa'], ['✨', 4, 'pisca'], ['🌷', 3, 'chao']],
+    palco:  [['✨', 5, 'pisca'], ['🎵', 2, 'sobe']],
+};
 
-atualizarEstrelas();
+function aplicarCena(cena) {
+    cenaAtual = CENAS[cena] ? cena : 'quarto';
+    dollWrapper.className = 'doll-wrapper cena-' + cenaAtual + ' expr-' + expressao;
+    let html = '';
+    (DECO[cenaAtual] || []).forEach(([emoji, qtd, anim]) => {
+        for (let i = 0; i < qtd; i++) {
+            const esq = qtd === 1 ? '' : 'left:' + Math.round(4 + (i + Math.random() * 0.6) * (88 / qtd)) + '%;';
+            const atraso = 'animation-delay:' + (Math.random() * 3).toFixed(2) + 's;';
+            const topo = anim.includes('pisca') ? 'top:' + Math.round(5 + Math.random() * 45) + '%;' : '';
+            html += '<span class="deco ' + anim + '" style="' + esq + atraso + topo + '">' + emoji + '</span>';
+        }
+    });
+    cenaDeco.innerHTML = html;
+    bgSelector.querySelectorAll('.bg-btn').forEach(b => b.classList.toggle('active', b.dataset.bg === cenaAtual));
+}
+
+function renderSeletorCena() {
+    bgSelector.innerHTML = '';
+    Object.keys(CENAS).forEach(id => {
+        const b = document.createElement('button');
+        b.className = 'bg-btn';
+        b.dataset.bg = id;
+        b.title = CENAS[id].nome;
+        b.textContent = CENAS[id].emoji;
+        b.onclick = () => { som('playClick'); aplicarCena(id); };
+        bgSelector.appendChild(b);
+    });
+}
+
+/* ====== 5. DESFILE ====== */
+function finalizar() {
+    limparEspera();
+    bloquearClick = false;
+    expressao = 'happy';
+    renderBoneco();
+    guardarFoto();
+    const titulo = modoLivre ? 'Que lindo! Hora do desfile! 🎨'
+        : 'Você vestiu ' + personagem.chamada + ' para ' + ocasiaoAtual.para + '! ' + ocasiaoAtual.emoji;
+    abrirDesfile({ p: personagem, ap: aparencia, estado: Object.assign({}, estado), cena: cenaAtual }, titulo, 'fim');
+    falar(modoLivre ? 'Que lindo! Hora do desfile!' : 'Parabéns! Você vestiu ' + personagem.chamada + ' para ' + ocasiaoAtual.para + '!');
+    falar('A foto foi para o seu guarda-roupa!');
+    if (window.YoyoFigurinhas) YoyoFigurinhas.ganhar();
+    if (typeof adicionarEstrelas === 'function') adicionarEstrelas(modoLivre ? 2 : 3);
+    som('playVictory');
+    aplausos();
+    for (let i = 0; i < 30; i++) setTimeout(criarConfetti, i * 60);
+}
+
+// modo: 'fim' (acabou de vestir) ou 'foto' (abriu do guarda-roupa)
+function abrirDesfile(look, titulo, modo) {
+    $('celeb-title').textContent = titulo;
+    const palco = $('passarela');
+    palco.className = 'passarela cena-' + (look.cena || 'palco');
+    $('desfilando').innerHTML = svgBoneco({ p: look.p, ap: look.ap, estado: look.estado, expressao: 'happy' });
+    $('celeb-acoes-fim').hidden = modo !== 'fim';
+    $('celeb-acoes-foto').hidden = modo !== 'foto';
+    const apagar = $('btn-apagar');
+    apagar.textContent = '🗑️ Apagar';
+    apagar.classList.remove('confirmar');
+    celebration.hidden = false;
+    desfilar();
+}
+
+function desfilar() {
+    const d = $('desfilando');
+    d.classList.remove('andando');
+    void d.offsetWidth;
+    d.classList.add('andando');
+}
+
+/* ====== MEU GUARDA-ROUPA (fotos guardadas no aparelho) ====== */
+function guardarFoto() {
+    const lista = lerJSON(CHAVE_GUARDA_ROUPA, []);
+    lista.unshift({ p: personagem.id, ap: Object.assign({}, aparencia), e: Object.assign({}, estado),
+                    oc: ocasiaoAtual ? ocasiaoAtual.id : null, c: cenaAtual, t: Date.now() });
+    gravarJSON(CHAVE_GUARDA_ROUPA, lista.slice(0, MAX_FOTOS));
+}
+
+function lookDaFoto(f) {
+    const p = PERSONAGENS.find(x => x.id === f.p) || PERSONAGENS[0];
+    return { p: p, ap: f.ap || { pele: p.pele, cor: p.cor, estilo: p.estilo }, estado: f.e || {}, cena: f.c || 'palco' };
+}
+
+function abrirGuardaRoupa() {
+    const atual = document.querySelector('.vestir-tela:not([hidden])');
+    if (atual && atual.id !== 'closet-screen') telaAntesDoGuardaRoupa = atual.id;
+    celebration.hidden = true;
+    renderGuardaRoupa();
+    mostrarTela('closet-screen');
+}
+
+function renderGuardaRoupa() {
+    const grid = $('closet-grid');
+    const lista = lerJSON(CHAVE_GUARDA_ROUPA, []);
+    grid.innerHTML = '';
+    $('closet-vazio').hidden = lista.length > 0;
+    if (!lista.length) { falar('Ainda não tem fotos. Vista um boneco e a foto aparece aqui!'); return; }
+    falar('Seu guarda-roupa!');
+    lista.forEach((f, i) => {
+        const look = lookDaFoto(f);
+        const oc = OCASIOES.find(o => o.id === f.oc);
+        const b = document.createElement('button');
+        b.className = 'foto-card cena-' + look.cena;
+        b.innerHTML = svgBoneco({ p: look.p, ap: look.ap, estado: look.estado, expressao: 'happy' }) +
+            '<span class="foto-selo">' + (oc ? oc.emoji : '🎨') + '</span>';
+        b.onclick = () => {
+            fotoAberta = i;
+            som('playPop');
+            abrirDesfile(look, look.p.nome + (oc ? ' ' + oc.emoji + ' ' + oc.nome : ' 🎨 Do meu jeito'), 'foto');
+            aplausos();
+        };
+        grid.appendChild(b);
+    });
+}
+
+function apagarFoto() {
+    const btn = $('btn-apagar');
+    if (!btn.classList.contains('confirmar')) {
+        btn.classList.add('confirmar');
+        btn.textContent = '🗑️ Toque de novo para apagar';
+        return;
+    }
+    const lista = lerJSON(CHAVE_GUARDA_ROUPA, []);
+    if (fotoAberta >= 0) lista.splice(fotoAberta, 1);
+    gravarJSON(CHAVE_GUARDA_ROUPA, lista);
+    fotoAberta = -1;
+    celebration.hidden = true;
+    renderGuardaRoupa();
+}
+
+/* ====== FRASES (para o robô que grava a voz) ====== */
+function vestirFrases() {
+    const l = ['Vista do seu jeito!', 'Que lindo! Hora do desfile!', 'Tente os que estão piscando!', 'Do meu jeito', 'Para onde vamos?'];
+    ETAPAS.forEach(e => l.push(e.hint));
+    PERSONAGENS.forEach(p => {
+        l.push(p.nome, p.fala);
+        OCASIOES.forEach(o => l.push('Parabéns! Você vestiu ' + p.chamada + ' para ' + o.para + '!'));
+    });
+    OCASIOES.forEach(o => l.push(o.nome, o.descricao, o.dica));
+    [CABECA_OPCOES, TRONCO_OPCOES, PERNAS_OPCOES, PES_OPCOES, ACESSORIOS_OPCOES].forEach(lista => lista.forEach(o => {
+        l.push(o.nome, o.fala, 'Muito bem! ' + o.nome + '!');
+    }));
+    PELES.concat(CORES_CABELO, ESTILOS_CABELO).forEach(x => l.push(x.nome));
+    return l.concat(FRASES_LIVRE);
+}
+
+/* ====== BOTÕES FIXOS ====== */
+$('btn-look-voltar').onclick = () => { som('playClick'); mostrarTela('select-screen'); };
+$('btn-look-pronto').onclick = () => { som('playPop'); irParaOcasioes(); falar('Para onde vamos?'); };
+$('btn-occ-voltar').onclick = () => { som('playClick'); mostrarTela('look-screen'); renderLook(); };
+$('btn-dress-voltar').onclick = () => { som('playClick'); irParaOcasioes(); };
+$('btn-closet-voltar').onclick = () => {
+    som('playClick');
+    if (telaAntesDoGuardaRoupa === 'occasion-screen' && personagem) irParaOcasioes();
+    else mostrarTela('select-screen');
+};
+$('btn-closet-inicio').onclick = abrirGuardaRoupa;
+$('btn-closet-occ').onclick = abrirGuardaRoupa;
+$('btn-desfilar').onclick = () => { desfilar(); aplausos(); };
+$('btn-restart').onclick = () => { som('playClick'); irParaOcasioes(); falar('Para onde vamos?'); };
+$('btn-ver-closet').onclick = () => { som('playClick'); telaAntesDoGuardaRoupa = 'occasion-screen'; celebration.hidden = true; renderGuardaRoupa(); mostrarTela('closet-screen'); };
+$('btn-foto-desfilar').onclick = () => { desfilar(); aplausos(); };
+$('btn-apagar').onclick = apagarFoto;
+$('btn-foto-voltar').onclick = () => { som('playClick'); celebration.hidden = true; };
+falarAoParar($('btn-closet-inicio'), 'Meu guarda-roupa');
+falarAoParar($('btn-closet-occ'), 'Meu guarda-roupa');
+
+renderPersonagens();
+renderSeletorCena();
+mostrarTela('select-screen');

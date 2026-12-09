@@ -6,235 +6,270 @@
     <title>Mundo da Yoyo - Vestir Boneco</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        /* ====== SELEÇÃO DE PERSONAGEM ====== */
-        .select-screen { text-align: center; padding: 30px 20px; }
-        .select-screen h2 {
-            font-size: 2.2rem; color: #6a1b9a; margin-bottom: 28px;
-            text-shadow: 1px 2px 4px rgba(171,71,188,0.15);
+        .vestir-tela[hidden], .celebration-overlay[hidden] { display: none !important; }
+        .game-header h1 { margin: 4px 0 6px; }
+        body.vestindo .game-header h1 { display: none; }
+        body.vestindo .game-header { margin-bottom: 4px; }
+        .vestir-titulo { font-size: 2rem; color: #6a1b9a; margin: 6px 0 18px; text-align: center; text-shadow: 1px 2px 4px rgba(171,71,188,0.15); }
+        .linha-topo { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0 6px 10px; }
+        .btn-mini {
+            font: inherit; font-size: 1.05rem; font-weight: bold; border: none; border-radius: 18px;
+            padding: 10px 16px; background: #fff; color: #6a1b9a; cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.12); transition: transform 0.2s;
         }
-        .char-options { display: flex; gap: 32px; justify-content: center; flex-wrap: wrap; }
+        .btn-mini:hover { transform: scale(1.06); }
+        .btn-mini:active { transform: scale(0.95); }
+        .btn-closet { background: linear-gradient(135deg, #f8bbd0, #e1bee7); }
+
+        /* ====== 1. ESCOLHER O BONECO ====== */
+        .select-screen { text-align: center; padding: 10px 16px 20px; }
+        #char-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 720px; margin: 0 auto; }
         .char-btn {
-            display: flex; flex-direction: column; align-items: center; gap: 10px;
-            padding: 28px 40px; border: 4px solid #e8e0ec; border-radius: 28px;
-            background: linear-gradient(160deg, #fff, #faf3fc); cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex; flex-direction: column; align-items: center; gap: 8px;
+            padding: 20px 12px; border: 4px solid #e8e0ec; border-radius: 28px;
+            background: linear-gradient(160deg, #fff, #faf3fc); cursor: pointer; font: inherit;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s;
             font-size: 1.5rem; font-weight: bold; color: #4a148c;
             box-shadow: 0 4px 14px rgba(0,0,0,0.06);
         }
-        .char-btn:hover, .char-btn:active {
-            border-color: #ab47bc; transform: scale(1.08) translateY(-4px);
-            box-shadow: 0 10px 30px rgba(171,71,188,0.25);
-        }
-        .char-emoji { font-size: 5.5rem; line-height: 1; filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.1)); }
+        .char-btn:hover, .char-btn:active { border-color: #ab47bc; transform: scale(1.06) translateY(-4px); }
+        .char-emoji { font-size: 5rem; line-height: 1; }
 
-        /* ====== SELEÇÃO DE OCASIÃO ====== */
-        #occasion-screen { text-align: center; padding: 20px; }
-        #occasion-screen h2 { font-size: 1.8rem; color: #6a1b9a; margin-bottom: 20px; }
-        #occasion-grid {
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-            gap: 14px; max-width: 700px; margin: 0 auto;
+        /* ====== 2. PELE E CABELO ====== */
+        #look-screen { padding: 0 10px 20px; }
+        .look-corpo { display: flex; gap: 24px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+        #look-doll {
+            width: 230px; height: 390px; border-radius: 26px; border: 5px solid #f48fb1;
+            background: linear-gradient(180deg, #fce4ec, #f8bbd0); display: flex; align-items: flex-end; justify-content: center;
         }
+        #look-doll svg { width: 100%; height: 100%; }
+        .look-opcoes { display: flex; flex-direction: column; gap: 14px; max-width: 520px; }
+        .look-grupo { background: rgba(255,255,255,0.75); border-radius: 20px; padding: 10px 14px; border: 2px solid #e8e0ec; }
+        .look-grupo h3 { margin: 0 0 8px; color: #6a1b9a; font-size: 1.2rem; }
+        .look-linha { display: flex; gap: 10px; flex-wrap: wrap; }
+        .swatch {
+            width: 52px; height: 52px; border-radius: 50%; border: 4px solid #fff; cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2); transition: transform 0.2s;
+        }
+        .swatch:hover { transform: scale(1.12); }
+        .swatch.active { border-color: #ab47bc; transform: scale(1.15); box-shadow: 0 0 0 3px #e1bee7; }
+        .estilo-btn {
+            width: 76px; height: 76px; border-radius: 18px; border: 3px solid #e0e0e0; background: #fff;
+            cursor: pointer; padding: 2px; transition: transform 0.2s;
+        }
+        .estilo-btn svg { width: 100%; height: 100%; }
+        .estilo-btn:hover { transform: scale(1.08); border-color: #ce93d8; }
+        .estilo-btn.active { border-color: #ab47bc; background: #f3e5f5; transform: scale(1.08); }
+        .btn-grande {
+            font: inherit; padding: 14px 34px; font-size: 1.4rem; border: none; border-radius: 24px;
+            background: linear-gradient(135deg, #ab47bc, #7b1fa2); color: #fff; cursor: pointer; font-weight: bold;
+            box-shadow: 0 4px 15px rgba(123,31,162,0.3); transition: transform 0.2s;
+        }
+        .btn-grande:hover { transform: scale(1.06); }
+
+        /* ====== 3. PARA ONDE VAMOS ====== */
+        #occasion-screen { text-align: center; padding: 0 12px 20px; }
+        #occasion-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; max-width: 820px; margin: 0 auto; }
         .occasion-card {
-            display: flex; flex-direction: column; align-items: center; gap: 8px;
-            padding: 20px 12px; border: 4px solid #e8e0ec; border-radius: 20px;
+            display: flex; flex-direction: column; align-items: center; gap: 8px; font: inherit;
+            padding: 16px 10px; border: 4px solid #e8e0ec; border-radius: 22px;
             background: linear-gradient(160deg, #fff, #faf5fc); cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-            font-size: 0.95rem; font-weight: bold; color: #4a148c;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s;
+            font-size: 1rem; font-weight: bold; color: #4a148c; box-shadow: 0 4px 14px rgba(0,0,0,0.06);
         }
-        .occasion-card:hover, .occasion-card:active {
-            border-color: #ab47bc; transform: scale(1.06) translateY(-3px);
-            box-shadow: 0 8px 25px rgba(171,71,188,0.25);
-        }
+        .occasion-card:hover, .occasion-card:active { border-color: #ab47bc; transform: scale(1.06) translateY(-3px); }
+        .occ-livre { background: linear-gradient(135deg, #fff59d, #f8bbd0, #b3e5fc); border-color: #fff; }
         .occ-emoji { font-size: 3rem; line-height: 1; }
 
-        /* ====== LAYOUT 3 COLUNAS ====== */
-        #dress-screen {
-            display: flex; flex-direction: row; align-items: flex-start;
-            justify-content: center; gap: 12px; max-width: 100%;
-        }
-        .side-panel { display: flex; flex-direction: column; gap: 8px; width: 210px; flex-shrink: 0; }
+        /* ====== 4. VESTIR ====== */
+        #dress-screen { display: flex; flex-direction: column; }
+        .dress-corpo { display: flex; flex-direction: row; align-items: flex-start; justify-content: center; gap: 14px; }
+        .side-panel { display: flex; flex-direction: column; gap: 8px; width: 196px; flex-shrink: 0; }
         .center-panel { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-
-        /* ====== INDICADOR DE ETAPA ====== */
         #step-indicator {
-            text-align: center; padding: 8px 16px;
-            background: linear-gradient(135deg, #f3e5f5, #e1bee7);
-            border-radius: 16px; border: 2px solid #ce93d8; min-width: 240px;
+            text-align: center; padding: 6px 16px 8px; background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+            border-radius: 16px; border: 2px solid #ce93d8; min-width: 250px;
         }
-        #step-title { font-size: 1.3rem; font-weight: bold; color: #4a148c; margin-bottom: 4px; }
-        #step-hint { font-size: 0.9rem; color: #6a1b9a; margin-bottom: 6px; }
+        #step-mode { font-size: 0.85rem; color: #8e24aa; font-weight: bold; }
+        #step-title { font-size: 1.35rem; font-weight: bold; color: #4a148c; }
+        #step-hint { font-size: 0.95rem; color: #6a1b9a; margin-bottom: 6px; }
         #progress-dots { display: flex; gap: 6px; justify-content: center; }
         .dot {
-            width: 26px; height: 26px; border-radius: 50%; border: 2px solid #ce93d8;
-            background: #fff; display: flex; align-items: center; justify-content: center;
-            font-size: 0.75rem; font-weight: bold; color: #9c27b0; transition: all 0.3s;
+            width: 32px; height: 32px; border-radius: 50%; border: 2px solid #ce93d8; background: #fff;
+            display: flex; align-items: center; justify-content: center; font: inherit; padding: 0;
+            font-size: 0.95rem; font-weight: bold; color: #9c27b0; transition: transform 0.3s;
         }
-        .dot.active { background: #ab47bc; color: #fff; border-color: #7b1fa2; transform: scale(1.2); box-shadow: 0 0 10px rgba(171,71,188,0.5); }
+        .dot.active { background: #ab47bc; border-color: #7b1fa2; transform: scale(1.2); box-shadow: 0 0 10px rgba(171,71,188,0.5); }
         .dot.done { background: #66bb6a; color: #fff; border-color: #2e7d32; }
+        .dot.voltar { cursor: pointer; }
+        .dot.voltar:hover { transform: scale(1.2); }
+        .dot:disabled { cursor: default; }
 
-        /* ====== DOLL ====== */
+        /* Boneco: altura acompanha a tela para os pés nunca ficarem cortados */
         .doll-wrapper {
-            position: relative; width: 280px; height: 460px;
+            --alt: clamp(320px, calc(100vh - 235px), 540px);
+            position: relative; height: var(--alt); width: calc(var(--alt) * 0.6);
             display: flex; align-items: center; justify-content: center;
-            background: linear-gradient(180deg, #fce4ec 0%, #f8bbd0 100%);
             border-radius: 24px; border: 5px solid #f48fb1; overflow: hidden;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.12), inset 0 0 60px rgba(255,255,255,0.15);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            background: linear-gradient(180deg, #fce4ec 0%, #f8bbd0 100%);
         }
-        .doll-wrapper.bg-quarto { background: linear-gradient(180deg, #fce4ec 0%, #f8bbd0 100%); border-color: #f48fb1; }
-        .doll-wrapper.bg-jardim { background: linear-gradient(180deg, #c8e6c9 0%, #81c784 100%); border-color: #66bb6a; }
-        .doll-wrapper.bg-praia { background: linear-gradient(180deg, #b3e5fc 0%, #fff9c4 100%); border-color: #4fc3f7; }
-        .doll-wrapper.bg-palco { background: radial-gradient(ellipse at center top, #5c6bc0 0%, #1a237e 100%); border-color: #ffd700; }
-
-        #doll {
-            width: 240px; height: 460px;
-            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
-        }
-        /* Doll animations */
+        #doll { position: relative; z-index: 2; width: 100%; height: 100%; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1)); }
         #doll .doll-body { animation: breathe 3s ease-in-out infinite; transform-origin: 110px 250px; }
         #doll .doll-head { animation: sway 4s ease-in-out infinite; transform-origin: 110px 150px; }
         #doll .eyelid { animation: blink 4s ease-in-out infinite; transform-origin: center; }
         #doll .arm-left { animation: armWave 5s ease-in-out infinite; transform-origin: 60px 210px; }
         #doll .arm-right { animation: armWave2 5s ease-in-out infinite; transform-origin: 160px 210px; }
-
         @keyframes breathe { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(1.02); } }
         @keyframes sway { 0%,100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
         @keyframes blink { 0%,90%,100% { transform: scaleY(0); } 93%,97% { transform: scaleY(1); } }
         @keyframes armWave { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-5deg); } }
         @keyframes armWave2 { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(5deg); } }
-
-        /* Expression reaction animations */
-        .doll-wrapper.expr-happy #doll { animation: happyBounce 0.6s ease-out; }
-        .doll-wrapper.expr-sad #doll { animation: sadShake 0.5s ease-in-out; }
         .doll-wrapper.expr-happy .arm-left { animation: celebrateLeft 0.5s ease-out 2; }
         .doll-wrapper.expr-happy .arm-right { animation: celebrateRight 0.5s ease-out 2; }
-        @keyframes happyBounce {
-            0% { transform: translateY(0) scale(1); }
-            30% { transform: translateY(-12px) scale(1.03); }
-            60% { transform: translateY(0) scale(1.01); }
-            100% { transform: translateY(0) scale(1); }
-        }
-        @keyframes sadShake {
-            0%,100% { transform: translateX(0); }
-            20% { transform: translateX(-6px) rotate(-1deg); }
-            40% { transform: translateX(6px) rotate(1deg); }
-            60% { transform: translateX(-4px) rotate(-0.5deg); }
-            80% { transform: translateX(4px) rotate(0.5deg); }
-        }
-        @keyframes celebrateLeft {
-            0%,100% { transform: rotate(0deg); }
-            50% { transform: rotate(-25deg); }
-        }
-        @keyframes celebrateRight {
-            0%,100% { transform: rotate(0deg); }
-            50% { transform: rotate(25deg); }
-        }
+        @keyframes celebrateLeft { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-25deg); } }
+        @keyframes celebrateRight { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(25deg); } }
+        /* Pensando (escolha que não combina): inclina a cabeça, sem tristeza */
+        .doll-wrapper.expr-think #doll { animation: pensar 1.2s ease-in-out; }
+        @keyframes pensar { 0%,100% { transform: rotate(0); } 30%,70% { transform: rotate(-4deg); } }
+        /* Voltinha a cada acerto */
+        .doll-wrapper.giro #doll { animation: voltinha 0.8s cubic-bezier(0.34, 1.3, 0.64, 1); }
+        @keyframes voltinha { 0% { transform: rotateY(0) translateY(0); } 40% { transform: rotateY(180deg) translateY(-14px); } 100% { transform: rotateY(360deg) translateY(0); } }
 
-        .sparkle {
-            position: absolute; font-size: 1.8rem; pointer-events: none;
-            animation: sparkleAnim 0.8s ease-out forwards; z-index: 5;
+        .sparkle { position: absolute; z-index: 5; font-size: 1.8rem; pointer-events: none; animation: sparkleAnim 0.8s ease-out forwards; }
+        @keyframes sparkleAnim { 0% { transform: scale(0) rotate(0deg); opacity: 1; } 100% { transform: scale(1.8) rotate(180deg); opacity: 0; } }
+        .peca-voando {
+            position: fixed; z-index: 50; pointer-events: none;
+            transition: transform 0.45s cubic-bezier(0.5, 0, 0.6, 1), opacity 0.45s ease-in;
         }
-        @keyframes sparkleAnim {
-            0% { transform: scale(0) rotate(0deg); opacity: 1; }
-            100% { transform: scale(1.8) rotate(180deg); opacity: 0; }
-        }
+        .peca-voando svg { width: 100%; height: 100%; }
 
-        /* ====== SELETOR DE CENÁRIO ====== */
-        .bg-selector { display: flex; gap: 6px; justify-content: center; }
+        /* ====== CENÁRIOS VIVOS ====== */
+        .cena-quarto { background: linear-gradient(180deg, #fce4ec 0%, #f8bbd0 100%) !important; border-color: #f48fb1 !important; }
+        .cena-jardim { background: linear-gradient(180deg, #e1f5fe 0%, #c8e6c9 60%, #81c784 100%) !important; border-color: #66bb6a !important; }
+        .cena-praia  { background: linear-gradient(180deg, #81d4fa 0%, #b3e5fc 55%, #fff59d 78%, #ffe082 100%) !important; border-color: #4fc3f7 !important; }
+        .cena-neve   { background: linear-gradient(180deg, #b0bec5 0%, #e3f2fd 65%, #ffffff 100%) !important; border-color: #90caf9 !important; }
+        .cena-chuva  { background: linear-gradient(180deg, #78909c 0%, #b0bec5 70%, #90a4ae 100%) !important; border-color: #607d8b !important; }
+        .cena-festa  { background: linear-gradient(180deg, #f3e5f5 0%, #ffe0b2 100%) !important; border-color: #ff9800 !important; }
+        .cena-noite  { background: linear-gradient(180deg, #1a237e 0%, #3949ab 70%, #5c6bc0 100%) !important; border-color: #ffd54f !important; }
+        .cena-igreja { background: radial-gradient(ellipse at center top, #fffde7 0%, #fff3e0 50%, #ffe0b2 100%) !important; border-color: #ffb74d !important; }
+        .cena-palco  { background: radial-gradient(ellipse at center top, #5c6bc0 0%, #1a237e 100%) !important; border-color: #ffd700 !important; }
+        #cena-deco { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+        .deco { position: absolute; font-size: 1.6rem; line-height: 1; }
+        .deco.cai { top: -10%; animation: cair 6s linear infinite; }
+        .deco.cai.rapido { font-size: 1.1rem; animation-duration: 1.6s; }
+        @keyframes cair { from { transform: translateY(0); } to { transform: translateY(650px); } }
+        .deco.nuvem { top: 2%; font-size: 2.6rem; animation: flutuar 6s ease-in-out infinite; }
+        .deco.sobe { bottom: -12%; animation: subir 7s linear infinite; }
+        @keyframes subir { from { transform: translateY(0); } to { transform: translateY(-680px); } }
+        .deco.pisca { animation: piscar 2.2s ease-in-out infinite; font-size: 1.2rem; }
+        @keyframes piscar { 0%,100% { opacity: 0.25; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.15); } }
+        .deco.chao { bottom: 1%; font-size: 1.5rem; }
+        .deco.onda { bottom: 0; font-size: 1.8rem; animation: flutuar 2.5s ease-in-out infinite; }
+        .deco.voa { top: 12%; animation: voar 9s ease-in-out infinite; }
+        @keyframes voar { 0% { left: -10%; } 50% { left: 85%; transform: translateY(30px); } 100% { left: -10%; } }
+        @keyframes flutuar { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        .deco.sol { top: 3%; right: 6%; font-size: 2.6rem; animation: piscar 4s ease-in-out infinite; }
+        .deco.lua { top: 3%; left: 6%; font-size: 2.4rem; }
+        .deco.canto { bottom: 2%; right: 6%; font-size: 2rem; }
+
+        .bg-selector { display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; max-width: 420px; }
         .bg-btn {
-            width: 38px; height: 38px; border-radius: 50%; border: 3px solid #ddd;
-            cursor: pointer; font-size: 1.1rem; display: flex; align-items: center;
-            justify-content: center; transition: all 0.2s; background: #fff;
+            width: 36px; height: 36px; border-radius: 50%; border: 3px solid #ddd; cursor: pointer; padding: 0;
+            font-size: 1.05rem; display: flex; align-items: center; justify-content: center; background: #fff; transition: transform 0.2s;
         }
         .bg-btn:hover { border-color: #ab47bc; transform: scale(1.15); }
         .bg-btn.active { border-color: #ab47bc; box-shadow: 0 0 10px rgba(171,71,188,0.5); }
 
-        /* ====== OPÇÕES ====== */
+        /* ====== OPÇÕES (botões grandes para o touchpad) ====== */
         .options-panel {
-            display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
-            padding: 8px; min-height: 70px; background: rgba(255,255,255,0.7);
-            border-radius: 14px; border: 2px solid #e8e0ec;
+            display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+            padding: 10px 6px; min-height: 80px; background: rgba(255,255,255,0.7);
+            border-radius: 18px; border: 2px solid #e8e0ec;
         }
         .opt-btn {
-            width: 60px; height: 60px; border: 3px solid #e0e0e0; border-radius: 14px;
-            background: #fff; cursor: pointer; display: flex; align-items: center;
-            justify-content: center; transition: all 0.2s; position: relative; padding: 2px;
+            width: 84px; height: 84px; border: 3px solid #e0e0e0; border-radius: 18px; background: #fff;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            transition: transform 0.2s, border-color 0.2s; position: relative; padding: 4px;
         }
-        .opt-btn:hover { border-color: #ce93d8; transform: scale(1.08); }
-        .opt-btn.active {
-            border-color: #66bb6a; background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
-            box-shadow: 0 3px 12px rgba(102,187,106,0.4); transform: scale(1.05);
-        }
-        .opt-btn svg { width: 44px; height: 44px; }
-        .opt-btn .opt-emoji { font-size: 2rem; line-height: 1; }
+        .opt-btn:hover { border-color: #ce93d8; transform: scale(1.1); }
+        .opt-btn.active { border-color: #66bb6a; background: linear-gradient(135deg, #c8e6c9, #a5d6a7); transform: scale(1.05); }
+        .opt-btn.experimentado { opacity: 0.55; }
+        .opt-btn svg { width: 66px; height: 66px; }
         .opt-btn .opt-check {
-            position: absolute; top: -5px; right: -5px; background: #66bb6a;
-            color: white; border-radius: 50%; width: 18px; height: 18px; font-size: 0.65rem;
-            display: none; align-items: center; justify-content: center;
+            position: absolute; top: -6px; right: -6px; background: #66bb6a; color: white; border-radius: 50%;
+            width: 22px; height: 22px; font-size: 0.8rem; display: none; align-items: center; justify-content: center;
         }
         .opt-btn.active .opt-check { display: flex; }
+        .hint-pulse { animation: hintPulse 1.2s ease-in-out infinite; border-color: #ffb74d !important; border-width: 4px !important; }
+        @keyframes hintPulse { 0%,100% { transform: scale(1); box-shadow: 0 0 8px rgba(255,183,77,0.4); } 50% { transform: scale(1.1); box-shadow: 0 0 20px rgba(255,183,77,0.9); } }
 
-        /* ====== PULSO DE DICA ====== */
-        .hint-pulse {
-            animation: hintPulse 1s ease-in-out infinite;
-            border-color: #ffb74d !important; border-width: 4px !important;
-            box-shadow: 0 0 12px rgba(255,183,77,0.6);
-        }
-        @keyframes hintPulse {
-            0%,100% { transform: scale(1); box-shadow: 0 0 8px rgba(255,183,77,0.4); }
-            50% { transform: scale(1.12); box-shadow: 0 0 20px rgba(255,183,77,0.8); }
-        }
-
-        /* ====== BOTÃO FINALIZAR ====== */
-        .btn-finish {
-            padding: 12px 36px; font-size: 1.3rem; border: none; border-radius: 22px;
-            background: linear-gradient(135deg, #ab47bc, #7b1fa2); color: white;
-            cursor: pointer; transition: all 0.2s; font-weight: bold;
-            box-shadow: 0 4px 15px rgba(123,31,162,0.3);
-        }
-        .btn-finish:hover { transform: scale(1.06); box-shadow: 0 6px 22px rgba(123,31,162,0.45); }
-
-        /* ====== CELEBRAÇÃO ====== */
+        /* ====== 5. DESFILE ====== */
         .celebration-overlay {
-            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0,0,0,0.65); display: flex; align-items: center;
+            position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: flex; align-items: center;
             justify-content: center; z-index: 100; animation: fadeIn 0.5s;
-            backdrop-filter: blur(4px);
         }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         .celebration-content {
-            background: linear-gradient(180deg, #fff3e0, #fce4ec); border-radius: 28px;
-            padding: 36px; text-align: center; max-width: 380px; position: relative;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3); border: 3px solid rgba(255,255,255,0.5);
+            background: linear-gradient(180deg, #fff3e0, #fce4ec); border-radius: 28px; padding: 18px 24px 22px;
+            text-align: center; width: min(92vw, 460px); max-height: 96vh; overflow: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
         }
-        .celebration-content h2 {
-            font-size: 1.8rem; color: #6a1b9a; margin-bottom: 16px;
-            text-shadow: 1px 2px 4px rgba(171,71,188,0.15);
+        .celebration-content h2 { font-size: 1.5rem; color: #6a1b9a; margin: 0 0 10px; }
+        .passarela {
+            position: relative; height: min(52vh, 380px); border-radius: 22px; overflow: hidden;
+            display: flex; align-items: flex-end; justify-content: center; border: 4px solid #fff;
         }
-        #final-doll svg { width: 200px; height: 400px; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.15)); }
-        .confetti {
-            position: fixed; width: 12px; height: 12px; pointer-events: none;
-            animation: confettiFall 3s linear forwards;
+        .passarela::after {
+            content: ''; position: absolute; left: 10%; right: 10%; bottom: 0; height: 16%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.0), rgba(255,255,255,0.55)); border-radius: 50% 50% 0 0;
         }
-        @keyframes confettiFall {
-            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
-            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        #desfilando { position: relative; z-index: 2; height: 96%; aspect-ratio: 220 / 460; }
+        #desfilando svg { width: 100%; height: 100%; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.25)); }
+        #desfilando.andando { animation: desfile 4.2s ease-in-out; }
+        #desfilando.andando svg { animation: passinho 0.5s ease-in-out 6, voltinha 0.9s ease-in-out 3.2s; }
+        @keyframes desfile {
+            0% { transform: translateX(-70%); } 35% { transform: translateX(70%); }
+            70% { transform: translateX(0) scale(1.06); } 100% { transform: translateX(0) scale(1); }
         }
+        @keyframes passinho { 0%,100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-6px) rotate(-3deg); } 75% { transform: translateY(-6px) rotate(3deg); } }
+        .celeb-acoes { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
+        .celeb-acoes[hidden] { display: none; }
+        #btn-apagar.confirmar { background: linear-gradient(135deg, #ef5350, #c62828); }
+        .btn-finish {
+            font: inherit; padding: 11px 20px; font-size: 1.1rem; border: none; border-radius: 20px;
+            background: linear-gradient(135deg, #ab47bc, #7b1fa2); color: white; cursor: pointer; font-weight: bold;
+            box-shadow: 0 4px 15px rgba(123,31,162,0.3); transition: transform 0.2s;
+        }
+        .btn-finish:hover { transform: scale(1.06); }
+        .btn-finish.claro { background: #fff; color: #6a1b9a; }
+        .confetti { position: fixed; z-index: 110; width: 12px; height: 12px; pointer-events: none; animation: confettiFall 3s linear forwards; }
+        @keyframes confettiFall { 0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+
+        /* ====== MEU GUARDA-ROUPA ====== */
+        #closet-screen { padding: 0 12px 20px; }
+        #closet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 14px; max-width: 900px; margin: 0 auto; }
+        .foto-card {
+            position: relative; height: 230px; border-radius: 20px; border: 4px solid #fff; cursor: pointer; padding: 6px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.12); transition: transform 0.2s;
+        }
+        .foto-card:hover { transform: scale(1.05) rotate(-1deg); }
+        .foto-card svg { width: 100%; height: 100%; }
+        .foto-selo { position: absolute; top: 6px; left: 8px; font-size: 1.6rem; }
+        #closet-vazio { text-align: center; font-size: 1.3rem; color: #6a1b9a; margin: 30px auto; max-width: 420px; }
+        #closet-vazio span { display: block; font-size: 4rem; }
 
         /* ====== RESPONSIVO ====== */
         @media (max-width: 900px) {
-            #dress-screen { flex-direction: column; align-items: center; gap: 8px; }
-            .side-panel { width: 100%; max-width: 440px; }
-            #occasion-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+            .dress-corpo { flex-direction: column; align-items: center; gap: 8px; }
+            .side-panel { width: 100%; max-width: 480px; }
+            #occasion-grid { grid-template-columns: repeat(3, 1fr); }
         }
         @media (max-width: 600px) {
-            .doll-wrapper { width: 240px; height: 400px; }
-            #doll { width: 200px; height: 400px; }
-            .char-emoji { font-size: 4rem; }
-            .opt-btn { width: 54px; height: 54px; }
-            .opt-btn svg { width: 38px; height: 38px; }
-            .side-panel { width: 100%; }
-            #occasion-grid { grid-template-columns: repeat(2, 1fr); }
+            #char-grid, #occasion-grid { grid-template-columns: repeat(2, 1fr); }
+            .char-emoji { font-size: 3.6rem; }
+            .opt-btn { width: 70px; height: 70px; }
+            .opt-btn svg { width: 54px; height: 54px; }
         }
     </style>
 </head>
@@ -243,66 +278,102 @@
         <header class="game-header">
             <a href="index.html" class="back-button">Início</a>
             <h1>Vestir Boneco 👗</h1>
-            <div class="stars-counter">
-                <span class="star-icon">⭐</span>
-                <span id="stars-count">0</span>
-            </div>
         </header>
 
         <main class="game-area">
-            <div id="select-screen" class="select-screen">
-                <h2>Escolha seu boneco! 🧸</h2>
-                <div class="char-options">
-                    <button class="char-btn" data-genero="menina">
-                        <span class="char-emoji">👧</span>
-                        <span>Menina</span>
-                    </button>
-                    <button class="char-btn" data-genero="menino">
-                        <span class="char-emoji">👦</span>
-                        <span>Menino</span>
-                    </button>
+            <!-- 1. Escolher o boneco -->
+            <section id="select-screen" class="vestir-tela select-screen">
+                <div class="linha-topo">
+                    <span></span>
+                    <button type="button" class="btn-mini btn-closet" id="btn-closet-inicio">👗 Meu Guarda-roupa</button>
                 </div>
-            </div>
+                <h2 class="vestir-titulo">Quem vamos vestir? 🧸</h2>
+                <div id="char-grid"></div>
+            </section>
 
-            <div id="occasion-screen" style="display:none;">
-                <h2>Para onde vamos? 🗺️</h2>
+            <!-- 2. Pele e cabelo -->
+            <section id="look-screen" class="vestir-tela" hidden>
+                <div class="linha-topo">
+                    <button type="button" class="btn-mini" id="btn-look-voltar">⬅️ Voltar</button>
+                    <h2 class="vestir-titulo" id="look-title" style="margin:0"></h2>
+                    <span></span>
+                </div>
+                <div class="look-corpo">
+                    <div id="look-doll"></div>
+                    <div class="look-opcoes">
+                        <div class="look-grupo"><h3>Pele</h3><div class="look-linha" id="look-peles"></div></div>
+                        <div class="look-grupo"><h3>Cor do cabelo</h3><div class="look-linha" id="look-cores"></div></div>
+                        <div class="look-grupo"><h3>Cabelo</h3><div class="look-linha" id="look-estilos"></div></div>
+                        <div style="text-align:center"><button type="button" class="btn-grande" id="btn-look-pronto">Pronto! Vamos vestir ➡️</button></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Para onde vamos -->
+            <section id="occasion-screen" class="vestir-tela" hidden>
+                <div class="linha-topo">
+                    <button type="button" class="btn-mini" id="btn-occ-voltar">⬅️ Voltar</button>
+                    <span></span>
+                    <button type="button" class="btn-mini btn-closet" id="btn-closet-occ">👗 Meu Guarda-roupa</button>
+                </div>
+                <h2 class="vestir-titulo">Para onde vamos? 🗺️</h2>
                 <div id="occasion-grid"></div>
-            </div>
+            </section>
 
-            <div id="dress-screen" style="display:none;">
-                <div class="side-panel" id="left-panel">
-                    <div class="options-panel" id="left-options"></div>
+            <!-- 4. Vestir -->
+            <section id="dress-screen" class="vestir-tela" hidden>
+                <div class="dress-corpo">
+                    <div class="side-panel">
+                        <button type="button" class="btn-mini" id="btn-dress-voltar">⬅️ Voltar</button>
+                        <div class="options-panel" id="left-options"></div>
+                    </div>
+                    <div class="center-panel">
+                        <div id="step-indicator">
+                            <div id="step-mode"></div>
+                            <div id="step-title"></div>
+                            <div id="step-hint"></div>
+                            <div id="progress-dots"></div>
+                        </div>
+                        <div class="doll-wrapper" id="doll-wrapper">
+                            <div id="cena-deco"></div>
+                            <svg id="doll" viewBox="0 0 220 460" xmlns="http://www.w3.org/2000/svg"></svg>
+                        </div>
+                        <div class="bg-selector" id="bg-selector"></div>
+                    </div>
+                    <div class="side-panel" style="padding-top:46px">
+                        <div class="options-panel" id="right-options"></div>
+                    </div>
                 </div>
+            </section>
 
-                <div class="center-panel">
-                    <div id="step-indicator">
-                        <div id="step-title">Cabeça 🧢</div>
-                        <div id="step-hint">Escolha o que colocar na cabeça!</div>
-                        <div id="progress-dots"></div>
-                    </div>
-                    <div class="doll-wrapper" id="doll-wrapper">
-                        <svg id="doll" viewBox="0 0 220 460" xmlns="http://www.w3.org/2000/svg"></svg>
-                    </div>
-                    <div class="bg-selector" id="bg-selector">
-                        <button class="bg-btn active" data-bg="quarto" title="Quarto">🛏️</button>
-                        <button class="bg-btn" data-bg="jardim" title="Jardim">🌸</button>
-                        <button class="bg-btn" data-bg="praia" title="Praia">🏖️</button>
-                        <button class="bg-btn" data-bg="palco" title="Palco">🎭</button>
-                    </div>
+            <!-- Meu Guarda-roupa -->
+            <section id="closet-screen" class="vestir-tela" hidden>
+                <div class="linha-topo">
+                    <button type="button" class="btn-mini" id="btn-closet-voltar">⬅️ Voltar</button>
+                    <h2 class="vestir-titulo" style="margin:0">Meu Guarda-roupa 👗</h2>
+                    <span></span>
                 </div>
-
-                <div class="side-panel" id="right-panel">
-                    <div class="options-panel" id="right-options"></div>
-                </div>
-            </div>
+                <p id="closet-vazio" hidden><span>📷</span>Ainda não tem fotos. Vista um boneco e a foto aparece aqui!</p>
+                <div id="closet-grid"></div>
+            </section>
         </main>
     </div>
 
-    <div id="celebration" class="celebration-overlay" style="display:none;">
+    <!-- 5. Desfile (também abre as fotos do guarda-roupa) -->
+    <div id="celebration" class="celebration-overlay" hidden>
         <div class="celebration-content">
-            <h2 id="celeb-title">Que lindo! 🌟</h2>
-            <div id="final-doll"></div>
-            <button class="btn-finish" id="btn-restart">Brincar de novo 🔄</button>
+            <h2 id="celeb-title"></h2>
+            <div id="passarela" class="passarela"><div id="desfilando"></div></div>
+            <div class="celeb-acoes" id="celeb-acoes-fim">
+                <button type="button" class="btn-finish claro" id="btn-desfilar">👏 Desfilar de novo</button>
+                <button type="button" class="btn-finish" id="btn-restart">🔄 Brincar de novo</button>
+                <button type="button" class="btn-finish claro" id="btn-ver-closet">👗 Guarda-roupa</button>
+            </div>
+            <div class="celeb-acoes" id="celeb-acoes-foto" hidden>
+                <button type="button" class="btn-finish" id="btn-foto-desfilar">👏 Desfilar</button>
+                <button type="button" class="btn-finish claro" id="btn-apagar">🗑️ Apagar</button>
+                <button type="button" class="btn-finish claro" id="btn-foto-voltar">⬅️ Voltar</button>
+            </div>
         </div>
     </div>
 
