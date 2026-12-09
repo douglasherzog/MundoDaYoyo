@@ -13,7 +13,6 @@ const PERSONAGENS = [
     { id: 'papai',  nome: 'Papai',  emoji: '👨', g: 'm', tamanho: 'adulto',  chamada: 'o Papai',  pele: 'clara', cor: 'castanho', estilo: 'curto',       fala: 'Vamos vestir o Papai!', barba: true },
     { id: 'elyah',  nome: 'Elyah',  emoji: '👶', g: 'm', tamanho: 'bebe',    chamada: 'o Elyah',  pele: 'clara', cor: 'castanho', estilo: 'curto',       fala: 'Vamos vestir o bebê Elyah!' },
 ];
-const ESCALA_TAMANHO = { adulto: 1, crianca: 0.88, bebe: 0.72 };
 
 const PELES = [
     { id: 'clara',       nome: 'pele clara',       claro: '#ffe5d9', base: '#ffccbc', clarinho: '#fff0e8', linha: '#e0a999' },
@@ -223,441 +222,17 @@ const MAX_FOTOS = 24;
 function lerJSON(chave, padrao) { try { return JSON.parse(localStorage.getItem(chave)) || padrao; } catch (e) { return padrao; } }
 function gravarJSON(chave, valor) { try { localStorage.setItem(chave, JSON.stringify(valor)); } catch (e) {} }
 
-/* ====== DESENHO DO BONECO ====== */
-let contadorSvg = 0;
+/* ====== DESENHO ====== */
+// O boneco é desenhado por vestir-boneco.js e os cenários por vestir-cenas.js.
 function acharPele(id) { return PELES.find(p => p.id === id) || PELES[0]; }
 function acharCorCabelo(id) { const c = CORES_CABELO.find(x => x.id === id); return c ? c.cor : '#6d4c41'; }
-
-// cfg: { p: personagem, ap: {pele, cor, estilo}, estado, expressao }
-// Devolve o conteúdo do <svg viewBox="0 0 220 460">.
-function montarSvgBoneco(cfg) {
-    const estado = cfg.estado || {};
-    const expressao = cfg.expressao || 'neutral';
-    const p = cfg.p;
-    const ap = cfg.ap;
-    const isGirl = p.g === 'f';
-    const cc = acharCorCabelo(ap.cor);
-    const ccLight = shadeColor(cc, 15);
-    const cx = 110;
-    const estilo = ap.estilo || 'curto';
-    let svg = '';
-
-    svg += '<defs>';
-    svg += '<linearGradient id="skinG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe5d9"/><stop offset="100%" stop-color="#ffccbc"/></linearGradient>';
-    svg += '<linearGradient id="skinG2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff0e8"/><stop offset="100%" stop-color="#ffccbc"/></linearGradient>';
-    svg += '<radialGradient id="cheekG"><stop offset="0%" stop-color="#f48fb1" stop-opacity="0.5"/><stop offset="100%" stop-color="#f48fb1" stop-opacity="0"/></radialGradient>';
-    svg += '<linearGradient id="hairG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + ccLight + '"/><stop offset="100%" stop-color="' + shadeColor(cc, -20) + '"/></linearGradient>';
-    svg += '</defs>';
-
-    // ===== BODY (breathing) =====
-    svg += '<g class="doll-body">';
-
-    // Legs (skin)
-    svg += '<path d="M' + (cx-22) + ' 280 L' + (cx-22) + ' 395 Q' + (cx-22) + ' 405 ' + (cx-16) + ' 405 L' + (cx-10) + ' 405 Q' + (cx-8) + ' 405 ' + (cx-8) + ' 395 L' + (cx-8) + ' 285 Z" fill="url(#skinG2)" stroke="#e0a999" stroke-width="1.5"/>';
-    svg += '<path d="M' + (cx+8) + ' 285 L' + (cx+8) + ' 395 Q' + (cx+8) + ' 405 ' + (cx+10) + ' 405 L' + (cx+16) + ' 405 Q' + (cx+22) + ' 405 ' + (cx+22) + ' 395 L' + (cx+22) + ' 280 Z" fill="url(#skinG2)" stroke="#e0a999" stroke-width="1.5"/>';
-
-    // Arms
-    svg += '<g class="arm-left"><path d="M' + (cx-42) + ' 200 Q' + (cx-55) + ' 230 ' + (cx-52) + ' 270 Q' + (cx-50) + ' 280 ' + (cx-44) + ' 278 Q' + (cx-42) + ' 240 ' + (cx-38) + ' 210 Z" fill="url(#skinG2)" stroke="#e0a999" stroke-width="1.5"/></g>';
-    svg += '<g class="arm-right"><path d="M' + (cx+42) + ' 200 Q' + (cx+55) + ' 230 ' + (cx+52) + ' 270 Q' + (cx+50) + ' 280 ' + (cx+44) + ' 278 Q' + (cx+42) + ' 240 ' + (cx+38) + ' 210 Z" fill="url(#skinG2)" stroke="#e0a999" stroke-width="1.5"/></g>';
-
-    // Hands
-    svg += '<circle cx="' + (cx-48) + '" cy="278" r="8" fill="url(#skinG)" stroke="#e0a999" stroke-width="1.5"/>';
-    svg += '<circle cx="' + (cx+48) + '" cy="278" r="8" fill="url(#skinG)" stroke="#e0a999" stroke-width="1.5"/>';
-
-    // Torso base
-    svg += '<path d="M' + (cx-44) + ' 175 Q' + (cx-46) + ' 182 ' + (cx-42) + ' 195 Q' + (cx-40) + ' 210 ' + (cx-40) + ' 230 L' + (cx-42) + ' 270 L' + (cx+42) + ' 270 L' + (cx+40) + ' 230 Q' + (cx+40) + ' 210 ' + (cx+42) + ' 195 Q' + (cx+46) + ' 182 ' + (cx+44) + ' 175 Z" fill="url(#skinG2)" stroke="#e0a999" stroke-width="1.5"/>';
-    svg += '<path d="M' + (cx-35) + ' 185 Q' + cx + ' 192 ' + (cx+35) + ' 185" fill="none" stroke="' + shadeColor('#ffccbc', -10) + '" stroke-width="1.5" opacity="0.3"/>';
-    svg += '<path d="M' + (cx-28) + ' 225 Q' + cx + ' 230 ' + (cx+28) + ' 225" fill="none" stroke="' + shadeColor('#ffccbc', -8) + '" stroke-width="1" opacity="0.15"/>';
-
-    // Neck
-    svg += '<rect x="' + (cx-14) + '" y="155" width="28" height="28" rx="10" fill="url(#skinG)" stroke="#e0a999" stroke-width="1.5"/>';
-    svg += '<ellipse cx="' + cx + '" cy="160" rx="16" ry="4" fill="' + shadeColor('#ffccbc', -15) + '" opacity="0.35"/>';
-
-    // === TRONCO CLOTHING ===
-    if (estado.tronco) {
-        const tc = getTroncoColor(estado.tronco);
-        const tcD = shadeColor(tc, -25);
-        if (estado.tronco === 'vestido') {
-            svg += '<path d="M' + (cx-40) + ' 175 L' + (cx-42) + ' 210 L' + (cx-55) + ' 270 L' + (cx-75) + ' 390 L' + (cx+75) + ' 390 L' + (cx+55) + ' 270 L' + (cx+42) + ' 210 L' + (cx+40) + ' 175 Z" fill="' + tc + '" stroke="' + tcD + '" stroke-width="2"/>';
-            svg += '<path d="M' + (cx-38) + ' 178 Q' + (cx-30) + ' 172 ' + (cx-20) + ' 172 L' + (cx+20) + ' 172 Q' + (cx+30) + ' 172 ' + (cx+38) + ' 178" fill="none" stroke="' + tcD + '" stroke-width="1.5"/>';
-            svg += '<path d="M' + (cx-50) + ' 300 Q' + cx + ' 310 ' + (cx+50) + ' 300" fill="none" stroke="#fff" stroke-width="2" opacity="0.3"/>';
-            svg += '<circle cx="' + cx + '" cy="250" r="3" fill="#fff" opacity="0.3"/>';
-            svg += '<path d="M' + (cx-30) + ' 320 Q' + cx + ' 325 ' + (cx+30) + ' 320" fill="none" stroke="' + tcD + '" stroke-width="1" opacity="0.15"/>';
-            svg += '<path d="M' + (cx-50) + ' 360 Q' + cx + ' 365 ' + (cx+50) + ' 360" fill="none" stroke="' + tcD + '" stroke-width="1" opacity="0.15"/>';
-        } else if (['casaco','moletom','jaqueta'].includes(estado.tronco)) {
-            svg += '<path d="M' + (cx-42) + ' 172 Q' + (cx-45) + ' 195 ' + (cx-43) + ' 210 L' + (cx-45) + ' 272 L' + (cx+45) + ' 272 L' + (cx+43) + ' 210 Q' + (cx+45) + ' 195 ' + (cx+42) + ' 172 Z" fill="' + tc + '" stroke="' + tcD + '" stroke-width="2"/>';
-            svg += '<path d="M' + (cx-30) + ' 172 Q' + (cx-25) + ' 165 ' + cx + ' 170 Q' + (cx+25) + ' 165 ' + (cx+30) + ' 172 L' + (cx+25) + ' 180 L' + cx + ' 175 L' + (cx-25) + ' 180 Z" fill="' + shadeColor(tc, 10) + '" stroke="' + tcD + '" stroke-width="1.5"/>';
-            svg += '<line x1="' + cx + '" y1="175" x2="' + cx + '" y2="270" stroke="' + tcD + '" stroke-width="1.5" opacity="0.6"/>';
-            if (estado.tronco === 'casaco') { svg += '<circle cx="' + cx + '" cy="200" r="2" fill="' + tcD + '"/><circle cx="' + cx + '" cy="220" r="2" fill="' + tcD + '"/><circle cx="' + cx + '" cy="240" r="2" fill="' + tcD + '"/>'; }
-            if (estado.tronco === 'jaqueta') { svg += '<rect x="' + (cx-8) + '" y="195" width="16" height="4" rx="2" fill="#ffd700"/>'; }
-            if (estado.tronco === 'moletom') {
-                svg += '<path d="M' + (cx-43) + ' 255 L' + (cx+43) + ' 255 L' + (cx+46) + ' 272 L' + (cx-46) + ' 272 Z" fill="' + shadeColor(tc, -10) + '" stroke="' + tcD + '" stroke-width="1.5"/>';
-                svg += '<path d="M' + (cx-43) + ' 258 L' + (cx+43) + ' 258" stroke="#fff" stroke-width="1" opacity="0.3"/>';
-            }
-            svg += '<path d="M' + (cx-30) + ' 220 Q' + cx + ' 225 ' + (cx+30) + ' 220" fill="none" stroke="' + tcD + '" stroke-width="1" opacity="0.15"/>';
-        } else if (estado.tronco === 'regata') {
-            svg += '<path d="M' + (cx-30) + ' 175 L' + (cx-35) + ' 172 L' + (cx-25) + ' 168 L' + (cx-15) + ' 172 L' + (cx+15) + ' 172 L' + (cx+25) + ' 168 L' + (cx+35) + ' 172 L' + (cx+30) + ' 175 L' + (cx+40) + ' 210 L' + (cx+42) + ' 270 L' + (cx-42) + ' 270 L' + (cx-40) + ' 210 Z" fill="' + tc + '" stroke="' + tcD + '" stroke-width="2"/>';
-        } else {
-            svg += '<path d="M' + (cx-40) + ' 175 Q' + (cx-43) + ' 195 ' + (cx-41) + ' 210 L' + (cx-43) + ' 270 L' + (cx+43) + ' 270 L' + (cx+41) + ' 210 Q' + (cx+43) + ' 195 ' + (cx+40) + ' 175 Z" fill="' + tc + '" stroke="' + tcD + '" stroke-width="2"/>';
-            svg += '<path d="M' + (cx-18) + ' 175 Q' + (cx-12) + ' 170 ' + cx + ' 172 Q' + (cx+12) + ' 170 ' + (cx+18) + ' 175" fill="none" stroke="' + tcD + '" stroke-width="1.5"/>';
-            svg += '<path d="M' + (cx-35) + ' 210 Q' + cx + ' 215 ' + (cx+35) + ' 210" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.25"/>';
-            svg += '<path d="M' + (cx-25) + ' 240 Q' + cx + ' 245 ' + (cx+25) + ' 240" fill="none" stroke="' + tcD + '" stroke-width="1" opacity="0.2"/>';
-        }
-    }
-
-    // === PERNAS CLOTHING ===
-    if (estado.pernas && estado.tronco !== 'vestido') {
-        const pc = getPernasColor(estado.pernas);
-        const pcD = shadeColor(pc, -25);
-        if (['short','bermuda'].includes(estado.pernas)) {
-            const h = estado.pernas === 'short' ? 55 : 75;
-            svg += '<path d="M' + (cx-30) + ' 270 L' + (cx-32) + ' ' + (270+h) + ' L' + (cx-10) + ' ' + (270+h) + ' L' + (cx-8) + ' 285 L' + (cx+8) + ' 285 L' + (cx+10) + ' ' + (270+h) + ' L' + (cx+32) + ' ' + (270+h) + ' L' + (cx+30) + ' 270 Z" fill="' + pc + '" stroke="' + pcD + '" stroke-width="2"/>';
-        } else if (estado.pernas === 'saia_longa') {
-            svg += '<path d="M' + (cx-40) + ' 270 L' + (cx+40) + ' 270 L' + (cx+65) + ' 395 L' + (cx-65) + ' 395 Z" fill="' + pc + '" stroke="' + pcD + '" stroke-width="2"/>';
-            svg += '<path d="M' + (cx-35) + ' 290 Q' + cx + ' 295 ' + (cx+35) + ' 290" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.2"/>';
-            svg += '<path d="M' + (cx-45) + ' 330 Q' + cx + ' 335 ' + (cx+45) + ' 330" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.2"/>';
-            svg += '<path d="M' + (cx-55) + ' 370 Q' + cx + ' 375 ' + (cx+55) + ' 370" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.2"/>';
-        } else if (estado.pernas === 'legging') {
-            svg += '<path d="M' + (cx-25) + ' 270 L' + (cx-27) + ' 395 L' + (cx-16) + ' 395 L' + (cx-14) + ' 285 L' + (cx+14) + ' 285 L' + (cx+16) + ' 395 L' + (cx+27) + ' 395 L' + (cx+25) + ' 270 Z" fill="' + pc + '" stroke="' + pcD + '" stroke-width="2"/>';
-        } else if (estado.pernas === 'calca_grossa') {
-            svg += '<path d="M' + (cx-32) + ' 270 L' + (cx-34) + ' 395 L' + (cx-18) + ' 395 L' + (cx-14) + ' 285 L' + (cx+14) + ' 285 L' + (cx+18) + ' 395 L' + (cx+34) + ' 395 L' + (cx+32) + ' 270 Z" fill="' + pc + '" stroke="' + pcD + '" stroke-width="2"/>';
-            svg += '<rect x="' + (cx-32) + '" y="270" width="64" height="6" rx="3" fill="' + shadeColor(pc,-10) + '" stroke="' + pcD + '" stroke-width="1"/>';
-        } else {
-            svg += '<path d="M' + (cx-30) + ' 270 L' + (cx-32) + ' 395 L' + (cx-16) + ' 395 L' + (cx-12) + ' 285 L' + (cx+12) + ' 285 L' + (cx+16) + ' 395 L' + (cx+32) + ' 395 L' + (cx+30) + ' 270 Z" fill="' + pc + '" stroke="' + pcD + '" stroke-width="2"/>';
-            if (estado.pernas === 'jeans') {
-                svg += '<rect x="' + (cx-30) + '" y="270" width="60" height="5" rx="2" fill="' + shadeColor(pc,-15) + '"/>';
-                svg += '<line x1="' + cx + '" y1="270" x2="' + cx + '" y2="285" stroke="' + pcD + '" stroke-width="1" opacity="0.4"/>';
-            }
-        }
-    }
-
-    // === PÉS CLOTHING ===
-    if (estado.pes) {
-        const sc = getPesColor(estado.pes);
-        const scD = shadeColor(sc, -25);
-        if (estado.pes === 'salto') {
-            svg += '<ellipse cx="' + (cx-16) + '" cy="402" rx="16" ry="7" fill="' + sc + '" stroke="' + scD + '" stroke-width="1.5"/>';
-            svg += '<rect x="' + (cx-20) + '" y="392" width="8" height="14" fill="' + sc + '"/>';
-            svg += '<ellipse cx="' + (cx+16) + '" cy="402" rx="16" ry="7" fill="' + sc + '" stroke="' + scD + '" stroke-width="1.5"/>';
-            svg += '<rect x="' + (cx+12) + '" y="392" width="8" height="14" fill="' + sc + '"/>';
-        } else if (estado.pes === 'galocha') {
-            svg += '<path d="M' + (cx-30) + ' 375 L' + (cx-8) + ' 375 L' + (cx-8) + ' 408 L' + (cx-30) + ' 408 Z" fill="' + sc + '" stroke="' + scD + '" stroke-width="2" rx="4"/>';
-            svg += '<path d="M' + (cx+8) + ' 375 L' + (cx+30) + ' 375 L' + (cx+30) + ' 408 L' + (cx+8) + ' 408 Z" fill="' + sc + '" stroke="' + scD + '" stroke-width="2" rx="4"/>';
-        } else if (estado.pes === 'bota_marrom') {
-            svg += '<path d="M' + (cx-28) + ' 380 L' + (cx-10) + ' 380 L' + (cx-10) + ' 405 L' + (cx-32) + ' 405 L' + (cx-32) + ' 390 Z" fill="' + sc + '" stroke="' + scD + '" stroke-width="2"/>';
-            svg += '<path d="M' + (cx+10) + ' 380 L' + (cx+28) + ' 380 L' + (cx+32) + ' 390 L' + (cx+32) + ' 405 L' + (cx+10) + ' 405 Z" fill="' + sc + '" stroke="' + scD + '" stroke-width="2"/>';
-        } else if (estado.pes === 'chinelo') {
-            svg += '<ellipse cx="' + (cx-16) + '" cy="402" rx="16" ry="8" fill="' + sc + '" stroke="' + scD + '" stroke-width="1.5"/>';
-            svg += '<path d="M' + (cx-22) + ' 395 L' + (cx-20) + ' 385 L' + (cx-12) + ' 385 L' + (cx-10) + ' 395" fill="none" stroke="' + scD + '" stroke-width="2"/>';
-            svg += '<ellipse cx="' + (cx+16) + '" cy="402" rx="16" ry="8" fill="' + sc + '" stroke="' + scD + '" stroke-width="1.5"/>';
-            svg += '<path d="M' + (cx+10) + ' 395 L' + (cx+12) + ' 385 L' + (cx+20) + ' 385 L' + (cx+22) + ' 395" fill="none" stroke="' + scD + '" stroke-width="2"/>';
-        } else if (estado.pes === 'crocs') {
-            svg += '<ellipse cx="' + (cx-16) + '" cy="402" rx="16" ry="9" fill="' + sc + '" stroke="' + scD + '" stroke-width="1.5"/>';
-            svg += '<circle cx="' + (cx-20) + '" cy="398" r="1.5" fill="' + scD + '"/><circle cx="' + (cx-14) + '" cy="396" r="1.5" fill="' + scD + '"/><circle cx="' + (cx-8) + '" cy="398" r="1.5" fill="' + scD + '"/>';
-            svg += '<ellipse cx="' + (cx+16) + '" cy="402" rx="16" ry="9" fill="' + sc + '" stroke="' + scD + '" stroke-width="1.5"/>';
-            svg += '<circle cx="' + (cx+8) + '" cy="398" r="1.5" fill="' + scD + '"/><circle cx="' + (cx+14) + '" cy="396" r="1.5" fill="' + scD + '"/><circle cx="' + (cx+20) + '" cy="398" r="1.5" fill="' + scD + '"/>';
-        } else {
-            svg += '<ellipse cx="' + (cx-16) + '" cy="402" rx="17" ry="9" fill="' + sc + '" stroke="' + scD + '" stroke-width="1.5"/>';
-            svg += '<ellipse cx="' + (cx+16) + '" cy="402" rx="17" ry="9" fill="' + sc + '" stroke="' + scD + '" stroke-width="1.5"/>';
-            if (estado.pes.includes('tenis')) {
-                svg += '<path d="M' + (cx-30) + ' 402 L' + (cx-2) + ' 402" stroke="' + scD + '" stroke-width="1"/>';
-                svg += '<path d="M' + (cx+2) + ' 402 L' + (cx+30) + ' 402" stroke="' + scD + '" stroke-width="1"/>';
-            }
-            if (estado.pes === 'sandalia') {
-                svg += '<path d="M' + (cx-22) + ' 394 L' + (cx-22) + ' 402 M' + (cx-16) + ' 392 L' + (cx-16) + ' 402 M' + (cx-10) + ' 394 L' + (cx-10) + ' 402" stroke="' + scD + '" stroke-width="1.5"/>';
-                svg += '<path d="M' + (cx+10) + ' 394 L' + (cx+10) + ' 402 M' + (cx+16) + ' 392 L' + (cx+16) + ' 402 M' + (cx+22) + ' 394 L' + (cx+22) + ' 402" stroke="' + scD + '" stroke-width="1.5"/>';
-            }
-        }
-    }
-
-    svg += '</g>'; // end doll-body
-
-    // ===== HEAD (sway) =====
-    svg += '<g class="doll-head">';
-
-    // Hair back layer
-    if (estilo !== 'careca' && ['longo_liso','longo_ondas','rabo_cavalo','tranca'].includes(estilo)) {
-        svg += '<path d="M' + (cx-48) + ' 95 Q' + (cx-55) + ' 60 ' + cx + ' 48 Q' + (cx+55) + ' 60 ' + (cx+48) + ' 95 L' + (cx+48) + ' 180 Q' + (cx+45) + ' 185 ' + (cx+38) + ' 182 L' + (cx+38) + ' 120 L' + (cx-38) + ' 120 L' + (cx-38) + ' 182 Q' + (cx-45) + ' 185 ' + (cx-48) + ' 180 Z" fill="url(#hairG)"/>';
-    }
-
-    // Face
-    svg += '<path d="M' + (cx-46) + ' 95 Q' + (cx-48) + ' 58 ' + cx + ' 54 Q' + (cx+48) + ' 58 ' + (cx+46) + ' 95 Q' + (cx+44) + ' 132 ' + cx + ' 146 Q' + (cx-44) + ' 132 ' + (cx-46) + ' 95 Z" fill="url(#skinG)" stroke="#e0a999" stroke-width="2"/>';
-    svg += '<path d="M' + (cx-25) + ' 135 Q' + cx + ' 148 ' + (cx+25) + ' 135" fill="none" stroke="' + shadeColor('#ffccbc', -12) + '" stroke-width="2" opacity="0.3"/>';
-    // Ears
-    svg += '<ellipse cx="' + (cx-47) + '" cy="105" rx="6" ry="9" fill="url(#skinG2)" stroke="#e0a999" stroke-width="1.5"/>';
-    svg += '<ellipse cx="' + (cx-47) + '" cy="106" rx="3" ry="5" fill="none" stroke="#e0a999" stroke-width="1" opacity="0.5"/>';
-    svg += '<ellipse cx="' + (cx+47) + '" cy="105" rx="6" ry="9" fill="url(#skinG2)" stroke="#e0a999" stroke-width="1.5"/>';
-    svg += '<ellipse cx="' + (cx+47) + '" cy="106" rx="3" ry="5" fill="none" stroke="#e0a999" stroke-width="1" opacity="0.5"/>';
-    // Cheeks
-    svg += '<circle cx="' + (cx-28) + '" cy="115" r="12" fill="url(#cheekG)"/>';
-    svg += '<circle cx="' + (cx+28) + '" cy="115" r="12" fill="url(#cheekG)"/>';
-
-    // Eyes - expression based
-    if (expressao === 'happy') {
-        svg += '<path d="M' + (cx-27) + ' 103 Q' + (cx-18) + ' 92 ' + (cx-9) + ' 103" stroke="#4a90d9" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
-        svg += '<path d="M' + (cx+9) + ' 103 Q' + (cx+18) + ' 92 ' + (cx+27) + ' 103" stroke="#4a90d9" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
-        svg += '<circle cx="' + (cx-12) + '" cy="100" r="2" fill="#fff" opacity="0.8"/>';
-        svg += '<circle cx="' + (cx+24) + '" cy="100" r="2" fill="#fff" opacity="0.8"/>';
-    } else if (expressao === 'sad') {
-        svg += '<ellipse cx="' + (cx-18) + '" cy="104" rx="10" ry="9" fill="#fff" stroke="#e0a999" stroke-width="1"/>';
-        svg += '<ellipse cx="' + (cx+18) + '" cy="104" rx="10" ry="9" fill="#fff" stroke="#e0a999" stroke-width="1"/>';
-        svg += '<circle cx="' + (cx-17) + '" cy="106" r="6" fill="#4a90d9"/>';
-        svg += '<circle cx="' + (cx+19) + '" cy="106" r="6" fill="#4a90d9"/>';
-        svg += '<circle cx="' + (cx-17) + '" cy="106" r="3.5" fill="#1a237e"/>';
-        svg += '<circle cx="' + (cx+19) + '" cy="106" r="3.5" fill="#1a237e"/>';
-        svg += '<path d="M' + (cx-24) + ' 112 Q' + (cx-24) + ' 120 ' + (cx-21) + ' 122 Q' + (cx-18) + ' 120 ' + (cx-18) + ' 112 Z" fill="#42a5f5" opacity="0.6"/>';
-    } else {
-        svg += '<ellipse cx="' + (cx-18) + '" cy="100" rx="10" ry="12" fill="#fff" stroke="#e0a999" stroke-width="1"/>';
-        svg += '<ellipse cx="' + (cx+18) + '" cy="100" rx="10" ry="12" fill="#fff" stroke="#e0a999" stroke-width="1"/>';
-        svg += '<circle cx="' + (cx-17) + '" cy="102" r="7" fill="#4a90d9"/>';
-        svg += '<circle cx="' + (cx+19) + '" cy="102" r="7" fill="#4a90d9"/>';
-        svg += '<circle cx="' + (cx-17) + '" cy="102" r="4" fill="#1a237e"/>';
-        svg += '<circle cx="' + (cx+19) + '" cy="102" r="4" fill="#1a237e"/>';
-        svg += '<circle cx="' + (cx-15) + '" cy="99" r="2.5" fill="#fff"/>';
-        svg += '<circle cx="' + (cx+21) + '" cy="99" r="2.5" fill="#fff"/>';
-    }
-    // Eyebrows - expression based
-    if (expressao === 'happy') {
-        svg += '<path d="M' + (cx-27) + ' 79 Q' + (cx-18) + ' 74 ' + (cx-9) + ' 79" stroke="' + cc + '" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
-        svg += '<path d="M' + (cx+9) + ' 79 Q' + (cx+18) + ' 74 ' + (cx+27) + ' 79" stroke="' + cc + '" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
-    } else if (expressao === 'sad') {
-        svg += '<path d="M' + (cx-27) + ' 87 L' + (cx-12) + ' 82" stroke="' + cc + '" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
-        svg += '<path d="M' + (cx+12) + ' 82 L' + (cx+27) + ' 87" stroke="' + cc + '" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
-    } else {
-        svg += '<path d="M' + (cx-26) + ' 84 Q' + (cx-18) + ' 81 ' + (cx-10) + ' 84" stroke="' + cc + '" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
-        svg += '<path d="M' + (cx+10) + ' 84 Q' + (cx+18) + ' 81 ' + (cx+26) + ' 84" stroke="' + cc + '" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
-    }
-    // Eyelashes (girl)
-    if (isGirl) {
-        svg += '<path d="M' + (cx-26) + ' 92 Q' + (cx-28) + ' 88 ' + (cx-29) + ' 85" stroke="#333" stroke-width="1.5" fill="none" stroke-linecap="round"/>';
-        svg += '<path d="M' + (cx-22) + ' 90 Q' + (cx-22) + ' 86 ' + (cx-22) + ' 83" stroke="#333" stroke-width="1.5" fill="none" stroke-linecap="round"/>';
-        svg += '<path d="M' + (cx+26) + ' 92 Q' + (cx+28) + ' 88 ' + (cx+29) + ' 85" stroke="#333" stroke-width="1.5" fill="none" stroke-linecap="round"/>';
-        svg += '<path d="M' + (cx+22) + ' 90 Q' + (cx+22) + ' 86 ' + (cx+22) + ' 83" stroke="#333" stroke-width="1.5" fill="none" stroke-linecap="round"/>';
-    }
-    // Eyelids (blink)
-    svg += '<rect class="eyelid" x="' + (cx-29) + '" y="88" width="22" height="24" fill="url(#skinG)" rx="11" opacity="0"/>';
-    svg += '<rect class="eyelid" x="' + (cx+7) + '" y="88" width="22" height="24" fill="url(#skinG)" rx="11" opacity="0"/>';
-
-    // Nose
-    svg += '<path d="M' + (cx-3) + ' 110 Q' + cx + ' 118 ' + (cx+3) + ' 110" fill="none" stroke="#e0a999" stroke-width="1.5" stroke-linecap="round"/>';
-    svg += '<circle cx="' + cx + '" cy="116" r="1.5" fill="' + shadeColor('#ffccbc', -8) + '" opacity="0.4"/>';
-
-    // Mouth - expression based
-    if (expressao === 'happy') {
-        svg += '<path d="M' + (cx-20) + ' 125 Q' + cx + ' 148 ' + (cx+20) + ' 125" fill="#e91e63" stroke="#c2185b" stroke-width="2" stroke-linecap="round"/>';
-        svg += '<path d="M' + (cx-16) + ' 128 Q' + cx + ' 144 ' + (cx+16) + ' 128" fill="#f48fb1" opacity="0.5"/>';
-        svg += '<path d="M' + (cx-24) + ' 123 Q' + (cx-21) + ' 120 ' + (cx-18) + ' 124" fill="none" stroke="#c2185b" stroke-width="1" opacity="0.4"/>';
-        svg += '<path d="M' + (cx+18) + ' 124 Q' + (cx+21) + ' 120 ' + (cx+24) + ' 123" fill="none" stroke="#c2185b" stroke-width="1" opacity="0.4"/>';
-        svg += '<path d="M' + (cx-14) + ' 138 Q' + cx + ' 142 ' + (cx+14) + ' 138" fill="none" stroke="' + shadeColor('#e91e63', -15) + '" stroke-width="0.8" opacity="0.3"/>';
-    } else if (expressao === 'sad') {
-        svg += '<path d="M' + (cx-14) + ' 136 Q' + cx + ' 126 ' + (cx+14) + ' 136" fill="none" stroke="#c2185b" stroke-width="2.5" stroke-linecap="round"/>';
-    } else {
-        svg += '<path d="M' + (cx-12) + ' 128 Q' + cx + ' 138 ' + (cx+12) + ' 128" fill="#e91e63" stroke="#c2185b" stroke-width="1.5" stroke-linecap="round"/>';
-        svg += '<path d="M' + (cx-10) + ' 129 Q' + cx + ' 135 ' + (cx+10) + ' 129" fill="#f48fb1" opacity="0.5"/>';
-        svg += '<path d="M' + (cx-13) + ' 128 Q' + (cx-8) + ' 126 ' + cx + ' 127 Q' + (cx+8) + ' 126 ' + (cx+13) + ' 128" fill="none" stroke="#c2185b" stroke-width="1" opacity="0.5"/>';
-        svg += '<path d="M' + (cx-10) + ' 137 Q' + cx + ' 140 ' + (cx+10) + ' 137" fill="none" stroke="' + shadeColor('#e91e63', -15) + '" stroke-width="0.8" opacity="0.3"/>';
-    }
-
-    // === HAIR (front) ===
-    // A franja termina acima das sobrancelhas: os olhos ficam sempre à mostra.
-    if (estilo !== 'careca') {
-        const capa = '<path d="M' + (cx-50) + ' 102 Q' + (cx-56) + ' 52 ' + cx + ' 44 Q' + (cx+56) + ' 52 ' + (cx+50) + ' 102 L' + (cx+45) + ' 102 Q' + (cx+44) + ' 80 ' + (cx+34) + ' 73 Q' + (cx+18) + ' 79 ' + (cx+6) + ' 74 Q' + (cx-8) + ' 80 ' + (cx-20) + ' 74 Q' + (cx-32) + ' 79 ' + (cx-36) + ' 73 Q' + (cx-44) + ' 80 ' + (cx-45) + ' 102 Z" fill="url(#hairG)"/>';
-        if (estilo === 'curto' && !isGirl) {
-            svg += '<path d="M' + (cx-48) + ' 96 Q' + (cx-53) + ' 52 ' + cx + ' 46 Q' + (cx+53) + ' 52 ' + (cx+48) + ' 96 L' + (cx+44) + ' 96 Q' + (cx+42) + ' 76 ' + (cx+30) + ' 70 Q' + (cx+12) + ' 76 ' + (cx-2) + ' 70 Q' + (cx-16) + ' 76 ' + (cx-30) + ' 70 Q' + (cx-42) + ' 76 ' + (cx-44) + ' 96 Z" fill="url(#hairG)"/>';
-        } else {
-            svg += capa;
-        }
-        if (estilo === 'curto' && isGirl) {
-            svg += '<path d="M' + (cx-50) + ' 96 Q' + (cx-56) + ' 112 ' + (cx-44) + ' 120 L' + (cx-44) + ' 100 Z M' + (cx+50) + ' 96 Q' + (cx+56) + ' 112 ' + (cx+44) + ' 120 L' + (cx+44) + ' 100 Z" fill="url(#hairG)"/>';
-        } else if (estilo === 'longo_ondas') {
-            svg += '<path d="M' + (cx-48) + ' 130 Q' + (cx-52) + ' 145 ' + (cx-46) + ' 160 Q' + (cx-52) + ' 170 ' + (cx-44) + ' 178" fill="none" stroke="url(#hairG)" stroke-width="8" stroke-linecap="round"/>';
-            svg += '<path d="M' + (cx+48) + ' 130 Q' + (cx+52) + ' 145 ' + (cx+46) + ' 160 Q' + (cx+52) + ' 170 ' + (cx+44) + ' 178" fill="none" stroke="url(#hairG)" stroke-width="8" stroke-linecap="round"/>';
-        } else if (estilo === 'rabo_cavalo') {
-            svg += '<path d="M' + (cx+45) + ' 70 Q' + (cx+74) + ' 95 ' + (cx+66) + ' 160 Q' + (cx+60) + ' 172 ' + (cx+52) + ' 166 Q' + (cx+58) + ' 120 ' + (cx+42) + ' 88 Z" fill="url(#hairG)"/>';
-            svg += '<circle cx="' + (cx+48) + '" cy="76" r="5" fill="#ec407a"/>';
-        } else if (estilo === 'tranca') {
-            for (let y = 104; y <= 176; y += 12) {
-                svg += '<ellipse cx="' + (cx + 50 + ((y / 12) % 2 ? 2 : -2)) + '" cy="' + y + '" rx="8" ry="8" fill="url(#hairG)" stroke="' + shadeColor(cc, -30) + '" stroke-width="1"/>';
-            }
-            svg += '<circle cx="' + (cx+50) + '" cy="186" r="5" fill="#ec407a"/>';
-        } else if (estilo === 'cocar') {
-            svg += '<circle cx="' + cx + '" cy="42" r="20" fill="url(#hairG)"/>';
-            svg += '<path d="M' + (cx-16) + ' 54 Q' + cx + ' 60 ' + (cx+16) + ' 54" fill="none" stroke="#ec407a" stroke-width="4" stroke-linecap="round"/>';
-        } else if (estilo === 'cacheado') {
-            for (let ang = 190; ang <= 350; ang += 20) {
-                const r = ang * Math.PI / 180;
-                svg += '<circle cx="' + (cx + Math.cos(r) * 48).toFixed(1) + '" cy="' + (92 + Math.sin(r) * 46).toFixed(1) + '" r="13" fill="url(#hairG)"/>';
-            }
-            [[-52, 108], [52, 108], [-50, 128], [50, 128]].forEach(function (c) {
-                svg += '<circle cx="' + (cx + c[0]) + '" cy="' + c[1] + '" r="11" fill="url(#hairG)"/>';
-            });
-        }
-    }
-    // Hair shine
-    if (estilo !== 'careca') {
-        svg += '<path d="M' + (cx-30) + ' 62 Q' + (cx-15) + ' 54 ' + cx + ' 52" fill="none" stroke="#fff" stroke-width="3" opacity="0.2" stroke-linecap="round"/>';
-    }
-
-    // === HEAD WEAR ===
-    if (estado.cabeca && estado.cabeca !== 'nenhum') {
-        if (estado.cabeca === 'coroa') {
-            svg += '<path d="M' + (cx-35) + ' 60 L' + (cx-30) + ' 38 L' + (cx-22) + ' 55 L' + cx + ' 33 L' + (cx+22) + ' 55 L' + (cx+30) + ' 38 L' + (cx+35) + ' 60 Z" fill="#ffd700" stroke="#f57f17" stroke-width="2"/>';
-            svg += '<rect x="' + (cx-35) + '" y="58" width="70" height="7" rx="3" fill="#ffd700" stroke="#f57f17" stroke-width="1.5"/>';
-            svg += '<circle cx="' + cx + '" cy="42" r="3.5" fill="#e91e63"/>';
-            svg += '<circle cx="' + (cx-22) + '" cy="52" r="2.5" fill="#42a5f5"/>';
-            svg += '<circle cx="' + (cx+22) + '" cy="52" r="2.5" fill="#66bb6a"/>';
-        } else if (estado.cabeca === 'laco') {
-            svg += '<path d="M' + (cx-25) + ' 60 Q' + (cx-35) + ' 50 ' + (cx-30) + ' 43 Q' + (cx-20) + ' 40 ' + (cx-15) + ' 53 Z" fill="#ec407a" stroke="#c2185b" stroke-width="1.5"/>';
-            svg += '<path d="M' + (cx+25) + ' 60 Q' + (cx+35) + ' 50 ' + (cx+30) + ' 43 Q' + (cx+20) + ' 40 ' + (cx+15) + ' 53 Z" fill="#ec407a" stroke="#c2185b" stroke-width="1.5"/>';
-            svg += '<circle cx="' + cx + '" cy="55" r="7" fill="#ec407a" stroke="#c2185b" stroke-width="1.5"/>';
-        } else if (estado.cabeca === 'flores') {
-            svg += '<circle cx="' + (cx-35) + '" cy="63" r="8" fill="#f48fb1"/><circle cx="' + (cx-35) + '" cy="63" r="3.5" fill="#fff176"/>';
-            svg += '<circle cx="' + cx + '" cy="57" r="8" fill="#ce93d8"/><circle cx="' + cx + '" cy="57" r="3.5" fill="#fff176"/>';
-            svg += '<circle cx="' + (cx+35) + '" cy="63" r="8" fill="#81c784"/><circle cx="' + (cx+35) + '" cy="63" r="3.5" fill="#fff176"/>';
-        } else if (estado.cabeca === 'boina') {
-            svg += '<ellipse cx="' + cx + '" cy="60" rx="38" ry="16" fill="#5c6bc0" stroke="#283593" stroke-width="2"/>';
-            svg += '<circle cx="' + cx + '" cy="52" r="6" fill="#3f51b5"/>';
-        } else if (estado.cabeca === 'bone') {
-            svg += '<path d="M' + (cx-45) + ' 65 Q' + (cx-45) + ' 48 ' + cx + ' 45 Q' + (cx+45) + ' 48 ' + (cx+45) + ' 65 L' + (cx+45) + ' 70 L' + (cx-45) + ' 70 Z" fill="#42a5f5" stroke="#1565c0" stroke-width="2"/>';
-            svg += '<path d="M' + (cx+45) + ' 65 Q' + (cx+60) + ' 67 ' + (cx+60) + ' 73 L' + (cx+45) + ' 73 Z" fill="#42a5f5" stroke="#1565c0" stroke-width="2"/>';
-            svg += '<path d="M' + (cx-40) + ' 52 L' + (cx+40) + ' 52" stroke="#1565c0" stroke-width="1" opacity="0.4"/>';
-        } else if (estado.cabeca === 'cowboy') {
-            svg += '<ellipse cx="' + cx + '" cy="63" rx="55" ry="9" fill="#8d6e63" stroke="#5d4037" stroke-width="2"/>';
-            svg += '<path d="M' + (cx-25) + ' 63 Q' + (cx-25) + ' 38 ' + cx + ' 36 Q' + (cx+25) + ' 38 ' + (cx+25) + ' 63 Z" fill="#8d6e63" stroke="#5d4037" stroke-width="2"/>';
-            svg += '<rect x="' + (cx-25) + '" y="58" width="50" height="5" rx="2" fill="#6d4c41"/>';
-        } else if (estado.cabeca === 'pirata') {
-            svg += '<path d="M' + (cx-45) + ' 65 Q' + (cx-45) + ' 43 ' + cx + ' 41 Q' + (cx+45) + ' 43 ' + (cx+45) + ' 65 L' + (cx+45) + ' 70 L' + (cx-45) + ' 70 Z" fill="#212121" stroke="#000" stroke-width="2"/>';
-            svg += '<circle cx="' + cx + '" cy="54" r="9" fill="#fff"/>';
-            svg += '<circle cx="' + cx + '" cy="54" r="5" fill="#212121"/>';
-        } else if (estado.cabeca === 'gorro') {
-            svg += '<path d="M' + (cx-40) + ' 65 Q' + (cx-40) + ' 35 ' + cx + ' 33 Q' + (cx+40) + ' 35 ' + (cx+40) + ' 65 Z" fill="#e53935" stroke="#c62828" stroke-width="2"/>';
-            svg += '<circle cx="' + cx + '" cy="35" r="6" fill="#fff"/>';
-            svg += '<rect x="' + (cx-42) + '" y="62" width="84" height="8" rx="4" fill="#fff" opacity="0.8"/>';
-            svg += '<path d="M' + (cx-30) + ' 45 L' + (cx-25) + ' 40 L' + (cx-20) + ' 45" stroke="#c62828" stroke-width="1" opacity="0.3"/>';
-        } else if (estado.cabeca === 'orelhas') {
-            svg += '<path d="M' + (cx-40) + ' 70 L' + (cx-45) + ' 45 L' + (cx-30) + ' 55 Z" fill="url(#hairG)"/>';
-            svg += '<path d="M' + (cx+40) + ' 70 L' + (cx+45) + ' 45 L' + (cx+30) + ' 55 Z" fill="url(#hairG)"/>';
-            svg += '<path d="M' + (cx-38) + ' 65 L' + (cx-40) + ' 52 L' + (cx-33) + ' 58 Z" fill="#f48fb1"/>';
-            svg += '<path d="M' + (cx+38) + ' 65 L' + (cx+40) + ' 52 L' + (cx+33) + ' 58 Z" fill="#f48fb1"/>';
-        }
-    }
-
-    // Barba do Papai
-    if (p.barba) {
-        svg += '<path d="M' + (cx-40) + ' 112 Q' + (cx-38) + ' 150 ' + cx + ' 156 Q' + (cx+38) + ' 150 ' + (cx+40) + ' 112 Q' + (cx+32) + ' 138 ' + (cx+18) + ' 145 Q' + cx + ' 151 ' + (cx-18) + ' 145 Q' + (cx-32) + ' 138 ' + (cx-40) + ' 112 Z" fill="url(#hairG)" opacity="0.95"/>';
-        svg += '<path d="M' + (cx-16) + ' 122 Q' + cx + ' 116 ' + (cx+16) + ' 122" fill="none" stroke="url(#hairG)" stroke-width="5" stroke-linecap="round"/>';
-    }
-    // Brincos da Mamãe
-    if (p.id === 'mamae') {
-        svg += '<circle cx="' + (cx-47) + '" cy="118" r="4" fill="#ffd54f" stroke="#f9a825" stroke-width="1"/>';
-        svg += '<circle cx="' + (cx+47) + '" cy="118" r="4" fill="#ffd54f" stroke="#f9a825" stroke-width="1"/>';
-    }
-    svg += '</g>'; // end doll-head
-
-    // === ACESSORIOS ===
-    if (estado.acessorios && estado.acessorios !== 'nada') {
-        if (estado.acessorios === 'relogio') {
-            svg += '<circle cx="' + (cx-55) + '" cy="230" r="8" fill="#333" stroke="#ffd700" stroke-width="2"/>';
-            svg += '<circle cx="' + (cx-55) + '" cy="230" r="4" fill="#fff"/>';
-            svg += '<line x1="' + (cx-55) + '" y1="230" x2="' + (cx-55) + '" y2="226" stroke="#333" stroke-width="1"/>';
-            svg += '<line x1="' + (cx-55) + '" y1="230" x2="' + (cx-52) + '" y2="230" stroke="#333" stroke-width="1"/>';
-        } else if (estado.acessorios === 'pulseira') {
-            svg += '<rect x="' + (cx+48) + '" y="225" width="14" height="6" rx="3" fill="#ffd700" stroke="#f57f17" stroke-width="1"/>';
-            svg += '<circle cx="' + (cx+55) + '" cy="228" r="2" fill="#e91e63"/>';
-        } else if (estado.acessorios === 'cachecol') {
-            svg += '<path d="M' + (cx-50) + ' 195 Q' + cx + ' 205 ' + (cx+50) + ' 195 L' + (cx+50) + ' 215 Q' + cx + ' 225 ' + (cx-50) + ' 215 Z" fill="#e53935" stroke="#c62828" stroke-width="2"/>';
-            svg += '<path d="M' + (cx+40) + ' 210 L' + (cx+50) + ' 240 L' + (cx+35) + ' 235 Z" fill="#e53935" stroke="#c62828" stroke-width="1.5"/>';
-            svg += '<path d="M' + (cx-45) + ' 200 L' + (cx+45) + ' 200" stroke="#fff" stroke-width="1" opacity="0.3"/>';
-        } else if (estado.acessorios === 'luvas') {
-            svg += '<rect x="' + (cx-65) + '" y="240" width="18" height="25" rx="6" fill="#42a5f5" stroke="#1565c0" stroke-width="2"/>';
-            svg += '<rect x="' + (cx+47) + '" y="240" width="18" height="25" rx="6" fill="#42a5f5" stroke="#1565c0" stroke-width="2"/>';
-        } else if (estado.acessorios === 'touca') {
-            svg += '<ellipse cx="' + cx + '" cy="58" rx="40" ry="18" fill="#66bb6a" stroke="#2e7d32" stroke-width="2"/>';
-            svg += '<circle cx="' + cx + '" cy="48" r="6" fill="#fff"/>';
-        } else if (estado.acessorios === 'oculos') {
-            svg += '<circle cx="' + (cx-18) + '" cy="105" r="12" fill="rgba(33,33,33,0.2)" stroke="#333" stroke-width="3"/>';
-            svg += '<circle cx="' + (cx+18) + '" cy="105" r="12" fill="rgba(33,33,33,0.2)" stroke="#333" stroke-width="3"/>';
-            svg += '<path d="M' + (cx-6) + ' 105 L' + (cx+6) + ' 105" stroke="#333" stroke-width="3"/>';
-        } else if (estado.acessorios === 'mochila') {
-            svg += '<rect x="' + (cx-70) + '" y="210" width="25" height="40" rx="8" fill="#66bb6a" stroke="#2e7d32" stroke-width="2"/>';
-            svg += '<rect x="' + (cx-68) + '" y="220" width="21" height="12" rx="4" fill="#fff" opacity="0.4"/>';
-            svg += '<path d="M' + (cx-65) + ' 210 Q' + (cx-60) + ' 200 ' + (cx-50) + ' 205" fill="none" stroke="#2e7d32" stroke-width="2"/>';
-        } else if (estado.acessorios === 'cinto') {
-            svg += '<rect x="' + (cx-40) + '" y="262" width="80" height="8" fill="#5d4037" stroke="#3e2723" stroke-width="1"/>';
-            svg += '<rect x="' + (cx-6) + '" y="262" width="12" height="8" fill="#ffd700"/>';
-        } else if (estado.acessorios === 'cola') {
-            svg += '<path d="M' + (cx-22) + ' 172 Q' + cx + ' 200 ' + (cx+22) + ' 172" fill="none" stroke="#ffd54f" stroke-width="2"/>';
-            [[-18, 180], [-10, 188], [10, 188], [18, 180]].forEach(function (c) { svg += '<circle cx="' + (cx + c[0]) + '" cy="' + c[1] + '" r="3" fill="#f48fb1"/>'; });
-            svg += '<path d="M' + cx + ' 191 L' + (cx+6) + ' 198 L' + cx + ' 207 L' + (cx-6) + ' 198 Z" fill="#e91e63" stroke="#ad1457" stroke-width="1"/>';
-        }
-    }
-
-
-    // === Detalhes das roupas novas (por cima da peça base) ===
-    if (estado.tronco === 'pijama') {
-        [[cx-22, 200], [cx+18, 215], [cx-10, 240], [cx+24, 252], [cx-26, 260]].forEach(function (s) {
-            svg += '<path d="M' + s[0] + ' ' + (s[1]-6) + ' L' + (s[0]+2) + ' ' + (s[1]-1) + ' L' + (s[0]+7) + ' ' + (s[1]-1) + ' L' + (s[0]+3) + ' ' + (s[1]+2) + ' L' + (s[0]+5) + ' ' + (s[1]+7) + ' L' + s[0] + ' ' + (s[1]+4) + ' L' + (s[0]-5) + ' ' + (s[1]+7) + ' L' + (s[0]-3) + ' ' + (s[1]+2) + ' L' + (s[0]-7) + ' ' + (s[1]-1) + ' L' + (s[0]-2) + ' ' + (s[1]-1) + ' Z" fill="#fff59d"/>';
-        });
-    }
-    if (estado.tronco === 'camisa') {
-        svg += '<path d="M' + (cx-20) + ' 172 L' + cx + ' 192 L' + (cx-6) + ' 172 Z M' + (cx+20) + ' 172 L' + cx + ' 192 L' + (cx+6) + ' 172 Z" fill="#fff" stroke="#90a4ae" stroke-width="1.5"/>';
-        [205, 225, 245].forEach(function (y) { svg += '<circle cx="' + cx + '" cy="' + y + '" r="2.2" fill="#90a4ae"/>'; });
-        svg += '<line x1="' + cx + '" y1="192" x2="' + cx + '" y2="270" stroke="#b0bec5" stroke-width="1"/>';
-    }
-    if (estado.tronco === 'capa_chuva') {
-        [200, 222, 244].forEach(function (y) { svg += '<rect x="' + (cx-4) + '" y="' + y + '" width="8" height="5" rx="2" fill="#ef6c00"/>'; });
-        svg += '<path d="M' + (cx-34) + ' 190 Q' + (cx-30) + ' 230 ' + (cx-34) + ' 265" fill="none" stroke="#fff" stroke-width="3" opacity="0.5" stroke-linecap="round"/>';
-    }
-    if (estado.pernas === 'calca_pijama' && estado.tronco !== 'vestido') {
-        [[cx-22, 310], [cx+20, 330], [cx-20, 360], [cx+22, 375]].forEach(function (s) {
-            svg += '<circle cx="' + s[0] + '" cy="' + s[1] + '" r="3" fill="#fff59d"/>';
-        });
-    }
-    if (estado.pes === 'pantufa') {
-        svg += '<circle cx="' + (cx-24) + '" cy="396" r="6" fill="#fff" stroke="#f8bbd0" stroke-width="1.5"/>';
-        svg += '<circle cx="' + (cx+24) + '" cy="396" r="6" fill="#fff" stroke="#f8bbd0" stroke-width="1.5"/>';
-        svg += '<circle cx="' + (cx-27) + '" cy="391" r="2.5" fill="#f48fb1"/><circle cx="' + (cx-21) + '" cy="391" r="2.5" fill="#f48fb1"/>';
-        svg += '<circle cx="' + (cx+21) + '" cy="391" r="2.5" fill="#f48fb1"/><circle cx="' + (cx+27) + '" cy="391" r="2.5" fill="#f48fb1"/>';
-    }
-    if (estado.acessorios === 'guarda_chuva') {
-        svg += '<path d="M' + (cx+50) + ' 280 L' + (cx+66) + ' 150" stroke="#5d4037" stroke-width="3" stroke-linecap="round"/>';
-        svg += '<path d="M' + (cx+50) + ' 280 Q' + (cx+44) + ' 292 ' + (cx+38) + ' 284" fill="none" stroke="#5d4037" stroke-width="3" stroke-linecap="round"/>';
-        svg += '<path d="M' + (cx+18) + ' 158 Q' + (cx+60) + ' 108 ' + (cx+108) + ' 152 Q' + (cx+96) + ' 146 ' + (cx+86) + ' 156 Q' + (cx+74) + ' 146 ' + (cx+62) + ' 154 Q' + (cx+50) + ' 144 ' + (cx+40) + ' 154 Q' + (cx+30) + ' 146 ' + (cx+18) + ' 158 Z" fill="#e53935" stroke="#b71c1c" stroke-width="2"/>';
-        svg += '<path d="M' + (cx+40) + ' 154 Q' + (cx+52) + ' 120 ' + (cx+63) + ' 128 M' + (cx+86) + ' 156 Q' + (cx+76) + ' 120 ' + (cx+63) + ' 128" fill="none" stroke="#ffcdd2" stroke-width="1.5"/>';
-    }
-    if (estado.acessorios === 'ursinho') {
-        const ux = cx - 56, uy = 282;
-        svg += '<circle cx="' + (ux-9) + '" cy="' + (uy-18) + '" r="5" fill="#a1887f" stroke="#6d4c41" stroke-width="1"/>';
-        svg += '<circle cx="' + (ux+9) + '" cy="' + (uy-18) + '" r="5" fill="#a1887f" stroke="#6d4c41" stroke-width="1"/>';
-        svg += '<ellipse cx="' + ux + '" cy="' + (uy+10) + '" rx="13" ry="15" fill="#a1887f" stroke="#6d4c41" stroke-width="1.5"/>';
-        svg += '<circle cx="' + ux + '" cy="' + (uy-10) + '" r="11" fill="#a1887f" stroke="#6d4c41" stroke-width="1.5"/>';
-        svg += '<circle cx="' + (ux-4) + '" cy="' + (uy-12) + '" r="1.6" fill="#3e2723"/><circle cx="' + (ux+4) + '" cy="' + (uy-12) + '" r="1.6" fill="#3e2723"/>';
-        svg += '<ellipse cx="' + ux + '" cy="' + (uy-6) + '" rx="4" ry="3" fill="#d7ccc8"/><circle cx="' + ux + '" cy="' + (uy-7) + '" r="1.4" fill="#3e2723"/>';
-        svg += '<ellipse cx="' + ux + '" cy="' + (uy+12) + '" rx="7" ry="8" fill="#d7ccc8"/>';
-    }
-    if (estado.acessorios === 'biblia') {
-        svg += '<rect x="' + (cx-70) + '" y="256" width="26" height="34" rx="3" fill="#4e342e" stroke="#3e2723" stroke-width="1.5"/>';
-        svg += '<rect x="' + (cx-46) + '" y="258" width="3" height="30" fill="#fff8e1"/>';
-        svg += '<path d="M' + (cx-57) + ' 263 L' + (cx-57) + ' 283 M' + (cx-63) + ' 270 L' + (cx-51) + ' 270" stroke="#ffd54f" stroke-width="3" stroke-linecap="round"/>';
-    }
-
-    // Cor da pele escolhida
-    const pele = acharPele(ap.pele);
-    svg = svg.replace(/#ffe5d9/g, pele.claro).replace(/#ffccbc/g, pele.base)
-             .replace(/#fff0e8/g, pele.clarinho).replace(/#e0a999/g, pele.linha);
-    // Ids únicos: vários bonecos na mesma tela (guarda-roupa, cabelos) não misturam as cores
-    const uid = 'b' + (++contadorSvg) + '_';
-    svg = svg.replace(/(skinG2|skinG|cheekG|hairG)/g, uid + '$1');
-    // Tamanho: adulto, criança ou bebê (os pés ficam sempre no mesmo chão)
-    const esc = ESCALA_TAMANHO[p.tamanho] || 1;
-    return '<g transform="translate(110 412) scale(' + esc + ') translate(-110 -412)">' + svg + '</g>';
-}
 
 /* ====== ESTADO DO JOGO ====== */
 const $ = (id) => document.getElementById(id);
 const dollSvg = $('doll');
 const dollWrapper = $('doll-wrapper');
-const cenaDeco = $('cena-deco');
+const cenaG = $('cena-g');
+const bonecoG = $('boneco-g');
 const leftOptions = $('left-options');
 const rightOptions = $('right-options');
 const stepTitle = $('step-title');
@@ -730,14 +305,8 @@ function iconeDaOpcao(etapaId, optId) {
     return '';
 }
 
-// Recorte só da cabeça (acompanha o tamanho: adulto, criança ou bebê)
-function viewBoxCabeca(p) {
-    const e = ESCALA_TAMANHO[p.tamanho] || 1;
-    return (110 - 76 * e).toFixed(1) + ' ' + (412 - 394 * e).toFixed(1) + ' ' + (152 * e).toFixed(1) + ' ' + (152 * e).toFixed(1);
-}
-
-function svgBoneco(cfg, viewBox) {
-    return '<svg viewBox="' + (viewBox || '0 0 220 460') + '" xmlns="http://www.w3.org/2000/svg">' + montarSvgBoneco(cfg) + '</svg>';
+function svgBoneco(cfg, viewBox, cena) {
+    return '<svg viewBox="' + (viewBox || '0 0 240 420') + '" xmlns="http://www.w3.org/2000/svg">' + (cena ? montarCena(cena) : '') + montarSvgBoneco(cfg) + '</svg>';
 }
 
 /* ====== 1. ESCOLHER O BONECO ====== */
@@ -774,7 +343,7 @@ function salvarAparencia() {
 
 function renderLook() {
     $('look-title').textContent = personagem.nome + ' ' + personagem.emoji;
-    $('look-doll').innerHTML = svgBoneco({ p: personagem, ap: aparencia, estado: {}, expressao: 'happy' });
+    $('look-doll').innerHTML = svgBoneco({ p: personagem, ap: aparencia, estado: {}, expressao: 'happy' }, null, 'quarto');
 
     const peles = $('look-peles');
     peles.innerHTML = '';
@@ -857,6 +426,7 @@ function iniciarVestir(oc) {
     renderBoneco();
     ajustarAltura();
     requestAnimationFrame(ajustarAltura);
+    acordou();
     falar(oc ? oc.descricao : 'Vista do seu jeito!');
 }
 
@@ -928,13 +498,13 @@ function escolherOpcao(etapaId, opcao, certa, btnEl) {
 
     if (modoLivre) {
         expressao = 'happy';
-        setTimeout(() => { renderBoneco(); girar(); criarSparkle(); }, 380);
+        setTimeout(() => { renderBoneco(); animar('boing', 650); criarSparkle(); }, 380);
         som('playMagic');
         falar(FRASES_LIVRE[Math.floor(Math.random() * FRASES_LIVRE.length)]);
         timeoutPendente = setTimeout(avancar, 1300);
     } else if (certa) {
         expressao = 'happy';
-        setTimeout(() => { renderBoneco(); girar(); criarSparkle(); criarSparkle(); }, 380);
+        setTimeout(() => { renderBoneco(); animar('pulo', 750); criarSparkle(); criarSparkle(); }, 380);
         som('playSuccess');
         falar('Muito bem! ' + opcao.nome + '!');
         falar(opcao.fala);
@@ -987,9 +557,10 @@ function avancar() {
 }
 
 function renderBoneco() {
-    dollSvg.innerHTML = montarSvgBoneco({ p: personagem, ap: aparencia, estado: estado, expressao: expressao });
+    bonecoG.innerHTML = montarSvgBoneco({ p: personagem, ap: aparencia, estado: estado, expressao: expressao });
     dollWrapper.classList.remove('expr-happy', 'expr-think', 'expr-neutral');
     dollWrapper.classList.add('expr-' + expressao);
+    olhar(ultimoAlvo);
 }
 
 /* ====== ANIMAÇÕES ====== */
@@ -1016,11 +587,50 @@ function animarVoo(btn) {
     setTimeout(() => voo.remove(), 520);
 }
 
-function girar() {
-    dollWrapper.classList.remove('giro');
-    void dollWrapper.offsetWidth;
-    dollWrapper.classList.add('giro');
+// Animações do boneco: pulo (acerto), boing (troca de peça), tchau e palminhas (parado)
+function animar(cls, ms) {
+    bonecoG.classList.remove('pulo', 'boing', 'tchau', 'palmas');
+    void bonecoG.getBoundingClientRect();
+    bonecoG.classList.add(cls);
+    clearTimeout(animar.t);
+    animar.t = setTimeout(() => bonecoG.classList.remove(cls), ms || 900);
 }
+
+// Os olhos seguem o dedo (ou o mouse)
+let ultimoAlvo = null;
+function olhar(alvo) {
+    ultimoAlvo = alvo;
+    bonecoG.querySelectorAll('.pupila').forEach(g => {
+        if (!alvo || expressao === 'think') return;
+        const c = g.querySelector('circle');
+        const dx = alvo.x - c.cx.baseVal.value, dy = alvo.y - c.cy.baseVal.value;
+        const d = Math.hypot(dx, dy) || 1, max = parseFloat(g.dataset.max);
+        const k = Math.min(1, d / 120) * max;
+        g.setAttribute('transform', 'translate(' + (dx / d * k).toFixed(2) + ' ' + (dy / d * k).toFixed(2) + ')');
+    });
+}
+let quadroOlhar = 0;
+window.addEventListener('pointermove', ev => {
+    if (quadroOlhar || $('dress-screen').hidden) return;
+    quadroOlhar = requestAnimationFrame(() => {
+        quadroOlhar = 0;
+        const m = dollSvg.getScreenCTM();
+        if (!m) return;
+        const pt = dollSvg.createSVGPoint();
+        pt.x = ev.clientX; pt.y = ev.clientY;
+        olhar(pt.matrixTransform(m.inverse()));
+    });
+});
+// Parado um tempinho: o boneco dá tchau ou bate palminhas
+let ocioso = null, vezOcioso = 0;
+function acordou() {
+    clearTimeout(ocioso);
+    ocioso = setTimeout(() => {
+        if (!$('dress-screen').hidden && !bloquearClick) animar(vezOcioso++ % 2 ? 'palmas' : 'tchau', 2900);
+        acordou();
+    }, 8000);
+}
+document.addEventListener('pointerdown', acordou);
 
 function criarSparkle() {
     const s = document.createElement('div');
@@ -1068,33 +678,11 @@ function aplausos() {
     } catch (e) {}
 }
 
-/* ====== CENÁRIOS VIVOS ====== */
-// [emoji, quantidade, animação]
-const DECO = {
-    quarto: [['🧸', 1, 'parado canto'], ['⭐', 3, 'pisca']],
-    jardim: [['🌸', 4, 'chao'], ['🦋', 2, 'voa']],
-    praia:  [['☀️', 1, 'sol'], ['🌊', 4, 'onda'], ['🐚', 1, 'chao']],
-    neve:   [['❄️', 10, 'cai']],
-    chuva:  [['💧', 12, 'cai rapido'], ['☁️', 2, 'nuvem']],
-    festa:  [['🎈', 5, 'sobe'], ['🎉', 2, 'pisca']],
-    noite:  [['🌙', 1, 'lua'], ['⭐', 6, 'pisca']],
-    igreja: [['🕊️', 1, 'voa'], ['✨', 4, 'pisca'], ['🌷', 3, 'chao']],
-    palco:  [['✨', 5, 'pisca'], ['🎵', 2, 'sobe']],
-};
-
+/* ====== CENÁRIOS DESENHADOS ====== */
 function aplicarCena(cena) {
     cenaAtual = CENAS[cena] ? cena : 'quarto';
-    dollWrapper.className = 'doll-wrapper cena-' + cenaAtual + ' expr-' + expressao;
-    let html = '';
-    (DECO[cenaAtual] || []).forEach(([emoji, qtd, anim]) => {
-        for (let i = 0; i < qtd; i++) {
-            const esq = qtd === 1 ? '' : 'left:' + Math.round(4 + (i + Math.random() * 0.6) * (88 / qtd)) + '%;';
-            const atraso = 'animation-delay:' + (Math.random() * 3).toFixed(2) + 's;';
-            const topo = anim.includes('pisca') ? 'top:' + Math.round(5 + Math.random() * 45) + '%;' : '';
-            html += '<span class="deco ' + anim + '" style="' + esq + atraso + topo + '">' + emoji + '</span>';
-        }
-    });
-    cenaDeco.innerHTML = html;
+    dollWrapper.className = 'doll-wrapper expr-' + expressao;
+    cenaG.innerHTML = montarCena(cenaAtual);
     bgSelector.querySelectorAll('.bg-btn').forEach(b => b.classList.toggle('active', b.dataset.bg === cenaAtual));
 }
 
@@ -1133,9 +721,8 @@ function finalizar() {
 // modo: 'fim' (acabou de vestir) ou 'foto' (abriu do guarda-roupa)
 function abrirDesfile(look, titulo, modo) {
     $('celeb-title').textContent = titulo;
-    const palco = $('passarela');
-    palco.className = 'passarela cena-' + (look.cena || 'palco');
-    $('desfilando').innerHTML = svgBoneco({ p: look.p, ap: look.ap, estado: look.estado, expressao: 'happy' });
+    $('passarela').innerHTML = '<svg viewBox="0 0 240 420" xmlns="http://www.w3.org/2000/svg">' + montarCena(look.cena || 'palco') +
+        '<g id="desfilando">' + montarSvgBoneco({ p: look.p, ap: look.ap, estado: look.estado, expressao: 'happy' }) + '</g></svg>';
     $('celeb-acoes-fim').hidden = modo !== 'fim';
     $('celeb-acoes-foto').hidden = modo !== 'foto';
     const apagar = $('btn-apagar');
@@ -1147,8 +734,9 @@ function abrirDesfile(look, titulo, modo) {
 
 function desfilar() {
     const d = $('desfilando');
+    if (!d) return;
     d.classList.remove('andando');
-    void d.offsetWidth;
+    void d.getBoundingClientRect();
     d.classList.add('andando');
 }
 
@@ -1184,8 +772,8 @@ function renderGuardaRoupa() {
         const look = lookDaFoto(f);
         const oc = OCASIOES.find(o => o.id === f.oc);
         const b = document.createElement('button');
-        b.className = 'foto-card cena-' + look.cena;
-        b.innerHTML = svgBoneco({ p: look.p, ap: look.ap, estado: look.estado, expressao: 'happy' }) +
+        b.className = 'foto-card';
+        b.innerHTML = svgBoneco({ p: look.p, ap: look.ap, estado: look.estado, expressao: 'happy' }, null, look.cena) +
             '<span class="foto-selo">' + (oc ? oc.emoji : '🎨') + '</span>';
         b.onclick = () => {
             fotoAberta = i;
