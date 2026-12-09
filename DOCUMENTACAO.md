@@ -37,6 +37,8 @@ Projeto educativo para crianças pré-alfabetizadas (3+ anos). 35 jogos em vanil
 
 35 jogos, cada um com seu `[nome].html` + `[nome].js`. Alguns têm CSS próprio (`unicornio.css`, `semana.css`, `meu-amigo-jesus.css`).
 
+**Meu Amigo Jesus** (`meu-amigo-jesus.*` + `jesus-desenhos.js`): 14 histórias. Cada fase segue história → minijogo no cenário → pergunta com figuras → oração → próxima. Os desenhos (Jesus, pessoas e cenários) são SVG feitos em `jesus-desenhos.js`; cada toque no minijogo acrescenta a classe `passo-N` no `<svg>` (e `fim` ao terminar) e o CSS mostra a mudança. Posição sempre no atributo `transform` do grupo de fora; animação em CSS só nos grupos de dentro (`mover` e `alvo`).
+
 ## Sistemas Implementados
 
 ### 1. Mascote Yoyo (Fase 1)

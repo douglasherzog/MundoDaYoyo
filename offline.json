@@ -1,5 +1,5 @@
 {
- "versao": "4661c6b3af55",
+ "versao": "5de372babae4",
  "arquivos": [
   "./",
   "./achievements.js",
@@ -46,6 +46,7 @@
   "./historias.js",
   "./icon.svg",
   "./index.html",
+  "./jesus-desenhos.js",
   "./joaninha.html",
   "./joaninha.js",
   "./letra-inicial.html",
