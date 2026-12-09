@@ -115,10 +115,10 @@ const RECEITAS = {
         return l;
     },
     'meu-amigo-jesus.html': () => {
-        const l = FASES.flatMap(f => [f.fala, f.instrucao, f.som, f.titulo, f.oracao, f.pergunta.texto,
+        const l = FASES.flatMap(f => [f.fala, f.instrucao, f.som, f.titulo, f.oracao, f.pergunta.texto, f.versiculo.texto,
             ...f.pergunta.opcoes.map(o => 'Isso! ' + o[1] + '!'), f.jogo.errada].filter(Boolean));
         MEDALHAS.concat(MEDALHA_FINAL).forEach(m => l.push('Nova medalha: ' + m.nome, m.nome + '! Você ganhou!', m.nome));
-        l.push(...NUMEROS, 'Vamos orar juntos!', 'Amém!', 'Tente de novo!', 'Essa história ainda vai chegar!',
+        l.push(...NUMEROS, 'Vamos guardar a Palavra de Deus no coração! Repita comigo:', 'Muito bem! Você guardou a Palavra de Deus!', 'Era uma vez...', 'Amém. Boa noite, Yoyo! Jesus cuida de você.', 'Vamos orar juntos!', 'Amém!', 'Tente de novo!', 'Essa história ainda vai chegar!',
             'Parabéns, Yoyo! Você completou a jornada de Jesus! Ele nasceu, ensinou, amou, deu a vida por nós e ressuscitou. Jesus vive e é seu amigo para sempre! ✨');
         return l;
     },

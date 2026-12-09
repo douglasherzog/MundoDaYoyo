@@ -391,3 +391,50 @@
 
 /* ===== Final ===== */
 .scene-card.cena-final { border-color: #BA68C8; }
+
+/* ===== Versículos guardados ===== */
+.jesus-verses {
+    background: linear-gradient(135deg, #FFF8E1, #FFECB3);
+    border-radius: 20px;
+    padding: 14px;
+    margin-bottom: 12px;
+}
+.jesus-verses h3 { text-align: center; color: #E65100; margin: 0 0 10px; font-size: 1.3rem; }
+.verses-count { font-size: 1rem; color: #8D6E63; }
+.verses-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 8px;
+}
+.verso {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    border: 2px solid #FFE082;
+    border-radius: 14px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: #5D4037;
+    text-align: left;
+    cursor: pointer;
+    opacity: 0.55;
+}
+.verso.tem { opacity: 1; }
+.verso.nova { animation: medalha-nova 0.8s ease-out 2; }
+.verso-emoji { font-size: 1.6rem; }
+.verso small { display: block; color: #A1887F; font-size: 0.75rem; }
+
+/* ===== Hora da história (para dormir) ===== */
+.big-action-btn.noite { background: linear-gradient(135deg, #5C6BC0, #283593); }
+body.modo-noite {
+    background: linear-gradient(180deg, #1a237e, #311b92) !important;
+    animation: none !important;
+}
+body.modo-noite .game-header h1 { color: #FFF59D; }
+body.modo-noite .container > main { background: rgba(255,255,255,0.08); }
+body.modo-noite .scene-card { border-color: #7986CB; }
+body.modo-noite .speech-bubble { border-color: #7986CB; background: #E8EAF6; font-size: 1.4rem; }
+body.modo-noite .speech-bubble::before { border-bottom-color: #7986CB; }
+body.modo-noite .jesus-verses, body.modo-noite .jesus-medals { opacity: 0.4; }
