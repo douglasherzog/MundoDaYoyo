@@ -211,6 +211,17 @@ const OCASIOES = [
       } },
 ];
 
+/* ====== BALDINHO DE TINTA ====== */
+const TINTAS = [
+    { cor: '#ef5350', nome: 'vermelho' }, { cor: '#ff9800', nome: 'laranja' }, { cor: '#ffd54f', nome: 'amarelo' },
+    { cor: '#66bb6a', nome: 'verde' },    { cor: '#42a5f5', nome: 'azul' },    { cor: '#ab47bc', nome: 'roxo' },
+    { cor: '#f48fb1', nome: 'rosa' },     { cor: '#8d6e63', nome: 'marrom' },  { cor: '#37474f', nome: 'preto' },
+];
+const ESTAMPAS = [
+    { id: 'lisa', nome: 'lisa' }, { id: 'bolinhas', nome: 'bolinhas' }, { id: 'listras', nome: 'listras' },
+    { id: 'estrelas', nome: 'estrelas' }, { id: 'coracoes', nome: 'corações' },
+];
+
 // Frases do modo "Do meu jeito" (sem certo nem errado)
 const FRASES_LIVRE = ['Ficou lindo!', 'Que charme!', 'Adorei essa!', 'Que estilo!'];
 
@@ -254,6 +265,12 @@ let expressao = 'neutral';
 let cenaAtual = 'quarto';
 let telaAntesDoGuardaRoupa = 'select-screen';
 let fotoAberta = -1;
+let tinta = {};                  // cor e estampa escolhidas no baldinho, por etapa
+let pintando = null;             // etapa sendo pintada (null = paleta fechada)
+let pendenteAvancar = false;     // já acertou e vai passar para a próxima etapa
+let avancarDepoisDePintar = false;
+let ultimaEtapaVestida = null;
+let convidouPintar = false;
 
 /* ====== AJUDANTES ====== */
 function mostrarTela(id) {
@@ -281,7 +298,7 @@ function falarAoParar(el, texto) {
 
 function som(nome) { if (typeof window[nome] === 'function') window[nome](); }
 
-function limparEspera() { if (timeoutPendente) { clearTimeout(timeoutPendente); timeoutPendente = null; } }
+function limparEspera() { if (timeoutPendente) { clearTimeout(timeoutPendente); timeoutPendente = null; } pendenteAvancar = false; }
 
 function chaveGenero() { return personagem.g === 'f' ? 'menina' : 'menino'; }
 
@@ -303,6 +320,24 @@ function iconeDaOpcao(etapaId, optId) {
     if (etapaId === 'pes') return iconFeet(optId);
     if (etapaId === 'acessorios') return iconAcc(optId);
     return '';
+}
+
+// Onde fica cada parte do corpo (em coordenadas do desenho 240 x 420)
+function alturaDaParte(etapaId) {
+    const T = TAMANHOS[personagem.tamanho] || TAMANHOS.crianca;
+    if (etapaId === 'cabeca') return T.hy - T.hry * 0.9;
+    if (etapaId === 'tronco') return (T.sY + T.hipY) / 2;
+    if (etapaId === 'pernas') return (T.hipY + CHAO) / 2;
+    if (etapaId === 'pes') return CHAO - 10;
+    return T.sY + 30;
+}
+// Converte um ponto do desenho para a tela
+function pontoNaTela(x, y) {
+    const m = dollSvg.getScreenCTM();
+    if (!m) return null;
+    const pt = dollSvg.createSVGPoint();
+    pt.x = x; pt.y = y;
+    return pt.matrixTransform(m);
 }
 
 function svgBoneco(cfg, viewBox, cena) {
@@ -405,7 +440,8 @@ function renderOcasioes() {
 function irParaOcasioes() {
     limparEspera();
     bloquearClick = false;
-    celebration.hidden = true;
+    pintando = null;
+    fecharDesfile();
     renderOcasioes();
     mostrarTela('occasion-screen');
 }
@@ -419,15 +455,35 @@ function iniciarVestir(oc) {
     expressao = 'neutral';
     limparEspera();
     estado = { cabeca: null, tronco: null, pernas: null, pes: null, acessorios: null };
-    som('playPop');
+    tinta = {};
+    pintando = null;
+    avancarDepoisDePintar = false;
+    ultimaEtapaVestida = null;
     mostrarTela('dress-screen');
     aplicarCena(oc ? oc.cena : 'quarto');
     renderEtapa();
     renderBoneco();
     ajustarAltura();
     requestAnimationFrame(ajustarAltura);
+    abrirProvador();
     acordou();
     falar(oc ? oc.descricao : 'Vista do seu jeito!');
+}
+
+/* ====== PROVADOR MÁGICO: a cortina abre e o boneco acena ====== */
+function abrirProvador() {
+    const pv = $('provador');
+    clearTimeout(abrirProvador.t1); clearTimeout(abrirProvador.t2); clearTimeout(abrirProvador.t3);
+    pv.classList.remove('aberto');
+    pv.hidden = false;
+    void pv.offsetWidth;
+    abrirProvador.t1 = setTimeout(() => {
+        pv.classList.add('aberto');
+        VestirSom.tocar('cortina');
+        if (!eco()) for (let i = 0; i < 3; i++) setTimeout(criarSparkle, 250 + i * 180);
+    }, 350);
+    abrirProvador.t2 = setTimeout(() => { if (!bloquearClick) animar('tchau', 2900); }, 1100);
+    abrirProvador.t3 = setTimeout(() => { pv.hidden = true; pv.classList.remove('aberto'); }, 2300);
 }
 
 function pularPernas() { return estado.tronco === 'vestido'; }
@@ -459,7 +515,7 @@ function renderEtapa() {
         // No "Do meu jeito" dá para voltar e trocar uma peça
         if (modoLivre && i < etapaAtual && !pulada) {
             dot.classList.add('voltar');
-            dot.onclick = () => { if (bloquearClick) return; etapaAtual = i; som('playClick'); renderEtapa(); falar(ETAPAS[i].hint); };
+            dot.onclick = () => { if (bloquearClick || pintando) return; etapaAtual = i; som('playClick'); renderEtapa(); falar(ETAPAS[i].hint); };
         } else {
             dot.disabled = true;
         }
@@ -488,34 +544,38 @@ function renderEtapa() {
 }
 
 function escolherOpcao(etapaId, opcao, certa, btnEl) {
-    if (bloquearClick) return;
+    if (bloquearClick || pintando) return;
     bloquearClick = true;
     limparEspera();
-    animarVoo(btnEl);
+    // A peça voa, cai como pano e, quando pousa, faz o seu som e brilha
+    const pousa = vestirComEfeito(btnEl, etapaId);
+    setTimeout(() => VestirSom.tocar(VestirSom.daPeca(etapaId, opcao.id)), pousa - 60);
     document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
     btnEl.classList.add('active');
     estado[etapaId] = opcao.id;
+    delete tinta[etapaId];
+    ultimaEtapaVestida = etapaId;
 
     if (modoLivre) {
         expressao = 'happy';
-        setTimeout(() => { renderBoneco(); animar('boing', 650); criarSparkle(); }, 380);
-        som('playMagic');
+        setTimeout(() => { renderBoneco(); animar('boing', 650); brilhar(etapaId); criarSparkle(); }, pousa);
         falar(FRASES_LIVRE[Math.floor(Math.random() * FRASES_LIVRE.length)]);
-        timeoutPendente = setTimeout(avancar, 1300);
+        pendenteAvancar = true;
+        timeoutPendente = setTimeout(avancar, pousa + 950);
     } else if (certa) {
         expressao = 'happy';
-        setTimeout(() => { renderBoneco(); animar('pulo', 750); criarSparkle(); criarSparkle(); }, 380);
-        som('playSuccess');
+        setTimeout(() => { renderBoneco(); animar('pulo', 750); brilhar(etapaId); criarSparkle(); if (!eco()) criarSparkle(); }, pousa);
+        setTimeout(() => som('playSuccess'), pousa + 250);
         falar('Muito bem! ' + opcao.nome + '!');
         falar(opcao.fala);
         document.querySelectorAll('.hint-pulse').forEach(b => b.classList.remove('hint-pulse'));
-        timeoutPendente = setTimeout(avancar, 1900);
+        pendenteAvancar = true;
+        timeoutPendente = setTimeout(avancar, pousa + 1550);
     } else {
         // Errar sem tristeza: o boneco experimenta, pensa e a voz explica com carinho
         expressao = 'think';
-        setTimeout(renderBoneco, 380);
+        setTimeout(renderBoneco, pousa);
         if (typeof registrarResposta === 'function') registrarResposta(false);
-        som('playPop');
         falar(ocasiaoAtual.dica);
         falar('Tente os que estão piscando!');
         timeoutPendente = setTimeout(() => {
@@ -526,7 +586,7 @@ function escolherOpcao(etapaId, opcao, certa, btnEl) {
             btnEl.classList.add('experimentado');
             renderBoneco();
             bloquearClick = false;
-        }, 1700);
+        }, pousa + 1350);
     }
 }
 
@@ -541,6 +601,7 @@ function proximaEtapaVazia(de) {
 
 function avancar() {
     timeoutPendente = null;
+    pendenteAvancar = false;
     expressao = 'neutral';
     bloquearClick = false;
     etapaAtual++;
@@ -554,22 +615,33 @@ function avancar() {
     renderEtapa();
     renderBoneco();
     falar(ETAPAS[etapaAtual].hint);
+    // Na primeira peça que dá para pintar, o baldinho chama a atenção
+    if (!convidouPintar && pecasPintaveis().length) {
+        convidouPintar = true;
+        $('btn-balde').classList.add('chamar');
+        setTimeout(() => $('btn-balde').classList.remove('chamar'), 3800);
+        falar('Quer pintar? Toque no baldinho!');
+    }
 }
 
 function renderBoneco() {
-    bonecoG.innerHTML = montarSvgBoneco({ p: personagem, ap: aparencia, estado: estado, expressao: expressao });
+    bonecoG.innerHTML = montarSvgBoneco({ p: personagem, ap: aparencia, estado: estado, expressao: expressao, tinta: tinta });
+    $('btn-balde').hidden = !!pintando || !pecasPintaveis().length;
     dollWrapper.classList.remove('expr-happy', 'expr-think', 'expr-neutral');
     dollWrapper.classList.add('expr-' + expressao);
     olhar(ultimoAlvo);
 }
 
 /* ====== ANIMAÇÕES ====== */
-// A peça sai do botão e voa até o boneco
-function animarVoo(btn) {
+// A peça sai do botão, voa até em cima da parte do corpo e cai como pano.
+// Devolve em quantos milissegundos ela "pousa" no boneco.
+function vestirComEfeito(btn, etapaId) {
     const icone = btn && btn.querySelector('svg');
-    if (!icone) return;
+    const leve = eco();
+    const voa = leve ? 300 : 380, cai = leve ? 0 : 420;
+    if (!icone) return 380;
     const de = icone.getBoundingClientRect();
-    const para = dollWrapper.getBoundingClientRect();
+    const alvo = pontoNaTela(120, alturaDaParte(etapaId)) || { x: de.left, y: de.top };
     const voo = document.createElement('div');
     voo.className = 'peca-voando';
     voo.style.left = de.left + 'px';
@@ -578,13 +650,35 @@ function animarVoo(btn) {
     voo.style.height = de.height + 'px';
     voo.appendChild(icone.cloneNode(true));
     document.body.appendChild(voo);
-    const dx = para.left + para.width / 2 - (de.left + de.width / 2);
-    const dy = para.top + para.height / 2 - (de.top + de.height / 2);
+    const dx = alvo.x - (de.left + de.width / 2);
+    const dy = alvo.y - (de.top + de.height / 2) - (leve ? 0 : 44);
+    voo.style.transition = 'transform ' + voa + 'ms cubic-bezier(0.4, 0, 0.6, 1)' + (leve ? ', opacity ' + voa + 'ms ease-in' : '');
+    const destino = 'translate(' + dx.toFixed(0) + 'px,' + dy.toFixed(0) + 'px)';
     requestAnimationFrame(() => requestAnimationFrame(() => {
-        voo.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(1.7) rotate(20deg)';
-        voo.style.opacity = '0';
+        voo.style.transform = destino + (leve ? ' scale(1.3)' : ' rotate(-14deg) scale(1.5, 1.2)');
+        if (leve) voo.style.opacity = '0';
     }));
-    setTimeout(() => voo.remove(), 520);
+    if (!leve) {
+        setTimeout(() => {
+            voo.style.setProperty('--de', destino);
+            voo.classList.add('pano');
+        }, voa);
+    }
+    setTimeout(() => voo.remove(), voa + cai + 60);
+    return voa + cai;
+}
+
+// Uma faixa de luz passa por cima da peça nova
+function brilhar(etapaId) {
+    const alto = dollWrapper.clientHeight;
+    const y = alturaDaParte(etapaId) / 420 * alto;
+    const faixa = (etapaId === 'tronco' || etapaId === 'pernas' ? 0.3 : 0.18) * alto;
+    const b = document.createElement('div');
+    b.className = 'brilho';
+    b.style.top = Math.max(0, y - faixa / 2) + 'px';
+    b.style.height = faixa + 'px';
+    dollWrapper.appendChild(b);
+    setTimeout(() => b.remove(), 650);
 }
 
 // Animações do boneco: pulo (acerto), boing (troca de peça), tchau e palminhas (parado)
@@ -699,32 +793,190 @@ function renderSeletorCena() {
     });
 }
 
-/* ====== 5. DESFILE ====== */
+/* ====== BALDINHO DE TINTA (cor e estampa da peça) ====== */
+function pecasPintaveis() { return ETAPAS.map(e => e.id).filter(id => podePintar(id, estado[id])); }
+function nomeDaPeca(etapaId) {
+    const o = listaDaEtapa(etapaId).find(x => x.id === estado[etapaId]);
+    return o ? o.nome : '';
+}
+
+// Amostra redonda de uma estampa na cor escolhida
+function amostraEstampa(cor, tipo) {
+    const claro = clarear(cor, 0.6);
+    let d = '<rect width="16" height="16" fill="' + cor + '"/>';
+    if (tipo === 'bolinhas') d += '<circle cx="4" cy="4" r="2.3" fill="' + claro + '"/><circle cx="12" cy="12" r="2.3" fill="' + claro + '"/>';
+    if (tipo === 'listras') d += '<rect width="16" height="5" fill="' + claro + '"/><rect y="8" width="16" height="5" fill="' + claro + '"/>';
+    if (tipo === 'estrelas') d += '<path d="M8 2 L9.6 6.2 L14 6.4 L10.5 9.1 L11.8 13.4 L8 10.9 L4.2 13.4 L5.5 9.1 L2 6.4 L6.4 6.2 Z" fill="#fff59d"/>';
+    if (tipo === 'coracoes') d += '<path d="M8 13 C2 9 3 4 6 4 C7.2 4 8 5 8 6 C8 5 8.8 4 10 4 C13 4 14 9 8 13 Z" fill="' + claro + '"/>';
+    const id = 'am' + tipo;
+    return '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="' + id + '" width="16" height="16" patternUnits="userSpaceOnUse">' + d + '</pattern></defs>' +
+        '<circle cx="24" cy="24" r="21" fill="url(#' + id + ')" stroke="' + clarear(cor, -0.35) + '" stroke-width="2.5"/></svg>';
+}
+
+function abrirTinta() {
+    if (pintando) return;
+    if (bloquearClick && !pendenteAvancar) return;    // peça errada ainda no boneco: espera
+    const alvos = pecasPintaveis();
+    if (!alvos.length) return;
+    avancarDepoisDePintar = pendenteAvancar;
+    limparEspera();
+    bloquearClick = false;
+    expressao = 'happy';
+    pintando = alvos.includes(ultimaEtapaVestida) ? ultimaEtapaVestida : alvos[alvos.length - 1];
+    $('btn-balde').classList.remove('chamar');
+    VestirSom.tocar('splash');
+    renderTinta();
+    renderBoneco();
+    falar('Escolha a cor e o desenho!');
+}
+
+function renderTinta() {
+    const alvo = pintando;
+    const t = tinta[alvo] || {};
+    const corAtual = t.cor || corOriginal(alvo, estado[alvo]);
+    stepTitle.textContent = 'Pintar 🎨';
+    stepHint.textContent = nomeDaPeca(alvo);
+
+    // Esquerda: as cores
+    leftOptions.innerHTML = '';
+    TINTAS.forEach(c => {
+        const b = document.createElement('button');
+        b.className = 'tinta-cor' + (t.cor === c.cor ? ' active' : '');
+        b.style.background = c.cor;
+        b.title = c.nome;
+        b.onclick = () => { tinta[alvo] = Object.assign({}, tinta[alvo], { cor: c.cor }); pintar(c.cor); falar(c.nome); };
+        falarAoParar(b, c.nome);
+        leftOptions.appendChild(b);
+    });
+    const volta = document.createElement('button');
+    volta.className = 'tinta-cor';
+    volta.style.background = '#fff';
+    volta.style.fontSize = '1.8rem';
+    volta.textContent = '↩️';
+    volta.title = 'cor de antes';
+    volta.onclick = () => { delete tinta[alvo]; pintar(corOriginal(alvo, estado[alvo])); falar('cor de antes'); };
+    falarAoParar(volta, 'cor de antes');
+    leftOptions.appendChild(volta);
+
+    // Direita: qual peça (se tiver mais de uma), as estampas e o Pronto
+    rightOptions.innerHTML = '';
+    const alvos = pecasPintaveis();
+    if (alvos.length > 1) {
+        const r = document.createElement('div');
+        r.className = 'tinta-alvo';
+        r.textContent = 'Qual peça?';
+        rightOptions.appendChild(r);
+        alvos.forEach(id => {
+            const b = document.createElement('button');
+            b.className = 'opt-btn' + (id === alvo ? ' active' : '');
+            b.style.width = b.style.height = '62px';
+            b.innerHTML = iconeDaOpcao(id, estado[id]);
+            b.title = nomeDaPeca(id);
+            b.onclick = () => { pintando = id; som('playClick'); renderTinta(); falar(nomeDaPeca(id)); };
+            falarAoParar(b, nomeDaPeca(id));
+            rightOptions.appendChild(b);
+        });
+        const r2 = document.createElement('div');
+        r2.className = 'tinta-alvo';
+        r2.textContent = 'Desenho';
+        rightOptions.appendChild(r2);
+    }
+    ESTAMPAS.forEach(es => {
+        const b = document.createElement('button');
+        b.className = 'opt-btn' + (t.estampa === es.id ? ' active' : '');
+        b.innerHTML = amostraEstampa(corAtual, es.id);
+        b.title = es.nome;
+        b.onclick = () => { tinta[alvo] = Object.assign({}, tinta[alvo], { estampa: es.id }); pintar(corAtual); falar(es.nome); };
+        falarAoParar(b, es.nome);
+        rightOptions.appendChild(b);
+    });
+    const pronto = document.createElement('button');
+    pronto.className = 'tinta-pronto';
+    pronto.textContent = 'Pronto ✓';
+    pronto.onclick = fecharTinta;
+    falarAoParar(pronto, 'Pronto');
+    rightOptions.appendChild(pronto);
+}
+
+function pintar(cor) {
+    VestirSom.tocar('splash');
+    renderBoneco();
+    renderTinta();
+    animar('boing', 650);
+    brilhar(pintando);
+    // respingo de tinta em cima da peça
+    const r = document.createElement('div');
+    r.className = 'respingo';
+    r.style.background = 'radial-gradient(circle, ' + cor + ' 0 35%, transparent 70%)';
+    r.style.left = '50%';
+    r.style.top = (alturaDaParte(pintando) / 420 * 100) + '%';
+    dollWrapper.appendChild(r);
+    setTimeout(() => r.remove(), 600);
+    acordou();
+}
+
+function fecharTinta() {
+    if (!pintando) return;
+    pintando = null;
+    expressao = 'neutral';
+    som('playPop');
+    if (avancarDepoisDePintar) {
+        // já tinha acertado a peça: segue para a próxima etapa
+        avancarDepoisDePintar = false;
+        renderEtapa();
+        renderBoneco();
+        bloquearClick = true;
+        pendenteAvancar = true;
+        timeoutPendente = setTimeout(avancar, 450);
+    } else {
+        renderEtapa();
+        renderBoneco();
+    }
+}
+
+/* ====== 5. DESFILE (tapete vermelho, holofotes, flash e foto polaroid) ====== */
+let desfileTimers = [];
+let desfileAtual = null;   // { look, modo }
+function depois(ms, f) { desfileTimers.push(setTimeout(f, ms)); }
+function pararDesfile() {
+    desfileTimers.forEach(clearTimeout);
+    desfileTimers = [];
+    VestirSom.pararMusica();
+}
+function fecharDesfile() { pararDesfile(); celebration.hidden = true; }
+
+function dataDaFoto(t) {
+    try { return new Date(t || Date.now()).toLocaleDateString('pt-BR'); } catch (e) { return ''; }
+}
+
+function montarPolaroid(look, ocEmoji, ocNome) {
+    return '<div class="polaroid-foto">' + svgBoneco({ p: look.p, ap: look.ap, estado: look.estado, expressao: 'happy', tinta: look.tinta }, null, look.cena) + '</div>' +
+        '<div class="legenda"><b>' + look.p.nome + ' ' + ocEmoji + '</b><small>' + (ocNome ? ocNome + ' · ' : '') + dataDaFoto(look.t) + '</small></div>';
+}
+
 function finalizar() {
     limparEspera();
     bloquearClick = false;
+    pintando = null;
     expressao = 'happy';
     renderBoneco();
     guardarFoto();
     const titulo = modoLivre ? 'Que lindo! Hora do desfile! 🎨'
         : 'Você vestiu ' + personagem.chamada + ' para ' + ocasiaoAtual.para + '! ' + ocasiaoAtual.emoji;
-    abrirDesfile({ p: personagem, ap: aparencia, estado: Object.assign({}, estado), cena: cenaAtual }, titulo, 'fim');
+    abrirDesfile({ p: personagem, ap: aparencia, estado: Object.assign({}, estado), tinta: JSON.parse(JSON.stringify(tinta)), cena: cenaAtual, t: Date.now(),
+                   oc: ocasiaoAtual }, titulo, 'fim');
     falar(modoLivre ? 'Que lindo! Hora do desfile!' : 'Parabéns! Você vestiu ' + personagem.chamada + ' para ' + ocasiaoAtual.para + '!');
-    falar('A foto foi para o seu guarda-roupa!');
     if (window.YoyoFigurinhas) YoyoFigurinhas.ganhar();
     if (typeof adicionarEstrelas === 'function') adicionarEstrelas(modoLivre ? 2 : 3);
-    som('playVictory');
-    aplausos();
-    for (let i = 0; i < 30; i++) setTimeout(criarConfetti, i * 60);
 }
 
-// modo: 'fim' (acabou de vestir) ou 'foto' (abriu do guarda-roupa)
+// modo: 'fim' (acabou de vestir) ou 'foto' (abriu do varal do guarda-roupa)
 function abrirDesfile(look, titulo, modo) {
+    pararDesfile();
+    desfileAtual = { look: look, modo: modo };
     $('celeb-title').textContent = titulo;
-    $('passarela').innerHTML = '<svg viewBox="0 0 240 420" xmlns="http://www.w3.org/2000/svg">' + montarCena(look.cena || 'palco') +
-        '<g id="desfilando">' + montarSvgBoneco({ p: look.p, ap: look.ap, estado: look.estado, expressao: 'happy' }) + '</g></svg>';
-    $('celeb-acoes-fim').hidden = modo !== 'fim';
-    $('celeb-acoes-foto').hidden = modo !== 'foto';
+    $('passarela').innerHTML = montarPalcoDesfile(montarSvgBoneco({ p: look.p, ap: look.ap, estado: look.estado, expressao: 'happy', tinta: look.tinta }));
+    $('polaroid').innerHTML = montarPolaroid(look, look.oc ? look.oc.emoji : '🎨', look.oc ? look.oc.nome : 'Do meu jeito');
     const apagar = $('btn-apagar');
     apagar.textContent = '🗑️ Apagar';
     apagar.classList.remove('confirmar');
@@ -733,56 +985,126 @@ function abrirDesfile(look, titulo, modo) {
 }
 
 function desfilar() {
+    if (!desfileAtual) return;
+    pararDesfile();
     const d = $('desfilando');
     if (!d) return;
-    d.classList.remove('andando');
+    const palco = $('passarela');
+    const leve = eco();
+    palco.classList.remove('aplaudindo');
+    $('polaroid').hidden = true;
+    $('celeb-acoes-fim').hidden = true;
+    $('celeb-acoes-foto').hidden = true;
+    d.classList.remove('andando', 'pose');
     void d.getBoundingClientRect();
     d.classList.add('andando');
+    VestirSom.tocarMusica();
+    // chegou na frente: faz pose e acena
+    depois(4400, () => { d.classList.remove('andando'); d.classList.add('pose'); falar('Sorria para a foto!'); });
+    // flash das câmeras
+    const flashes = leve ? 1 : 3;
+    for (let i = 0; i < flashes; i++) depois(5000 + i * 400, flashCamera);
+    const fimFlash = 5000 + flashes * 400;
+    // a plateia aplaude (o unicórnio aplaude mais!)
+    depois(fimFlash, () => {
+        palco.classList.add('aplaudindo');
+        aplausos();
+        for (let i = 0; i < (leve ? 8 : 24); i++) setTimeout(criarConfetti, i * 70);
+    });
+    depois(fimFlash + 800, mostrarPolaroid);
 }
 
-/* ====== MEU GUARDA-ROUPA (fotos guardadas no aparelho) ====== */
+function flashCamera() {
+    const f = $('flash');
+    f.classList.remove('on');
+    void f.offsetWidth;
+    f.classList.add('on');
+    VestirSom.tocar('flash');
+}
+
+function mostrarPolaroid() {
+    if (!desfileAtual) return;
+    const d = $('desfilando');
+    if (d) d.classList.remove('andando');
+    $('polaroid').hidden = false;
+    som('playMagic');
+    const modo = desfileAtual.modo;
+    $('celeb-acoes-fim').hidden = modo !== 'fim';
+    $('celeb-acoes-foto').hidden = modo !== 'foto';
+    if (modo === 'fim') falar('A foto foi para o varal do guarda-roupa!');
+    depois(4000, () => $('passarela').classList.remove('aplaudindo'));
+}
+
+// Tocar no palco pula direto para a foto
+function pularDesfile() {
+    if (celebration.hidden || !$('polaroid').hidden || !desfileAtual) return;
+    pararDesfile();
+    const d = $('desfilando');
+    if (d) { d.classList.remove('andando'); d.classList.add('pose'); }
+    flashCamera();
+    mostrarPolaroid();
+}
+
+/* ====== MEU GUARDA-ROUPA: varal de fotos guardadas no aparelho ====== */
 function guardarFoto() {
     const lista = lerJSON(CHAVE_GUARDA_ROUPA, []);
-    lista.unshift({ p: personagem.id, ap: Object.assign({}, aparencia), e: Object.assign({}, estado),
+    lista.unshift({ p: personagem.id, ap: Object.assign({}, aparencia), e: Object.assign({}, estado), ti: JSON.parse(JSON.stringify(tinta)),
                     oc: ocasiaoAtual ? ocasiaoAtual.id : null, c: cenaAtual, t: Date.now() });
     gravarJSON(CHAVE_GUARDA_ROUPA, lista.slice(0, MAX_FOTOS));
 }
 
 function lookDaFoto(f) {
     const p = PERSONAGENS.find(x => x.id === f.p) || PERSONAGENS[0];
-    return { p: p, ap: f.ap || { pele: p.pele, cor: p.cor, estilo: p.estilo }, estado: f.e || {}, cena: f.c || 'palco' };
+    return { p: p, ap: f.ap || { pele: p.pele, cor: p.cor, estilo: p.estilo }, estado: f.e || {}, tinta: f.ti || {}, cena: f.c || 'palco',
+             t: f.t, oc: OCASIOES.find(o => o.id === f.oc) || null };
 }
 
 function abrirGuardaRoupa() {
     const atual = document.querySelector('.vestir-tela:not([hidden])');
     if (atual && atual.id !== 'closet-screen') telaAntesDoGuardaRoupa = atual.id;
-    celebration.hidden = true;
-    renderGuardaRoupa();
+    fecharDesfile();
     mostrarTela('closet-screen');
+    renderGuardaRoupa();
 }
 
-function renderGuardaRoupa() {
+const GIROS = [-3, 2, -1.5, 3, -2, 1.5];
+function renderGuardaRoupa(semFala) {
     const grid = $('closet-grid');
     const lista = lerJSON(CHAVE_GUARDA_ROUPA, []);
     grid.innerHTML = '';
     $('closet-vazio').hidden = lista.length > 0;
-    if (!lista.length) { falar('Ainda não tem fotos. Vista um boneco e a foto aparece aqui!'); return; }
-    falar('Seu guarda-roupa!');
-    lista.forEach((f, i) => {
-        const look = lookDaFoto(f);
-        const oc = OCASIOES.find(o => o.id === f.oc);
-        const b = document.createElement('button');
-        b.className = 'foto-card';
-        b.innerHTML = svgBoneco({ p: look.p, ap: look.ap, estado: look.estado, expressao: 'happy' }, null, look.cena) +
-            '<span class="foto-selo">' + (oc ? oc.emoji : '🎨') + '</span>';
-        b.onclick = () => {
-            fotoAberta = i;
-            som('playPop');
-            abrirDesfile(look, look.p.nome + (oc ? ' ' + oc.emoji + ' ' + oc.nome : ' 🎨 Do meu jeito'), 'foto');
-            aplausos();
-        };
-        grid.appendChild(b);
-    });
+    if (!lista.length) { if (!semFala) falar('Ainda não tem fotos. Vista um boneco e a foto aparece aqui!'); return; }
+    if (!semFala) falar('Seu guarda-roupa!');
+    const largura = grid.clientWidth || Math.min(960, window.innerWidth - 24);
+    const porLinha = Math.max(2, Math.min(6, Math.floor(largura / 165)));
+    const CURVA = 30;   // quanto a corda do varal desce no meio
+    for (let ini = 0; ini < lista.length; ini += porLinha) {
+        const linha = document.createElement('div');
+        linha.className = 'varal-linha';
+        linha.innerHTML = '<svg class="varal-corda" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0 4 Q50 ' + CURVA + ' 100 4" stroke="#8d6e63" stroke-width="3" fill="none" vector-effect="non-scaling-stroke"/></svg>';
+        const fotos = lista.slice(ini, ini + porLinha);
+        fotos.forEach((f, k) => {
+            const i = ini + k;
+            const look = lookDaFoto(f);
+            const b = document.createElement('button');
+            b.className = 'foto-card';
+            // a foto fica pendurada na altura da corda
+            const u = (k + 0.5) / fotos.length;
+            b.style.marginTop = (4 + 2 * u * (1 - u) * (CURVA - 4) - 10).toFixed(0) + 'px';
+            b.style.setProperty('--giro', GIROS[i % GIROS.length] + 'deg');
+            b.style.animationDelay = (-(i % 5) * 0.6) + 's';
+            b.innerHTML = '<span class="prendedor"></span>' + montarPolaroid(look, look.oc ? look.oc.emoji : '🎨', '');
+            b.title = look.p.nome;
+            b.onclick = () => {
+                fotoAberta = i;
+                som('playPop');
+                abrirDesfile(look, look.p.nome + (look.oc ? ' ' + look.oc.emoji + ' ' + look.oc.nome : ' 🎨 Do meu jeito'), 'foto');
+            };
+            falarAoParar(b, look.p.nome);
+            linha.appendChild(b);
+        });
+        grid.appendChild(linha);
+    }
 }
 
 function apagarFoto() {
@@ -796,13 +1118,16 @@ function apagarFoto() {
     if (fotoAberta >= 0) lista.splice(fotoAberta, 1);
     gravarJSON(CHAVE_GUARDA_ROUPA, lista);
     fotoAberta = -1;
-    celebration.hidden = true;
-    renderGuardaRoupa();
+    fecharDesfile();
+    renderGuardaRoupa(true);
 }
 
 /* ====== FRASES (para o robô que grava a voz) ====== */
 function vestirFrases() {
-    const l = ['Vista do seu jeito!', 'Que lindo! Hora do desfile!', 'Tente os que estão piscando!', 'Do meu jeito', 'Para onde vamos?'];
+    const l = ['Vista do seu jeito!', 'Que lindo! Hora do desfile!', 'Tente os que estão piscando!', 'Do meu jeito', 'Para onde vamos?',
+               'Quer pintar? Toque no baldinho!', 'Escolha a cor e o desenho!', 'cor de antes', 'Pronto', 'Sorria para a foto!',
+               'A foto foi para o varal do guarda-roupa!', 'Meu guarda-roupa', 'Seu guarda-roupa!', 'Ainda não tem fotos. Vista um boneco e a foto aparece aqui!'];
+    TINTAS.concat(ESTAMPAS).forEach(x => l.push(x.nome));
     ETAPAS.forEach(e => l.push(e.hint));
     PERSONAGENS.forEach(p => {
         l.push(p.nome, p.fala);
@@ -820,7 +1145,10 @@ function vestirFrases() {
 $('btn-look-voltar').onclick = () => { som('playClick'); mostrarTela('select-screen'); };
 $('btn-look-pronto').onclick = () => { som('playPop'); irParaOcasioes(); falar('Para onde vamos?'); };
 $('btn-occ-voltar').onclick = () => { som('playClick'); mostrarTela('look-screen'); renderLook(); };
-$('btn-dress-voltar').onclick = () => { som('playClick'); irParaOcasioes(); };
+$('btn-dress-voltar').onclick = () => { som('playClick'); pintando = null; irParaOcasioes(); };
+$('btn-balde').onclick = abrirTinta;
+falarAoParar($('btn-balde'), 'Pintar');
+$('passarela').onclick = pularDesfile;
 $('btn-closet-voltar').onclick = () => {
     som('playClick');
     if (telaAntesDoGuardaRoupa === 'occasion-screen' && personagem) irParaOcasioes();
@@ -828,12 +1156,12 @@ $('btn-closet-voltar').onclick = () => {
 };
 $('btn-closet-inicio').onclick = abrirGuardaRoupa;
 $('btn-closet-occ').onclick = abrirGuardaRoupa;
-$('btn-desfilar').onclick = () => { desfilar(); aplausos(); };
+$('btn-desfilar').onclick = desfilar;
 $('btn-restart').onclick = () => { som('playClick'); irParaOcasioes(); falar('Para onde vamos?'); };
-$('btn-ver-closet').onclick = () => { som('playClick'); telaAntesDoGuardaRoupa = 'occasion-screen'; celebration.hidden = true; renderGuardaRoupa(); mostrarTela('closet-screen'); };
-$('btn-foto-desfilar').onclick = () => { desfilar(); aplausos(); };
+$('btn-ver-closet').onclick = () => { som('playClick'); fecharDesfile(); telaAntesDoGuardaRoupa = 'occasion-screen'; mostrarTela('closet-screen'); renderGuardaRoupa(); };
+$('btn-foto-desfilar').onclick = desfilar;
 $('btn-apagar').onclick = apagarFoto;
-$('btn-foto-voltar').onclick = () => { som('playClick'); celebration.hidden = true; };
+$('btn-foto-voltar').onclick = () => { som('playClick'); fecharDesfile(); };
 falarAoParar($('btn-closet-inicio'), 'Meu guarda-roupa');
 falarAoParar($('btn-closet-occ'), 'Meu guarda-roupa');
 

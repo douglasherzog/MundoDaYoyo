@@ -54,6 +54,27 @@ const SAPATOS = {
     chinelo: '#26c6da', sandalia: '#ab47bc', salto: '#e91e63', papete: '#7cb342', crocs: '#ff7043', pantufa: '#f8bbd0',
 };
 
+// Cores dos chapéus que podem ser pintados com o baldinho de tinta
+const CORES_CABECA = { bone: '#1e88e5', boina: '#5c6bc0', gorro: '#e53935', cowboy: '#8d6e63', laco: '#ec407a' };
+
+// O baldinho pode pintar esta peça?
+function podePintar(etapa, id) {
+    if (!id) return false;
+    if (etapa === 'cabeca') return !!CORES_CABECA[id];
+    if (etapa === 'tronco') return !!TOPOS[id];
+    if (etapa === 'pernas') return !!BAIXOS[id];
+    if (etapa === 'pes') return !!SAPATOS[id];
+    return false;
+}
+function corOriginal(etapa, id) {
+    if (etapa === 'cabeca') return CORES_CABECA[id];
+    if (etapa === 'tronco') return TOPOS[id] && TOPOS[id].cor;
+    if (etapa === 'pernas') return BAIXOS[id] && BAIXOS[id].cor;
+    if (etapa === 'pes') return SAPATOS[id];
+    return null;
+}
+const temEstampa = (x) => !!x && x !== 'lisa';
+
 let uidBoneco = 0;
 
 function clarear(hex, p) {
@@ -69,11 +90,13 @@ function viewBoxCabeca(p) {
     return (T.hx - lado / 2).toFixed(1) + ' ' + (T.hy - T.hry * 1.75).toFixed(1) + ' ' + lado.toFixed(1) + ' ' + lado.toFixed(1);
 }
 
-// cfg: { p: personagem, ap: {pele, cor, estilo}, estado: {cabeca, tronco, pernas, pes, acessorios}, expressao }
+// cfg: { p: personagem, ap: {pele, cor, estilo}, estado: {cabeca, tronco, pernas, pes, acessorios}, expressao,
+//        tinta: { cabeca|tronco|pernas|pes: { cor, estampa } } (opcional, vem do baldinho de tinta) }
 function montarSvgBoneco(cfg) {
     const p = cfg.p;
     const ap = cfg.ap || {};
     const e = cfg.estado || {};
+    const ti = cfg.tinta || {};
     const T = TAMANHOS[p.tamanho] || TAMANHOS.crianca;
     const pele = CORES_PELE[ap.pele] || CORES_PELE.clara;
     const cc = (typeof acharCorCabelo === 'function') ? acharCorCabelo(ap.cor) : '#6d4c41';
@@ -84,6 +107,7 @@ function montarSvgBoneco(cfg) {
     const H = (x, y) => (T.hx + x * T.hrx).toFixed(1) + ' ' + (T.hy + y * T.hry).toFixed(1);
     let defs = '', fundo = '', corpo = '', nGrad = 0;
 
+    function volume(cor) { return vol(cor); }
     function vol(cor) {
         const gid = id + 'g' + (nGrad++);
         defs += '<linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="' + clarear(cor, 0.18) + '"/><stop offset="0.55" stop-color="' + cor + '"/><stop offset="1" stop-color="' + clarear(cor, -0.18) + '"/></linearGradient>';
@@ -112,11 +136,13 @@ function montarSvgBoneco(cfg) {
     const mid = (T.sY + T.hipY) / 2;
 
     // peça de cima e de baixo (com roupa de baixo quando está vazio)
-    const topo = TOPOS[e.tronco] || TOPOS._baixo;
+    let topo = TOPOS[e.tronco] || TOPOS._baixo;
+    if (e.tronco && ti.tronco) topo = Object.assign({}, topo, ti.tronco.cor ? { cor: ti.tronco.cor } : {}, ti.tronco.estampa ? { estampa: ti.tronco.estampa } : {});
     const vestido = topo.tipo === 'vestido';
     let baixo = BAIXOS[e.pernas];
     if (!baixo && !vestido && p.tamanho !== 'bebe') baixo = f ? BAIXOS._baixo_f : BAIXOS._baixo_m;
     if (vestido) baixo = null;
+    if (baixo && e.pernas && ti.pernas) baixo = Object.assign({}, baixo, ti.pernas.cor ? { cor: ti.pernas.cor } : {}, ti.pernas.estampa ? { estampa: ti.pernas.estampa, veludo: false } : {});
 
     // ---------- Sombra no chão ----------
     fundo += '<ellipse cx="' + cx + '" cy="' + (CHAO + 2) + '" rx="' + (T.hipW + 26) + '" ry="7" fill="#000" opacity="0.16"/>';
@@ -149,7 +175,7 @@ function montarSvgBoneco(cfg) {
             legX.forEach(x => {
                 const fim = [x, T.hipY - 6 + (pe - T.hipY) * baixo.ate];
                 corpo += traco([x, T.hipY - 8], fim, w + 4, clarear(cor, -0.35));
-                corpo += traco([x, T.hipY - 8], fim, w, baixo.estampa || baixo.veludo ? fill : cor);
+                corpo += traco([x, T.hipY - 8], fim, w, temEstampa(baixo.estampa) || baixo.veludo ? fill : cor);
                 if (baixo.ate > 0.4 && baixo.ate < 0.9) corpo += traco([x, fim[1] - 3], fim, w, clarear(cor, -0.15));
             });
             corpo += '<path d="M' + (cx - T.hipW) + ' ' + (T.hipY - 18) + ' L' + (cx + T.hipW) + ' ' + (T.hipY - 18) + ' L' + (cx + T.hipW - 3) + ' ' + (T.hipY + 8) + ' L' + (cx - T.hipW + 3) + ' ' + (T.hipY + 8) + ' Z" fill="' + fill + '"' + linha(cor) + '/>';
@@ -162,7 +188,9 @@ function montarSvgBoneco(cfg) {
 
     // ---------- Sapatos ----------
     if (e.pes && SAPATOS[e.pes]) {
-        const cor = SAPATOS[e.pes];
+        const cor = (ti.pes && ti.pes.cor) || SAPATOS[e.pes];
+        const estPe = ti.pes && ti.pes.estampa;
+        const vol = (c) => temEstampa(estPe) ? estampa(c, estPe) : volume(c);
         legX.forEach((x, i) => {
             const s = i ? 1 : -1;
             const w = T.legW;
@@ -172,7 +200,7 @@ function montarSvgBoneco(cfg) {
                 if (e.pes === 'galocha') corpo += '<path d="M' + (x - 4) + ' ' + (pe - 26) + ' Q' + (x - 7) + ' ' + (pe - 20) + ' ' + (x - 4) + ' ' + (pe - 17) + ' Q' + (x - 1) + ' ' + (pe - 20) + ' ' + (x - 4) + ' ' + (pe - 26) + ' Z" fill="#42a5f5"/>';
             } else if (e.pes === 'chinelo' || e.pes === 'sandalia' || e.pes === 'papete') {
                 const sola = e.pes === 'papete' ? 7 : 5;
-                corpo += '<ellipse cx="' + (x + 2 * s) + '" cy="' + (pe + 5) + '" rx="' + (w + 6) + '" ry="' + sola + '" fill="' + (e.pes === 'papete' ? '#33691e' : cor) + '"' + linha(cor) + '/>';
+                corpo += '<ellipse cx="' + (x + 2 * s) + '" cy="' + (pe + 5) + '" rx="' + (w + 6) + '" ry="' + sola + '" fill="' + (e.pes === 'papete' ? '#33691e' : temEstampa(estPe) ? estampa(cor, estPe) : cor) + '"' + linha(cor) + '/>';
                 if (e.pes === 'chinelo') corpo += '<path d="M' + (x - 7) + ' ' + (pe + 3) + ' L' + x + ' ' + (pe - 6) + ' L' + (x + 7) + ' ' + (pe + 3) + '" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>';
                 else {
                     corpo += '<path d="M' + (x - w - 2) + ' ' + (pe - 2) + ' Q' + x + ' ' + (pe - 10) + ' ' + (x + w + 2) + ' ' + (pe - 2) + '" stroke="' + cor + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
@@ -203,7 +231,7 @@ function montarSvgBoneco(cfg) {
 
     // ---------- Roupa de cima ----------
     const cor = topo.cor;
-    const fillTopo = ['casaco', 'jaqueta', 'capa', 'moletom'].includes(topo.tipo) ? vol(cor) : estampa(cor, topo.estampa);
+    const fillTopo = temEstampa(topo.estampa) ? estampa(cor, topo.estampa) : vol(cor);
     if (topo.tipo === 'moletom' || topo.tipo === 'capa') {
         // capuz atrás do pescoço
         corpo += '<path d="M' + (cx - 24) + ' ' + (T.sY + 4) + ' Q' + cx + ' ' + (T.sY - 18) + ' ' + (cx + 24) + ' ' + (T.sY + 4) + ' Z" fill="' + clarear(cor, -0.15) + '"' + linha(cor) + '/>';
@@ -278,7 +306,7 @@ function montarSvgBoneco(cfg) {
         if (topo.manga > 0) {
             const fim = ponto(ombro[i], mao[i], topo.manga);
             const larg = vestido ? T.legW * 2 + 8 : T.legW * 2 + 2;
-            const fm = topo.estampa ? estampa(cor, topo.estampa) : cor;
+            const fm = temEstampa(topo.estampa) ? estampa(cor, topo.estampa) : cor;
             b += traco(ombro[i], fim, larg + 3, clarear(cor, -0.35)) + traco(ombro[i], fim, larg, fm);
             if (topo.manga > 0.9) b += traco(ponto(ombro[i], mao[i], 0.86), fim, larg, clarear(cor, -0.15));
         }
@@ -403,8 +431,11 @@ function montarSvgBoneco(cfg) {
     }
 
     // ---------- Chapéus e enfeites ----------
-    const gorro = (c, faixa) => {
-        let g = '<path d="M' + H(-1.08, -0.22) + ' C' + H(-1.1, -1.55) + ' ' + H(1.1, -1.55) + ' ' + H(1.08, -0.22) + ' Z" fill="' + vol(c) + '"' + linha(c) + '/>';
+    const tc = ti.cabeca || {};
+    const corCab = (id) => tc.cor || CORES_CABECA[id];
+    const fillCab = (c, padrao) => { const x = tc.estampa || padrao; return temEstampa(x) ? estampa(c, x) : vol(c); };
+    const gorro = (c, faixa, pintado) => {
+        let g = '<path d="M' + H(-1.08, -0.22) + ' C' + H(-1.1, -1.55) + ' ' + H(1.1, -1.55) + ' ' + H(1.08, -0.22) + ' Z" fill="' + (pintado ? fillCab(c) : vol(c)) + '"' + linha(c) + '/>';
         for (let k = -2; k <= 2; k++) g += '<path d="M' + H(k * 0.32, -1.18 + Math.abs(k) * 0.06) + ' L' + H(k * 0.36, -0.4) + '" stroke="' + clarear(c, -0.2) + '" stroke-width="2" opacity="0.6"/>';
         g += '<rect x="' + (T.hx - T.hrx * 1.12) + '" y="' + (T.hy - T.hry * 0.48) + '" width="' + (T.hrx * 2.24) + '" height="' + (T.hry * 0.3) + '" rx="' + (T.hry * 0.15) + '" fill="' + faixa + '" stroke="' + clarear(faixa, -0.2) + '" stroke-width="1.5"/>';
         g += '<circle cx="' + T.hx + '" cy="' + (T.hy - T.hry * 1.32) + '" r="' + (T.hrx * 0.22) + '" fill="' + faixa + '" stroke="' + clarear(faixa, -0.2) + '" stroke-width="1.5"/>';
@@ -412,24 +443,24 @@ function montarSvgBoneco(cfg) {
     };
     if (e.acessorios === 'touca' && e.cabeca !== 'gorro') cab += gorro('#66bb6a', '#fff59d');
     switch (e.cabeca) {
-        case 'gorro': cab += gorro('#e53935', '#ffffff'); break;
+        case 'gorro': cab += gorro(corCab('gorro'), '#ffffff', true); break;
         case 'bone': {
-            const c = '#1e88e5';
-            cab += '<path d="M' + H(-1.04, -0.3) + ' C' + H(-1.06, -1.45) + ' ' + H(1.06, -1.45) + ' ' + H(1.04, -0.3) + ' Z" fill="' + vol(c) + '"' + linha(c) + '/>';
+            const c = corCab('bone');
+            cab += '<path d="M' + H(-1.04, -0.3) + ' C' + H(-1.06, -1.45) + ' ' + H(1.06, -1.45) + ' ' + H(1.04, -0.3) + ' Z" fill="' + fillCab(c) + '"' + linha(c) + '/>';
             cab += '<ellipse cx="' + T.hx + '" cy="' + (T.hy - T.hry * 0.32) + '" rx="' + (T.hrx * 1.15) + '" ry="' + (T.hry * 0.17) + '" fill="' + clarear(c, -0.18) + '"' + linha(c) + '/>';
             cab += '<circle cx="' + T.hx + '" cy="' + (T.hy - T.hry * 1.15) + '" r="4" fill="' + clarear(c, -0.3) + '"/>';
             cab += '<path d="M' + H(-0.25, -0.75) + ' L' + H(0, -0.95) + ' L' + H(0.25, -0.75) + '" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>';
             break;
         }
         case 'boina': {
-            const c = '#5c6bc0';
-            cab += '<path d="M' + H(-1.15, -0.62) + ' Q' + H(-1.0, -1.35) + ' ' + H(0.1, -1.32) + ' Q' + H(1.25, -1.25) + ' ' + H(1.12, -0.62) + ' Q' + H(0, -0.45) + ' ' + H(-1.15, -0.62) + ' Z" fill="' + vol(c) + '"' + linha(c) + '/>';
+            const c = corCab('boina');
+            cab += '<path d="M' + H(-1.15, -0.62) + ' Q' + H(-1.0, -1.35) + ' ' + H(0.1, -1.32) + ' Q' + H(1.25, -1.25) + ' ' + H(1.12, -0.62) + ' Q' + H(0, -0.45) + ' ' + H(-1.15, -0.62) + ' Z" fill="' + fillCab(c) + '"' + linha(c) + '/>';
             cab += '<circle cx="' + (T.hx + T.hrx * 0.1) + '" cy="' + (T.hy - T.hry * 1.35) + '" r="4" fill="' + clarear(c, -0.3) + '"/>';
             break;
         }
         case 'cowboy': {
-            const c = '#8d6e63';
-            cab += '<path d="M' + H(-0.62, -0.6) + ' Q' + H(-0.7, -1.6) + ' ' + H(0, -1.45) + ' Q' + H(0.7, -1.6) + ' ' + H(0.62, -0.6) + ' Z" fill="' + vol(c) + '"' + linha(c) + '/>';
+            const c = corCab('cowboy');
+            cab += '<path d="M' + H(-0.62, -0.6) + ' Q' + H(-0.7, -1.6) + ' ' + H(0, -1.45) + ' Q' + H(0.7, -1.6) + ' ' + H(0.62, -0.6) + ' Z" fill="' + fillCab(c) + '"' + linha(c) + '/>';
             cab += '<rect x="' + (T.hx - T.hrx * 0.64) + '" y="' + (T.hy - T.hry * 0.82) + '" width="' + (T.hrx * 1.28) + '" height="7" fill="#5d4037"/>';
             cab += '<path d="M' + H(-1.5, -0.62) + ' Q' + H(-1.45, -0.9) + ' ' + H(-1.2, -0.72) + ' Q' + H(0, -0.45) + ' ' + H(1.2, -0.72) + ' Q' + H(1.45, -0.9) + ' ' + H(1.5, -0.62) + ' Q' + H(0, -0.25) + ' ' + H(-1.5, -0.62) + ' Z" fill="' + clarear(c, -0.1) + '"' + linha(c) + '/>';
             break;
@@ -454,8 +485,8 @@ function montarSvgBoneco(cfg) {
             break;
         }
         case 'laco': {
-            const c = '#ec407a', bx = T.hx + T.hrx * 0.55, by = T.hy - T.hry * 0.92;
-            cab += '<path d="M' + bx + ' ' + by + ' L' + (bx - 20) + ' ' + (by - 13) + ' Q' + (bx - 25) + ' ' + by + ' ' + (bx - 20) + ' ' + (by + 13) + ' Z M' + bx + ' ' + by + ' L' + (bx + 20) + ' ' + (by - 13) + ' Q' + (bx + 25) + ' ' + by + ' ' + (bx + 20) + ' ' + (by + 13) + ' Z" fill="' + estampa(c, 'bolinhas') + '"' + linha(c) + '/>';
+            const c = corCab('laco'), bx = T.hx + T.hrx * 0.55, by = T.hy - T.hry * 0.92;
+            cab += '<path d="M' + bx + ' ' + by + ' L' + (bx - 20) + ' ' + (by - 13) + ' Q' + (bx - 25) + ' ' + by + ' ' + (bx - 20) + ' ' + (by + 13) + ' Z M' + bx + ' ' + by + ' L' + (bx + 20) + ' ' + (by - 13) + ' Q' + (bx + 25) + ' ' + by + ' ' + (bx + 20) + ' ' + (by + 13) + ' Z" fill="' + fillCab(c, 'bolinhas') + '"' + linha(c) + '/>';
             cab += '<circle cx="' + bx + '" cy="' + by + '" r="6" fill="' + c + '"' + linha(c) + '/>';
             break;
         }

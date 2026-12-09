@@ -172,7 +172,7 @@ A estrelinha subiu no balão, bem alto, até as nuvens.
 A flor é bonita
 A florzinha é menor!
 a foca
-A foto foi para o seu guarda-roupa!
+A foto foi para o varal do guarda-roupa!
 a galinha
 A galocha não deixa o pé molhar!
 a girafa
@@ -431,6 +431,7 @@ boina
 bola
 BOLA
 BOLA. bê ó êle á
+bolinhas
 bolo
 BOLO
 bom
@@ -696,8 +697,10 @@ Conta os pontinhos e encaixa onde tem o mesmo número!
 Conta os pontinhos e encaixa!
 coque
 cór
+cor de antes
 coração
 Coração
+corações
 coroa
 Coroa Dourada!
 Corpo
@@ -1007,6 +1010,7 @@ Era uma vez: O aniversário do ursinho!
 Era uma vez: O patinho e a chuva!
 êrre
 es
+Escolha a cor e o desenho!
 Escolha a pele e o cabelo!
 Escolha o que colocar na cabeça!
 Escolha os calçados!
@@ -1518,6 +1522,8 @@ lho
 limão
 limpo
 Limpo. Tente de novo
+lisa
+listras
 livro
 lo
 longe
@@ -1544,6 +1550,7 @@ MAMÃE TAMARA
 MANINHO ELYAH
 mão
 MÃO
+marrom
 Marrom
 MARSHMALLOW
 MARSHMALLOW. ême á êrre êsse agá ême á êle êle ó dáblio
@@ -1562,6 +1569,7 @@ MÊS! 30 dias seguidos!
 mesa
 Meu álbum de figurinhas
 Meu aniversário!
+Meu guarda-roupa
 miau
 Miau! Que gatinha fofa!
 mil
@@ -2683,6 +2691,7 @@ Praia de Mar
 Preciso de banho!
 Preciso de remédio!
 prédio
+preto
 Preto
 PRIMA ESTHER
 Primeira Estrela! Ganhou sua primeira estrela!
@@ -2692,6 +2701,7 @@ Primeiro café!
 Primeiro carinho!
 PRIMO HUMBERTO
 PRIMO ISAIAS
+Pronto
 Pronto! A pausa acabou. Pode voltar a brincar!
 Próximo
 pula
@@ -2986,6 +2996,7 @@ Quem teve a ideia de pedir ajuda?
 Quem tinha medo da chuva?
 Quem trouxe o raminho verde?
 quente
+Quer pintar? Toque no baldinho!
 quinhentos
 quinhentos e cinco
 quinhentos e cinquenta
@@ -3389,6 +3400,7 @@ Sol
 SOL
 SOL. êsse ó êle
 Sono
+Sorria para a foto!
 Sorvete
 Splash splash!
 Sua vez!
