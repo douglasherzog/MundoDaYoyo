@@ -6,10 +6,6 @@
 .jesus-page .game-header .subtitle { display: none; }
 .jesus-game { padding: 8px 10px; }
 
-@media (min-width: 900px) {
-    /* espaço para a unicórnio, que fica fixa no canto de baixo à esquerda */
-    .jesus-page main.jesus-game { margin-left: 80px; }
-}
 
 /* Barra das histórias (as já feitas podem ser escolhidas de novo) */
 .story-progress {
