@@ -337,6 +337,7 @@ Amarelo
 amarelo! Muito bem!
 AMÉM
 Amém!
+Amém. Boa noite, Yoyo! Jesus cuida de você.
 AMIGA DE JESUS
 AMIGA DE JESUS! Você ganhou!
 AMIZADE
@@ -405,6 +406,7 @@ bebê
 Bebê vira criança e depois adulta!
 Bege
 Bem vinda ao fantástico mundo da Yoyo
+Bendito o que vem em nome do Senhor!
 bermuda
 Bíblia
 biscoitos
@@ -693,6 +695,7 @@ cór
 coração
 Coração
 CORAGEM
+Coragem! Sou eu. Não tenham medo!
 CORAGEM! Você ganhou!
 coroa
 COROA DA JORNADA
@@ -720,6 +723,7 @@ De quem era o aniversário?
 De repente, apareceu um arco-íris no céu.
 De repente, apareceu um arco-íris no céu. Como a Yoyo se sente?
 De repente, uma estrelinha caiu do céu, bem no jardim!
+Deixem vir a mim as crianças.
 DENTES
 Dentes 3 vezes!
 Dentes brilhando!
@@ -728,6 +732,7 @@ Dentes limpos!
 DENTES LIMPOS! Você ganhou!
 DENTES! Dentes 3 vezes!
 Desenhe o que você quiser!
+Deus amou tanto o mundo que deu o seu Filho.
 Deus colocou um arco-íris no céu, como uma promessa de amor.
 Deus pediu a Noé: construa um barco bem grande, uma arca!
 devagar
@@ -989,6 +994,7 @@ Ela plantou a sementinha num vaso com terra.
 êle
 Ele mora lá na lagoa,
 Ele mora lá na... qual palavra vem agora?
+Ele não está aqui, ressuscitou!
 elefante
 Elyah
 Em que bichinho Jesus entrou em Jerusalém?
@@ -1004,6 +1010,7 @@ Era uma vez: A sementinha!
 Era uma vez: Noé e a arca!
 Era uma vez: O aniversário do ursinho!
 Era uma vez: O patinho e a chuva!
+Era uma vez...
 êrre
 es
 Escolha a pele e o cabelo!
@@ -1056,6 +1063,7 @@ Está chovendo! Vamos sair sem molhar!
 Está frio! Precisamos de algo quentinho.
 Está frio! Vamos brincar no parque!
 Este é o meu Filho amado!
+Este é o meu Filho amado.
 Estou brilhando!
 Estou cheirosa!
 Estou com fome!
@@ -1079,11 +1087,15 @@ Eu entrei em Jerusalém montado num jumentinho. O povo balançava ramos e gritav
 Eu escolho a Palavra de Deus!
 Eu lembro de você, Jesus!
 eu mandava, eu mandava ladrilhar,
+EU REPETI!
+Eu sou a luz do mundo.
 Eu sou feliz com Jesus!
+Eu sou o pão da vida.
 Exploradora! Jogou 5 jogos diferentes!
 f
 F
 fa
+Façam isto em memória de mim.
 fada
 FADA
 FADA. êfe á dê á
@@ -1106,6 +1118,7 @@ fazendo... qual palavra vem agora?
 feliz
 FELIZ
 FELIZ! Super feliz!
+Felizes os que promovem a paz.
 festa
 Festa de Aniversário
 Fez um trovão bem forte lá fora.
@@ -1209,9 +1222,12 @@ helicóptero
 Hmm, café! Gostoso!
 Hmmm, almoço!
 Hmmm, que bom!
+Hoje a salvação entrou nesta casa.
 Hoje a Yoyo vai brincar no parque!
 Hoje a Yoyo vai brincar no parque! Como a Yoyo se sente?
 Hoje é o aniversário do ursinho Bento!
+Hoje nasceu o Salvador!
+HORA DA HISTÓRIA
 Hora da janta!
 Hora da pausa! Vamos descansar os olhinhos, beber água e espreguiçar.
 Hora de descansar e dormir bem.
@@ -1529,6 +1545,7 @@ Jesus, vem morar no meu coração!
 joaninha
 Joaninha voa no jardim! Toque para subir e pegue as gotinhas coloridas!
 João me batizou no rio Jordão. O céu se abriu, o Espírito Santo desceu como uma pomba, e Deus disse: este é o meu Filho amado!
+JOGAR
 JOGAR DE NOVO
 Jogo Perfeito! Completou um jogo sem errar!
 Jogou 10 jogos diferentes!
@@ -2005,6 +2022,7 @@ Muito bem! Você achou a cabeça
 Muito bem! Você achou a peito
 Muito bem! Você achou a perna
 Muito bem! Você completou a sequência
+Muito bem! Você guardou a Palavra de Deus!
 Muito bem! Você pescou um baiacu!
 Muito bem! Você pescou um caranguejo!
 Muito bem! Você pescou um golfinho!
@@ -2041,6 +2059,7 @@ não lava o pé porque não quer.
 Não lava porque não quer.
 Não pegou nada. Tente de novo!
 Nem só de pão vive a gente! Escolha a Palavra de Deus!
+Nem só de pão vive o homem.
 neve
 ni
 nio
@@ -2475,7 +2494,9 @@ Ordem incorreta. Tente de novo
 orelhas de gato
 Os animais entraram na arca, de dois em dois.
 Os Reis Magos encontraram Jesus!
+OUTRA HISTÓRIA
 Ouvinte de Histórias! Ouviu todas as histórias!
+OUVIR DE NOVO
 Ouviu todas as histórias!
 p
 P
@@ -2715,6 +2736,7 @@ Parabéns! Você vestiu o Papai para ir para a escola!
 Parabéns! Você vestiu o Papai para o dia de chuva!
 Parabéns! Você vestiu o Papai para passear no shopping!
 Parabéns! Você vestiu o Papai para visitar a vovó!
+PARAR
 parede
 Parque no Inverno
 PARTILHA
@@ -3710,6 +3732,7 @@ Vamos arrumar a roupa da escola!
 Vamos brincar!
 Vamos caprichar para a festa!
 Vamos fazer exercício!
+Vamos guardar a Palavra de Deus no coração! Repita comigo:
 Vamos nadar na piscina!
 Vamos orar juntos!
 Vamos ouvir: A dona aranha!
@@ -3745,6 +3768,7 @@ Veio a chuva forte e a derrubou.
 Veio a... qual palavra vem agora?
 velho
 vem
+Venham comigo!
 verde
 Verde
 verde! Muito bem!
