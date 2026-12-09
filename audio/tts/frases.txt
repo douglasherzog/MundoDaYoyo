@@ -747,8 +747,8 @@ dia e noite
 Dia perfeito!
 DIA TOP
 DIA TOP! Dia perfeito!
-DISCIPULO
-DISCIPULO! Você ganhou!
+DISCÍPULO
+DISCÍPULO! Você ganhou!
 Do meu jeito
 doce
 dois
@@ -1105,8 +1105,8 @@ Faz quack
 Fazenda e jardim
 fazendo chocolate para a madrinha.
 fazendo... qual palavra vem agora?
-FE
-FE! Você ganhou!
+FÉ
+FÉ! Você ganhou!
 feliz
 FELIZ
 FELIZ! Super feliz!
@@ -2035,9 +2035,9 @@ Nova medalha: AMOR MAIOR
 Nova medalha: BATIZADO
 Nova medalha: CEIA
 Nova medalha: DENTES LIMPOS!
-Nova medalha: DISCIPULO
+Nova medalha: DISCÍPULO
 Nova medalha: ESCOLINHA!
-Nova medalha: FE
+Nova medalha: FÉ
 Nova medalha: FIM DE SEMANA!
 Nova medalha: HOSANA
 Nova medalha: IRMA CARINHOSA!
@@ -2047,7 +2047,7 @@ Nova medalha: MINHA FAMILIA!
 Nova medalha: NAO ATRASEI!
 Nova medalha: OBEDIENTE
 Nova medalha: OBEDIENTE!
-Nova medalha: RESSURREICAO
+Nova medalha: RESSURREIÇÃO
 nove
 nove mil
 novecentos
@@ -3103,9 +3103,9 @@ Relincha
 relinchar
 relógio
 REMÉDIO
-RESSURREICAO
 Ressurreição
-RESSURREICAO! Você ganhou!
+RESSURREIÇÃO
+RESSURREIÇÃO! Você ganhou!
 reto rápido
 ri
 ris
@@ -3448,7 +3448,6 @@ Toque na flor roxo!
 Toque na flor verde!
 Toque na flor vermelho!
 Toque na pedra para ver o túmulo vazio!
-Toque na tela!
 Toque nas crianças para abraçar o amor de Jesus!
 Toque nas teclas e faça música com os bichos!
 Toque no cego para Jesus fazer o milagre!

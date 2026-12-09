@@ -17,7 +17,7 @@ const FASES = [
         id: 'batismo',
         numero: 2,
         emoji: '💧',
-        titulo: 'JESUS E BATIZADO',
+        titulo: 'JESUS É BATIZADO',
         fala: 'João me batizou no rio! O Espírito Santo desceu como uma pomba! 🕊️',
         instrucao: 'Toque em Jesus para mergulhar no rio!',
         cenario: 'batismo',
@@ -89,7 +89,7 @@ const FASES = [
         id: 'aguas',
         numero: 8,
         emoji: '🌊',
-        titulo: 'JESUS ANDA SOBRE AGUA',
+        titulo: 'JESUS ANDA SOBRE A ÁGUA',
         fala: 'Eu andei sobre o mar para chegar até meus amigos! Não tenham medo! 🌊',
         instrucao: 'Toque no mar para Jesus caminhar sobre as águas!',
         cenario: 'aguas',
@@ -101,7 +101,7 @@ const FASES = [
         id: 'zaqueu',
         numero: 9,
         emoji: '🌳',
-        titulo: 'ZAQUEU SOBE NA ARVORE',
+        titulo: 'ZAQUEU SOBE NA ÁRVORE',
         fala: 'Zaqueu era pequeno e subiu em uma árvore para me ver! Eu disse: vou na sua casa! 🌳',
         instrucao: 'Toque na árvore para abaixar Zaqueu!',
         cenario: 'zaqueu',
@@ -113,7 +113,7 @@ const FASES = [
         id: 'jerusalem',
         numero: 10,
         emoji: '🌿',
-        titulo: 'ENTRADA EM JERUSALEM',
+        titulo: 'ENTRADA EM JERUSALÉM',
         fala: 'As pessoas me receberam com alegria! Elas gritavam: Hosana! O Rei está chegando! 🌿',
         instrucao: 'Toque nos ramos para agitar e dizer Hosana!',
         cenario: 'jerusalem',
@@ -125,7 +125,7 @@ const FASES = [
         id: 'ceia',
         numero: 11,
         emoji: '🍞',
-        titulo: 'A ULTIMA CEIA',
+        titulo: 'A ÚLTIMA CEIA',
         fala: 'Eu partilhei pão e vinho com meus amigos. Eles devem lembrar de mim sempre! 🍞🍷',
         instrucao: 'Toque no pão e no vinho para partilhar com Jesus!',
         cenario: 'ceia',
@@ -163,48 +163,56 @@ const MEDALHAS = [
     { id: 'amigo_jesus', nome: 'AMIGO JESUS', emoji: '✝️' },
     { id: 'batismo', nome: 'BATIZADO', emoji: '💧' },
     { id: 'obediente', nome: 'OBEDIENTE', emoji: '📖' },
-    { id: 'discipulo', nome: 'DISCIPULO', emoji: '🎣' },
+    { id: 'discipulo', nome: 'DISCÍPULO', emoji: '🎣' },
     { id: 'abençoada', nome: 'ABENÇOADA', emoji: '😊' },
     { id: 'milagre', nome: 'MILAGRE', emoji: '✨' },
     { id: 'compaixao', nome: 'AMOR', emoji: '💖' },
-    { id: 'fe', nome: 'FE', emoji: '🌊' },
+    { id: 'fe', nome: 'FÉ', emoji: '🌊' },
     { id: 'amigo', nome: 'AMIGO', emoji: '🌳' },
     { id: 'hosana', nome: 'HOSANA', emoji: '🌿' },
     { id: 'ceia', nome: 'CEIA', emoji: '🍞' },
     { id: 'amor_maior', nome: 'AMOR MAIOR', emoji: '💜' },
-    { id: 'ressurreicao', nome: 'RESSURREICAO', emoji: '🌅' },
+    { id: 'ressurreicao', nome: 'RESSURREIÇÃO', emoji: '🌅' },
 ];
 
 let estado = {
     faseIndex: 0,
-    estrelas: 0,
     medalhas: []
 };
+
+// A acao de cada fase so vale uma vez por visita (evita estrelas infinitas)
+let acaoFeitaNaFase = false;
 
 function carregarEstado() {
     try {
         const salvo = localStorage.getItem('mundodayoyo-jesus');
-        if (salvo) return JSON.parse(salvo);
+        if (salvo) {
+            const dados = JSON.parse(salvo);
+            return {
+                faseIndex: Math.min(Math.max(parseInt(dados.faseIndex, 10) || 0, 0), FASES.length - 1),
+                medalhas: Array.isArray(dados.medalhas) ? dados.medalhas : []
+            };
+        }
     } catch (e) { console.log('Erro ao carregar', e); }
     return estado;
 }
 
 function salvarEstado() {
-    localStorage.setItem('mundodayoyo-jesus', JSON.stringify(estado));
+    try {
+        localStorage.setItem('mundodayoyo-jesus', JSON.stringify(estado));
+    } catch (e) { /* ignora */ }
 }
 
 function atualizarTela() {
     const fase = FASES[estado.faseIndex];
     if (!fase) return;
 
+    acaoFeitaNaFase = false;
     document.getElementById('phase-badge').textContent = 'FASE ' + fase.numero;
-    document.getElementById('stars-count').textContent = estado.estrelas;
-
-    document.getElementById('phase-emoji').textContent = fase.emoji;
     document.getElementById('phase-title').textContent = fase.titulo;
     document.getElementById('phase-instruction').textContent = fase.instrucao;
 
-    document.getElementById('speech-bubble').textContent = fase.fala;
+    mostrarFala(fase.fala);
     falar(fase.fala);
 
     renderizarCenario(fase);
@@ -225,7 +233,7 @@ function renderizarCenario(fase) {
                 <div class="angel">👼</div>
                 <div class="stable">⛺</div>
                 <div class="star-of-bethlehem interactive-element" id="star-bethlehem">⭐</div>
-                <div class="jesus-figure" style="position:absolute; bottom:5%; font-size:3rem;">👶</div>
+                <div class="baby-jesus">👶</div>
             `;
             setTimeout(() => {
                 const star = document.getElementById('star-bethlehem');
@@ -428,7 +436,14 @@ function renderizarCenario(fase) {
     }
 }
 
+function mostrarFala(texto) {
+    document.getElementById('speech-text').textContent = texto;
+}
+
 function executarAcaoFase(fase) {
+    if (acaoFeitaNaFase) return;
+    acaoFeitaNaFase = true;
+    document.querySelectorAll('#scene-content .interactive-element').forEach(el => el.classList.add('done'));
     if (fase.acao === 'clicar-jesus') {
         const dove = document.getElementById('dove');
         if (dove) dove.classList.add('show');
@@ -523,7 +538,7 @@ function executarAcaoFase(fase) {
             const house = document.querySelector('.house');
             if (house) {
                 house.style.transform = 'scale(1.1)';
-                house.style.boxShadow = '0 0 30px rgba(255,215,0,0.6)';
+                house.classList.add('glow');
             }
         }, 1000);
     }
@@ -572,7 +587,7 @@ function executarAcaoFase(fase) {
             heart.style.transform = 'scale(1.5)';
         }
         if (cross) {
-            cross.style.boxShadow = '0 0 50px rgba(255,215,0,0.8)';
+            cross.classList.add('glow');
         }
         const yoyo = document.getElementById('yoyo-prays');
         if (yoyo) {
@@ -594,7 +609,7 @@ function executarAcaoFase(fase) {
             stone.style.opacity = '0.5';
         }
         if (tomb) {
-            tomb.style.boxShadow = 'inset 0 0 40px rgba(255,215,0,0.8)';
+            tomb.classList.add('glow');
         }
         if (jesus) {
             jesus.style.opacity = '1';
@@ -620,6 +635,7 @@ function executarAcaoFase(fase) {
     }
 
     // Mudar botão para próximo
+    document.getElementById('phase-instruction').textContent = 'Muito bem! Toque em PRÓXIMO ▶️';
     atualizarBotoes(fase, true);
 }
 
@@ -630,7 +646,7 @@ function atualizarBotoes(fase, acaoFeita = false) {
     if (fase.acao === 'escolha' && !acaoFeita) {
         const btn = document.createElement('button');
         btn.className = 'big-action-btn choice-btn yes';
-        btn.innerHTML = '<span class="btn-emoji">📖</span><span class="btn-text">BIBLIA</span>';
+        btn.innerHTML = '<span class="btn-emoji">📖</span><span class="btn-text">BÍBLIA</span>';
         btn.addEventListener('click', () => {
             falar('Bíblia');
             executarAcaoFase(fase);
@@ -642,7 +658,7 @@ function atualizarBotoes(fase, acaoFeita = false) {
         btnNo.innerHTML = '<span class="btn-emoji">🍞</span><span class="btn-text">COMIDA</span>';
         btnNo.addEventListener('click', () => {
             falar('Comida');
-            document.getElementById('speech-bubble').textContent = 'Yoyo, Jesus escolheu obedecer a Deus, não a comida! Tente de novo! 📖';
+            mostrarFala('Yoyo, Jesus escolheu obedecer a Deus, não a comida! Tente de novo! 📖');
             falar('Tente de novo! Escolha a Bíblia!');
         });
         container.appendChild(btnNo);
@@ -661,10 +677,8 @@ function atualizarBotoes(fase, acaoFeita = false) {
     if (acaoFeita) {
         btn.addEventListener('click', avancarFase);
     } else {
-        btn.addEventListener('click', () => {
-            falar('Toque na tela!');
-            document.getElementById('phase-instruction').textContent = 'Toque no elemento brilhante!';
-        });
+        // O botao tambem faz a acao (para quem nao acertou o toque na figura)
+        btn.addEventListener('click', () => executarAcaoFase(fase));
     }
     container.appendChild(btn);
 }
@@ -679,22 +693,34 @@ function avancarFase() {
         const msg = 'Parabéns, Yoyo! Você completou a jornada de Jesus! Ele nasceu, ensinou, amou, morreu por nós e ressuscitou. Jesus vive e é seu amigo para sempre! ✨🌅';
         falar(msg);
         if (window.YoyoFigurinhas) YoyoFigurinhas.ganhar();
-        document.getElementById('speech-bubble').textContent = msg;
-        document.getElementById('phase-buttons').innerHTML = `
-            <button class="big-action-btn" onclick="location.reload()">
+        if (typeof adicionarEstrelas === 'function') adicionarEstrelas(3);
+        if (window.YoyoMascot) YoyoMascot.celebrate();
+        mostrarFala(msg);
+        document.getElementById('phase-instruction').textContent = '';
+        const container = document.getElementById('phase-buttons');
+        container.innerHTML = `
+            <button class="big-action-btn" id="btn-replay">
                 <span class="btn-emoji">🔄</span>
                 <span class="btn-text">JOGAR DE NOVO</span>
             </button>
         `;
+        document.getElementById('btn-replay').addEventListener('click', recomecarJornada);
         for (let i = 0; i < 15; i++) {
             setTimeout(() => criarRaioDeLuz(), i * 150);
         }
     }
 }
 
-function ganharEstrela() {
-    estado.estrelas++;
+function recomecarJornada() {
+    // Volta ao Natal; as medalhas continuam guardadas
+    estado.faseIndex = 0;
     salvarEstado();
+    atualizarTela();
+}
+
+function ganharEstrela() {
+    // Estrelas vao para o total do Mundo da Yoyo (o mesmo contador dos outros jogos)
+    if (typeof adicionarEstrelas === 'function') adicionarEstrelas(1);
 }
 
 function desbloquearMedalha(id) {
