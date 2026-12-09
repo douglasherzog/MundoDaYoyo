@@ -1,5 +1,5 @@
 {
- "versao": "cde4e65bd58e",
+ "versao": "c53eea39ead1",
  "arquivos": [
   "./",
   "./achievements.js",
@@ -106,6 +106,7 @@
   "./unicornio.js",
   "./vestir-boneco.js",
   "./vestir-cenas.js",
+  "./vestir-efeitos.js",
   "./vestir-icons.js",
   "./vestir.html",
   "./vestir.js",
