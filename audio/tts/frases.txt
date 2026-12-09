@@ -277,6 +277,7 @@ A semente vira árvore e dá frutos!
 a tartaruga
 a tesoura
 A touca esquenta as orelhas!
+A ÚLTIMA CEIA
 a vaca
 A vovó chegou para visitar a Yoyo.
 A vovó chegou para visitar a Yoyo. Como a Yoyo se sente?
@@ -291,7 +292,9 @@ abacaxi
 abelha
 ABENÇOADA
 ABENÇOADA! Você ganhou!
+ABRAÇO
 Abraço quentinho!
+ABRAÇO! Você ganhou!
 Abriram a porta e gritaram: surpresa!
 Abriram a porta e gritaram: surpresa! Como a Yoyo se sente?
 Academia com a Mamãe
@@ -316,11 +319,11 @@ Agora responda as perguntas!
 Agora vamos vestir o corpo!
 água
 Água
-Águas
 Ahhh Estou com sono, Yoyo... Hora de dormir!
 Ahhh Que soninho...
 Ainda não é hora!
 Ainda não tem fotos. Vista um boneco e a foto aparece aqui!
+AJUDA
 Álbum Completo! Completou o álbum inteiro!
 Alegria
 Alguém derrubou a torre de blocos que a Yoyo fez.
@@ -332,16 +335,15 @@ Amanhece, faz sol e depois anoitece!
 amarelo
 Amarelo
 amarelo! Muito bem!
-AMIGO
-AMIGO JESUS
-AMIGO JESUS! Você ganhou!
-AMIGO! Você ganhou!
+AMÉM
+Amém!
+AMIGA DE JESUS
+AMIGA DE JESUS! Você ganhou!
+AMIZADE
+AMIZADE! Você ganhou!
 amor
-Amor
-AMOR
 AMOR MAIOR
 AMOR MAIOR! Você ganhou!
-AMOR! Você ganhou!
 animais
 Animais
 Aniversário!
@@ -371,7 +373,6 @@ ARRUMAR MOCHILA
 árvore crescendo
 As flores enfeitam o cabelo!
 As luvas esquentam as mãos!
-As pessoas me receberam com alegria! Elas gritavam: Hosana! O Rei está chegando!
 ASAS
 Asas Mágicas!
 ASAS! Ganhou asas!
@@ -399,9 +400,6 @@ Banho quentinho!
 BANHO! Primeiro banho!
 Basquete da Yoyo! Puxe a bola para tras e solte para acertar a cesta!
 batata
-Batismo
-BATIZADO
-BATIZADO! Você ganhou!
 bê
 bebê
 Bebê vira criança e depois adulta!
@@ -452,7 +450,6 @@ Branco
 brava
 bri
 brilha
-Brilha brilha estrelinha!
 brilhante
 brilho
 Brilho
@@ -520,9 +517,6 @@ casaco
 Cascos Dourados!
 cavalo
 cê
-Ceia
-CEIA
-CEIA! Você ganhou!
 cem
 cenoura
 Centenária! Juntou 100 estrelas!
@@ -642,6 +636,7 @@ chuva
 cinco
 cinco mil
 Cinco Seguidos! Acertou 5 sem errar!
+Cinco!
 cinquenta
 cinquenta e cinco
 cinquenta e dois
@@ -671,7 +666,6 @@ Com coroa, parece da realeza!
 com medo
 com pedrinhas, com pedrinhas de brilhante,
 com pedrinhas, com pedrinhas de... qual palavra vem agora?
-Com poucos pães e peixes, eu alimentei muitas pessoas!
 com sono
 com... qual palavra vem agora?
 come
@@ -698,7 +692,11 @@ coque
 cór
 coração
 Coração
+CORAGEM
+CORAGEM! Você ganhou!
 coroa
+COROA DA JORNADA
+COROA DA JORNADA! Você ganhou!
 Coroa Dourada!
 Corpo
 corre
@@ -709,7 +707,6 @@ Crina Arco-íris!
 Crina Rosa!
 crocs
 Cuidado com a abelha!
-Cura
 Curou a doença!
 d
 D
@@ -731,7 +728,6 @@ Dentes limpos!
 DENTES LIMPOS! Você ganhou!
 DENTES! Dentes 3 vezes!
 Desenhe o que você quiser!
-Deserto
 Deus colocou um arco-íris no céu, como uma promessa de amor.
 Deus pediu a Noé: construa um barco bem grande, uma arca!
 devagar
@@ -747,12 +743,13 @@ dia e noite
 Dia perfeito!
 DIA TOP
 DIA TOP! Dia perfeito!
-DISCÍPULO
-DISCÍPULO! Você ganhou!
+DISCÍPULA
+DISCÍPULA! Você ganhou!
 Do meu jeito
 doce
 dois
 dois mil
+Dois!
 Domingo
 Domingo é dia de ir à igreja!
 Dominó Clássico
@@ -994,11 +991,13 @@ Ele mora lá na lagoa,
 Ele mora lá na... qual palavra vem agora?
 elefante
 Elyah
+Em que bichinho Jesus entrou em Jerusalém?
 ême
 Encaixa a peça com a mesma fruta!
 Encaixa a peça com o mesmo animal!
 Encaixa a peça que está brilhando!
 êne
+ENTRADA EM JERUSALÉM
 Era uma noite bonita. A Yoyo olhava o céu pela janela.
 Era uma vez: A estrelinha perdida!
 Era uma vez: A sementinha!
@@ -1015,7 +1014,6 @@ Escolha um desenho para colorir, ou desenhe o que quiser!
 Escolha uma cantiga!
 Escolha uma história!
 Escolha:
-Escolha: comida ou Bíblia?
 ESCOLINHA
 ESCOLINHA! Você ganhou!
 Escova os dentes, Yoyo! Ficam branquinhos!
@@ -1050,12 +1048,14 @@ Escreve a palavra: peixe
 Escreve a palavra: sapo
 Escreve a palavra: sol
 Escute os bichinhos e toque na mesma ordem!
+Essa história ainda vai chegar!
 Essa peça não encaixa. Tenta a que está brilhando!
 Essas figuras são iguais ou diferentes?
 êsse
 Está chovendo! Vamos sair sem molhar!
 Está frio! Precisamos de algo quentinho.
 Está frio! Vamos brincar no parque!
+Este é o meu Filho amado!
 Estou brilhando!
 Estou cheirosa!
 Estou com fome!
@@ -1072,15 +1072,13 @@ estrela grande
 ESTRELA. é êsse tê êrre é êle á
 estrelas
 Estrelinha
-Eu andei sobre o mar para chegar até meus amigos! Não tenham medo!
 Eu chamei meus amigos pescadores: Pedro, André, Tiago e João! Venham comigo!
-Eu curei um cego com amor! Jesus cuida de todos!
-Eu ensinei no monte: felizes são os que amam a Deus e aos outros!
-Eu escolho Deus!
+Eu disse: deixem as crianças virem até mim! Eu amo muito as crianças, e amo você, Yoyo!
+Eu ensinei o povo no monte: felizes são os que têm um coração bondoso e espalham a paz!
+Eu entrei em Jerusalém montado num jumentinho. O povo balançava ramos e gritava: Hosana! Bendito o Rei!
+Eu escolho a Palavra de Deus!
 Eu lembro de você, Jesus!
 eu mandava, eu mandava ladrilhar,
-Eu partilhei pão e vinho com meus amigos. Eles devem lembrar de mim sempre!
-Eu sofri muito, mas foi porque amo muito você, Yoyo. O amor de Jesus é maior que tudo!
 Eu sou feliz com Jesus!
 Exploradora! Jogou 5 jogos diferentes!
 f
@@ -1105,8 +1103,6 @@ Faz quack
 Fazenda e jardim
 fazendo chocolate para a madrinha.
 fazendo... qual palavra vem agora?
-FÉ
-FÉ! Você ganhou!
 feliz
 FELIZ
 FELIZ! Super feliz!
@@ -1164,6 +1160,8 @@ Figurinha nova: o sorvete!
 Figurinha nova: o tigre!
 Figurinha nova: o tubarão!
 Figurinha nova: o unicórnio!
+FILHA AMADA
+FILHA AMADA! Você ganhou!
 Fim de jogo! Tente de novo!
 FIM DE SEMANA
 FIM DE SEMANA! Você ganhou!
@@ -1197,7 +1195,6 @@ gato
 GATO
 GATO. gê á tê ó
 gê
-Glória a Deus!
 glub glub
 gorro
 Gostoso!
@@ -1227,6 +1224,7 @@ Hora do café da manhã! Comida boa!
 Hora do café!
 HOSANA
 Hosana! Hosana!
+Hosana! Jesus é o meu Rei!
 HOSANA! Você ganhou!
 i
 I
@@ -1238,8 +1236,15 @@ Imparável!! Acertou 10 sem errar!
 Ir para a Escola
 IRMA CARINHOSA
 IRMA CARINHOSA! Você ganhou!
+Isso! A bala!
 Isso! A coruja!
+Isso! A estrela!
 Isso! A estrelinha!
+Isso! A lua!
+Isso! A nuvem!
+Isso! A Palavra de Deus!
+Isso! A pizza!
+Isso! A pomba!
 Isso! A pombinha!
 Isso! A sementinha!
 Isso! abacate rima com chocolate
@@ -1252,6 +1257,7 @@ Isso! amarelo rima com chinelo
 Isso! amarelo rima com martelo
 Isso! anzol rima com caracol
 Isso! anzol rima com sol
+Isso! As crianças!
 Isso! avião começa com A
 Isso! avião rima com balão
 Isso! avião rima com leão
@@ -1284,11 +1290,15 @@ Isso! chocolate rima com abacate
 Isso! chocolate rima com tomate
 Isso! chuva rima com luva
 Isso! chuva rima com uva
+Isso! Cinco!
 Isso! coelho rima com espelho
 Isso! coelho rima com joelho
 Isso! dado começa com D
 Isso! De balão!
+Isso! Dirigir!
 Isso! Do ursinho!
+Isso! Dois!
+Isso! Dormir!
 Isso! É a baleia!
 Isso! É a banana!
 Isso! É a bicicleta!
@@ -1383,11 +1393,27 @@ Isso! martelo rima com chinelo
 Isso! menino rima com pepino
 Isso! menino rima com sino
 Isso! Morango!
+Isso! Na árvore!
+Isso! Na escola!
+Isso! Na girafa!
+Isso! Na praia!
+Isso! Não!
+Isso! Nas nuvens!
+Isso! No cavalo!
+Isso! No elefante!
+Isso! No jumentinho!
+Isso! No monte!
+Isso! No telhado!
 Isso! Noé!
 Isso! O arco-íris!
 Isso! O girassol!
+Isso! O leão!
+Isso! O pão!
 Isso! O patinho!
+Isso! O peixe!
+Isso! O robô!
 Isso! O sapo!
+Isso! O sorvete!
 Isso! orelha rima com abelha
 Isso! orelha rima com ovelha
 Isso! ovelha rima com abelha
@@ -1410,8 +1436,13 @@ Isso! pato rima com sapato
 Isso! peixe começa com P
 Isso! pepino rima com menino
 Isso! pepino rima com sino
+Isso! Pescar!
+Isso! Pintar!
 Isso! pipoca rima com boca
 Isso! pipoca rima com foca
+Isso! Por amor!
+Isso! Por dinheiro!
+Isso! Por raiva!
 Isso! prato rima com gato
 Isso! prato rima com pato
 Isso! prato rima com rato
@@ -1427,8 +1458,10 @@ Isso! sapato rima com gato
 Isso! sapato rima com pato
 Isso! sapato rima com prato
 Isso! sapato rima com rato
+Isso! Sim, Jesus vive!!
 Isso! sino rima com menino
 Isso! sino rima com pepino
+Isso! Sobre a água!
 Isso! sol começa com S
 Isso! sol rima com anzol
 Isso! sol rima com caracol
@@ -1437,16 +1470,19 @@ Isso! sorvete rima com patinete
 Isso! tambor rima com flor
 Isso! tambor rima com trator
 Isso! tesoura rima com cenoura
+Isso! Tomar sorvete!
 Isso! tomate rima com abacate
 Isso! tomate rima com chocolate
 Isso! trator rima com flor
 Isso! trator rima com tambor
+Isso! Um!
 Isso! uva rima com chuva
 Isso! uva rima com luva
 Isso! vaca começa com V
 Isso! vela rima com estrela
 Isso! vela rima com janela
 Isso! vela rima com panela
+Isso! Ver!
 Isso! violão rima com avião
 Isso! violão rima com balão
 Isso! violão rima com leão
@@ -1464,14 +1500,36 @@ JANTA
 Janta gostosa!
 jaqueta
 jardim
-Jerusalém
+Jesus acalmou o mar!
+JESUS AMA AS CRIANÇAS
+JESUS ANDA SOBRE A ÁGUA
+JESUS CURA
+JESUS É BATIZADO
+JESUS ENSINA NO MONTE
+Jesus está vivo?
+Jesus me abraça!
 Jesus me ama!
-Jesus tem poder!
+JESUS MULTIPLICA
+JESUS NASCE
+JESUS NO DESERTO
+JESUS NOS AMA
+JESUS RESSUSCITOU
 Jesus vem na minha casa!
+JESUS VIVE
 Jesus vive! Aleluia!
+Jesus vive! Obrigada porque você é meu amigo para sempre!
+JESUS VIVE! Você ganhou!
+Jesus, cuida de quem está doentinho!
+Jesus, eu quero lembrar sempre de você!
+Jesus, eu quero seguir você!
+Jesus, me ajuda a escolher sempre o que é certo!
+Jesus, me dá um coração bondoso!
+Jesus, quando eu tiver medo, você está comigo!
+Jesus, vem morar no meu coração!
 joaninha
 Joaninha voa no jardim! Toque para subir e pegue as gotinhas coloridas!
-João me batizou no rio! O Espírito Santo desceu como uma pomba!
+João me batizou no rio Jordão. O céu se abriu, o Espírito Santo desceu como uma pomba, e Deus disse: este é o meu Filho amado!
+JOGAR DE NOVO
 Jogo Perfeito! Completou um jogo sem errar!
 Jogou 10 jogos diferentes!
 Jogou 14 dias seguidos!
@@ -1513,6 +1571,8 @@ LAVANDERIA! Você ganhou!
 lê
 leão
 legging
+LEMBRANÇA
+LEMBRANÇA! Você ganhou!
 Leve a joaninha até a flor! Arraste pelo caminho verde!
 lho
 limão
@@ -1562,6 +1622,7 @@ MÊS! 30 dias seguidos!
 mesa
 Meu álbum de figurinhas
 Meu aniversário!
+Meus amigos estavam no barco, com medo da tempestade. Eu fui andando sobre a água e disse: coragem, sou eu, não tenham medo!
 miau
 Miau! Que gatinha fofa!
 mil
@@ -1576,7 +1637,6 @@ Minhas conquistas
 mochila
 Mochila arrumada! Yoyo é obediente!
 moletom
-Monte
 Monte a frase: A bola é azul
 Monte a frase: A casa é grande
 Monte a frase: A flor é bonita
@@ -1966,7 +2026,9 @@ muuu
 n
 N
 Na casa da vovó, algo bonito e confortável.
+Na ceia, eu reparti o pão e o cálice com meus amigos e disse: façam isso para lembrar de mim!
 Na chuva, precisamos de algo que não deixe molhar.
+Na cruz, eu dei a minha vida por amor a você, Yoyo, e a todas as pessoas. O meu amor é maior que tudo!
 Na festa, vamos caprichar no visual!
 Na mochila vão os cadernos!
 Na piscina, algo leve e fresquinho.
@@ -1978,14 +2040,14 @@ Não desista, tente de novo!
 não lava o pé porque não quer.
 Não lava porque não quer.
 Não pegou nada. Tente de novo!
-Nascimento
+Nem só de pão vive a gente! Escolha a Palavra de Deus!
 neve
 ni
 nio
 Nível 10!
 Nível 3!
-No deserto, o mal me ofereceu comida, mas eu escolhi obedecer a Deus!
-No terceiro dia, eu voltei! A morte não venceu! Jesus vive para sempre!
+No deserto, eu fiquei com muita fome. Mas eu escolhi obedecer a Deus, porque a Palavra de Deus alimenta o coração!
+No terceiro dia, a pedra foi tirada e o túmulo ficou vazio! O anjo disse: ele não está aqui, ressuscitou! Jesus vive para sempre!
 Noé era um homem bom, que amava a Deus.
 noite
 Nova conquista: 100 !
@@ -2028,26 +2090,28 @@ Nova conquista: Semana Perfeita!
 Nova conquista: SEMANA!
 Nova conquista: Três Seguidos!
 Nova medalha: ABENÇOADA
-Nova medalha: AMIGO
-Nova medalha: AMIGO JESUS
-Nova medalha: AMOR
+Nova medalha: ABRAÇO
+Nova medalha: AMIGA DE JESUS
+Nova medalha: AMIZADE
 Nova medalha: AMOR MAIOR
-Nova medalha: BATIZADO
-Nova medalha: CEIA
+Nova medalha: CORAGEM
+Nova medalha: COROA DA JORNADA
 Nova medalha: DENTES LIMPOS!
-Nova medalha: DISCÍPULO
+Nova medalha: DISCÍPULA
 Nova medalha: ESCOLINHA!
-Nova medalha: FÉ
+Nova medalha: FILHA AMADA
 Nova medalha: FIM DE SEMANA!
 Nova medalha: HOSANA
 Nova medalha: IRMA CARINHOSA!
+Nova medalha: JESUS VIVE
 Nova medalha: LAVANDERIA!
+Nova medalha: LEMBRANÇA
 Nova medalha: MILAGRE
 Nova medalha: MINHA FAMILIA!
 Nova medalha: NAO ATRASEI!
 Nova medalha: OBEDIENTE
 Nova medalha: OBEDIENTE!
-Nova medalha: RESSURREIÇÃO
+Nova medalha: PARTILHA
 nove
 nove mil
 novecentos
@@ -2238,10 +2302,15 @@ o porquinho
 O prédio é bem maior que a casa!
 O que a plantinha precisa para crescer?
 O que a Yoyo plantou?
+O que alimenta o nosso coração?
 O que apareceu no céu no final?
 O que caiu do céu?
 O que Deus colocou no céu?
+O que guiou os Reis Magos até Jesus?
+O que Jesus escolheu? O pão ou a Palavra de Deus?
+O que Jesus repartiu com os amigos?
 O que o elefante trouxe?
+O que o homem conseguiu fazer depois do milagre?
 O relógio mostra as horas!
 O remédio ajudou!
 O salto é chique!
@@ -2268,6 +2337,11 @@ Oba! Brincar!
 Oba! Te amo!
 OBEDIENTE
 OBEDIENTE! Você ganhou!
+Obrigada, Jesus, pela comida de cada dia!
+Obrigada, Jesus, pelo seu amor tão grande!
+Obrigada, Jesus, por ter vindo ao mundo!
+Obrigada, Jesus, porque você me ama e me abraça!
+Obrigada, Papai do Céu, porque eu também sou sua filha amada!
 Obrigada, Yoyo!
 Obrigado, Jesus!
 óculos de sol
@@ -2391,18 +2465,21 @@ Olha! Estou maior!
 olho
 olho de vidro e nariz de pica-pau.
 Onde está a joaninha? Escute e toque no lugar certo!
+Onde Jesus andou?
+Onde Jesus ensinou o povo?
+Onde o Zaqueu subiu?
 ondulada
 ônibus
 onze
 Ordem incorreta. Tente de novo
 orelhas de gato
 Os animais entraram na arca, de dois em dois.
+Os Reis Magos encontraram Jesus!
 Ouvinte de Histórias! Ouviu todas as histórias!
 Ouviu todas as histórias!
 p
 P
 pa
-Pães
 Página Água
 Página em branco
 Página Fazenda e jardim
@@ -2454,6 +2531,7 @@ Para passear, algo bonito e confortável.
 PARABÉNS
 Parabéns pra mim!
 Parabéns, você completou todas as fases!
+Parabéns, Yoyo! Você completou a jornada de Jesus! Ele nasceu, ensinou, amou, deu a vida por nós e ressuscitou. Jesus vive e é seu amigo para sempre!
 Parabéns! A frase é: A bola é azul
 Parabéns! A frase é: A casa é grande
 Parabéns! A frase é: A flor é bonita
@@ -2639,6 +2717,8 @@ Parabéns! Você vestiu o Papai para passear no shopping!
 Parabéns! Você vestiu o Papai para visitar a vovó!
 parede
 Parque no Inverno
+PARTILHA
+PARTILHA! Você ganhou!
 passarinho
 pássaro
 Passe o dedo para apagar.
@@ -2670,12 +2750,13 @@ perna
 Pernas
 perto
 Pés
-Pescadores
+PESCADORES DE GENTE
 Pinte as bolinhas da joaninha! Escolha uma cor e toque!
 Pinte um pouquinho antes!
 Piscina no Clube
 piu piu
 Pontinhos
+Por que Jesus deu a vida por nós?
 Poti, poti, perna de pau,
 Poti, poti, perna de... qual palavra vem agora?
 praia
@@ -2729,6 +2810,7 @@ Qual é o oposto de novo?
 Qual é o oposto de quente?
 Qual é o oposto de rápido?
 Qual era o sabor do bolo?
+Qual era o trabalho dos amigos de Jesus?
 Qual não encaixa com os outros?
 Qual palavra começa esse verso?
 Qual palavra rima com abacate?
@@ -2798,6 +2880,7 @@ Quantos flores você vê?
 Quantos gatinhos você vê?
 Quantos maçãs você vê?
 Quantos objetos você vê?
+Quantos peixinhos o menino tinha?
 Quantos ursos você vê?
 quarenta
 quarenta e cinco
@@ -2815,6 +2898,7 @@ Quase! Escute de novo.
 quatorze
 quatro
 quatro mil
+Quatro!
 quatrocentos
 quatrocentos e cinco
 quatrocentos e cinquenta
@@ -2916,6 +3000,7 @@ quatrocentos e vinte e sete
 quatrocentos e vinte e três
 quatrocentos e vinte e um
 quê
+Que bichinho desceu do céu quando Jesus foi batizado?
 Que bom! Sorrir é muito gostoso.
 Que carinho bom!
 Que chapéu bonito!
@@ -2982,6 +3067,7 @@ Que soninho!
 Que sorriso bonito!
 Quem ajudou o patinho?
 Quem construiu a arca?
+Quem Jesus chamou para perto dele?
 Quem teve a ideia de pedir ajuda?
 Quem tinha medo da chuva?
 Quem trouxe o raminho verde?
@@ -3103,9 +3189,6 @@ Relincha
 relinchar
 relógio
 REMÉDIO
-Ressurreição
-RESSURREIÇÃO
-RESSURREIÇÃO! Você ganhou!
 reto rápido
 ri
 ris
@@ -3409,7 +3492,7 @@ tênis branco
 tênis fechado
 Tentativas acabadas. Vamos tentar esta fase de novo.
 Tente de novo
-Tente de novo! Escolha a Bíblia!
+Tente de novo!
 Tente os que estão piscando!
 Tente outra
 Tente outra cor
@@ -3437,9 +3520,8 @@ Todo dia, a Yoyo dava água, e o sol dava calor.
 Todos cantaram parabéns e bateram palmas.
 tomate
 Toque dentro do desenho para pintar.
-Toque em Jesus para mergulhar no rio!
-Toque na árvore para abaixar Zaqueu!
-Toque na estrela para guiar os Reis Magos!
+Toque em Jesus 3 vezes para ele chegar até o barco!
+Toque na estrela 3 vezes para guiar os Reis Magos!
 Toque na flor amarelo!
 Toque na flor azul!
 Toque na flor laranja!
@@ -3447,28 +3529,31 @@ Toque na flor rosa!
 Toque na flor roxo!
 Toque na flor verde!
 Toque na flor vermelho!
-Toque na pedra para ver o túmulo vazio!
-Toque nas crianças para abraçar o amor de Jesus!
+Toque na nuvem 3 vezes para o céu se abrir!
+Toque na pedra 3 vezes para ver o túmulo vazio!
+Toque nas 4 crianças para elas ganharem um abraço de Jesus!
+Toque nas 4 pessoas para elas balançarem os ramos!
+Toque nas 4 pessoas para encher o coração delas de alegria!
 Toque nas teclas e faça música com os bichos!
-Toque no cego para Jesus fazer o milagre!
-Toque no coração para sentir o amor de Jesus!
-Toque no mar para Jesus caminhar sobre as águas!
-Toque no pão e no vinho para partilhar com Jesus!
+Toque no cesto 5 vezes para multiplicar a comida!
+Toque no homem 3 vezes para Jesus fazer o milagre!
+Toque no pão e no cálice para repartir com Jesus!
 Toque no rosto bravo.
 Toque no rosto com medo.
 Toque no rosto com sono.
 Toque no rosto feliz.
 Toque no rosto surpreso.
 Toque no rosto triste.
-Toque nos pães e peixes para multiplicar a comida!
-Toque nos pescadores para eles seguirem Jesus!
-Toque nos ramos para agitar e dizer Hosana!
+Toque no Zaqueu 3 vezes para ele descer da árvore!
+Toque nos 3 corações para sentir o amor de Jesus!
+Toque nos 4 pescadores para eles seguirem Jesus!
 touca
 trança
 tre
 três
 três mil
 Três Seguidos! Acertou 3 sem errar!
+Três!
 treze
 trezentos
 trezentos e cinco
@@ -3598,10 +3683,13 @@ Um dia jogando! Volte amanhã para continuar!
 Um dia, começou a chover. O Pipo ficou com medo e se escondeu.
 Um dia, nasceu um girassol amarelo, grande e bonito!
 um golfinho
+Um homem não conseguia enxergar. Eu tive compaixão dele, toquei nos seus olhos, e ele passou a ver!
+Um menino me deu cinco pães e dois peixinhos. Eu agradeci a Deus, e deu comida para todo mundo! Ainda sobraram doze cestos!
 um peixe colorido
 um peixinho
 um polvo
 um tubarão
+Um!
 uma concha
 uma foca
 uma lagosta
@@ -3623,6 +3711,7 @@ Vamos brincar!
 Vamos caprichar para a festa!
 Vamos fazer exercício!
 Vamos nadar na piscina!
+Vamos orar juntos!
 Vamos ouvir: A dona aranha!
 Vamos ouvir: Borboletinha!
 Vamos ouvir: Cai, cai, balão!
@@ -3694,14 +3783,14 @@ Yoyo
 YOYO
 Yoyo, a escolinha começa às 13h. Depois das 13:30 não pode entrar! Vamos nos arrumar? ⏰
 Yoyo, brinca com o Maninho Elyah! Ele te ama!
-Yoyo, eu nasci em Belém! Uma estrela brilhante me mostrou para os Reis Magos!
+Yoyo, eu nasci em Belém, numa manjedoura! Uma estrela brilhante guiou os Reis Magos até mim!
 Yoyo, vamos fazer xixi no banheiro!
 Yoyo, você brincou demais! Agora a gente precisa correr!
 YOYO. ípsilon ó ípsilon ó
 z
 Z
-Zaqueu
-Zaqueu era pequeno e subiu em uma árvore para me ver! Eu disse: vou na sua casa!
+Zaqueu era baixinho e subiu numa árvore para me ver! Eu disse: Zaqueu, desça depressa, hoje eu vou na sua casa!
+ZAQUEU SOBE NA ÁRVORE
 zê
 zero
 ziguezague
