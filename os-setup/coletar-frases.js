@@ -107,17 +107,7 @@ const RECEITAS = {
         return [...cores, ...cores.map(c => 'Toque na flor ' + c + '!'), ...cores.map(c => c + '! Muito bem!'),
             ...preps.map(p => 'A joaninha está ' + p + '.'), ...preps.map(p => 'Achou! A joaninha estava ' + p + '.')];
     },
-    'vestir.html': () => {
-        const opcoes = [...CABECA_OPCOES, ...TRONCO_OPCOES, ...PERNAS_OPCOES, ...PES_OPCOES, ...ACESSORIOS_OPCOES];
-        const l = ['Que linda menina! Escolha a ocasião!', 'Que legal menino! Escolha a ocasião!'];
-        OCASIOES.forEach(o => l.push(o.descricao, 'Parabéns! Você vestiu a boneca para ' + o.nome + '!'));
-        ETAPAS.forEach(e => l.push(e.hint));
-        opcoes.forEach(op => {
-            l.push('Muito bem! ' + op.nome + '!');
-            OCASIOES.forEach(o => l.push('Hmm, ' + op.nome + ' não é o melhor para ' + o.nome + '. Tente os que estão piscando!'));
-        });
-        return l;
-    },
+    'vestir.html': () => vestirFrases(),
     'semana.html': () => {
         const l = ROTINA_SEGUNDA.flatMap(f => [f.fala, f.hora, ...(f.escolhas || []).map(e => e.texto)]);
         Object.values(PERSONAGENS).forEach(p => l.push(p.nome));

@@ -20,6 +20,10 @@
         </header>
 
         <main class="game">
+            <section class="favoritos" id="favoritos" hidden>
+                <button type="button" class="favoritos-titulo" id="favoritos-titulo">⭐ Favoritos da Yoyo</button>
+                <div class="favoritos-lista" id="favoritos-lista"></div>
+            </section>
             <div class="mundos-grid" id="mundos">
                 <button type="button" class="mundo-card" data-mundo="letras" data-speak="Mundo das Letras" style="--cor1:#FF6B9D;--cor2:#FF9A8B">
                     <span class="mundo-icone">🔤</span>
@@ -230,7 +234,7 @@
                     <a href="vestir.html" class="menu-card dress-card">
                         <span class="menu-icon">👕</span>
                         <h2>Vestir Boneco</h2>
-                        <p>Escolha seu boneco e vista com roupas, chapéus e sapatos!</p>
+                        <p>Vista a Yoyo, o Papai, a Mamãe e o Elyah, e faça um desfile!</p>
                     </a>
                     <a href="semana.html" class="menu-card family-card">
                         <span class="menu-icon">👨‍👩‍👧‍👦</span>
@@ -361,6 +365,8 @@
                 if (este) achou = true;
             });
             lista.hidden = achou;
+            var fav = document.getElementById('favoritos');
+            fav.hidden = achou || !fav.dataset.temJogos;
             document.body.classList.toggle('dentro-do-mundo', achou);
             if (mundo === 'album' && window.YoyoFigurinhas) {
                 YoyoFigurinhas.montarAlbum(document.getElementById('album-grid'));
@@ -379,6 +385,41 @@
             }
             window.scrollTo(0, 0);
         }
+
+        // ===== Favoritos da Yoyo =====
+        // Os jogos que ela mais jogou (contados pelo achievements.js em yoyo_stats)
+        // aparecem numa fileira na tela inicial. Cada cartão é cópia do cartão do
+        // próprio mundo, então leva para o mesmo jogo.
+        var MAX_FAVORITOS = 4;
+        function montarFavoritos() {
+            var secao = document.getElementById('favoritos');
+            var listaFav = document.getElementById('favoritos-lista');
+            var jogados = {};
+            try { jogados = (JSON.parse(localStorage.getItem('yoyo_stats')) || {}).gamesPlayed || {}; } catch (e) {}
+            var modo4 = window.YoyoModo && YoyoModo.ligado();
+            var ids = Object.keys(jogados).sort(function (a, b) { return jogados[b] - jogados[a]; });
+            listaFav.innerHTML = '';
+            var postos = 0;
+            ids.forEach(function (id) {
+                if (postos >= MAX_FAVORITOS) return;
+                var original = document.querySelector('.mundo-jogos a.menu-card[href="' + id + '.html"]');
+                if (!original) return;
+                if (modo4 && original.hasAttribute('data-dificil')) return;
+                var copia = original.cloneNode(true);
+                copia.classList.add('fav-card');
+                var desc = copia.querySelector('p');
+                if (desc) desc.remove();
+                listaFav.appendChild(copia);
+                postos++;
+            });
+            if (postos > 0) secao.dataset.temJogos = 'sim';
+            else delete secao.dataset.temJogos;
+        }
+        montarFavoritos();
+        document.getElementById('favoritos-titulo').addEventListener('click', function () {
+            if (typeof playClick === 'function') playClick();
+            falar('Seus jogos favoritos');
+        });
 
         document.querySelectorAll('.mundo-card').forEach(function (card) {
             card.addEventListener('click', function () {
