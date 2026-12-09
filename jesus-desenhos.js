@@ -88,7 +88,11 @@ const JD = (function () {
         const pele = o.pele || PELES[0], roupa = o.roupa || '#8d6e63', cab = o.cabelo || '#4e342e';
         const cont = '#00000022';
         let s = '';
-        if (o.menina) s += '<path d="M' + (-r * 1.1) + ' ' + (hy - r * 0.3) + ' Q' + (-r * 1.3) + ' ' + (hy + r * 1.6) + ' ' + (-r * 0.6) + ' ' + (hy + r * 1.7) + ' L' + (r * 0.6) + ' ' + (hy + r * 1.7) + ' Q' + (r * 1.3) + ' ' + (hy + r * 1.6) + ' ' + (r * 1.1) + ' ' + (hy - r * 0.3) + 'Z" fill="' + cab + '"/>';
+        if (o.cachos) {
+            [[-1.05, 0.2], [1.05, 0.2], [-1.15, 0.9], [1.15, 0.9], [-1.05, 1.6], [1.05, 1.6], [-0.8, 2.1], [0.8, 2.1], [-0.75, -0.6], [0.75, -0.6]].forEach(([cx, cy]) => {
+                s += '<circle cx="' + (cx * r) + '" cy="' + (hy + cy * r) + '" r="' + (r * 0.55) + '" fill="' + cab + '"/>';
+            });
+        } else if (o.menina) s += '<path d="M' + (-r * 1.1) + ' ' + (hy - r * 0.3) + ' Q' + (-r * 1.3) + ' ' + (hy + r * 1.6) + ' ' + (-r * 0.6) + ' ' + (hy + r * 1.7) + ' L' + (r * 0.6) + ' ' + (hy + r * 1.7) + ' Q' + (r * 1.3) + ' ' + (hy + r * 1.6) + ' ' + (r * 1.1) + ' ' + (hy - r * 0.3) + 'Z" fill="' + cab + '"/>';
         // pés e túnica
         s += '<ellipse cx="' + (-larg * 0.45) + '" cy="-2" rx="' + (h * 0.05) + '" ry="' + (h * 0.025) + '" fill="#6d4c41"/><ellipse cx="' + (larg * 0.45) + '" cy="-2" rx="' + (h * 0.05) + '" ry="' + (h * 0.025) + '" fill="#6d4c41"/>';
         s += '<path d="M' + (-larg) + ' ' + ombro + ' Q' + (-larg * 1.3) + ' ' + (ombro * 0.5) + ' ' + (-larg * 1.5) + ' -5 Q0 -1 ' + (larg * 1.5) + ' -5 Q' + (larg * 1.3) + ' ' + (ombro * 0.5) + ' ' + larg + ' ' + ombro + ' Q0 ' + (ombro - 5) + ' ' + (-larg) + ' ' + ombro + 'Z" fill="' + roupa + '" stroke="' + cont + '" stroke-width="2"/>';
@@ -98,6 +102,14 @@ const JD = (function () {
         if (o.alt) s += bracosPessoa(o.alt, h, larg, ombro, roupa, pele, 'pose-b');
         if (o.alt) s = '<g class="tem-alt">' + s;
         if (o.cajado) s += '<path d="M' + (larg * 1.9) + ' -2 L' + (larg * 1.9) + ' ' + (-h * 1.05) + ' Q' + (larg * 1.9) + ' ' + (-h * 1.18) + ' ' + (larg * 1.3) + ' ' + (-h * 1.12) + '" stroke="#795548" stroke-width="' + (h * 0.025) + '" fill="none" stroke-linecap="round"/>';
+        if (o.gola) {
+            s += '<path d="M' + (-larg * 1.05) + ' ' + (ombro - 1) + ' Q0 ' + (ombro + h * 0.13) + ' ' + (larg * 1.05) + ' ' + (ombro - 1) + ' Q0 ' + (ombro + h * 0.03) + ' ' + (-larg * 1.05) + ' ' + (ombro - 1) + 'Z" fill="#fff" stroke="#e0e0e0" stroke-width="1"/>';
+            [[-0.55, 0.05], [0.55, 0.05]].forEach(([fx, fy]) => {
+                const cx = fx * larg, cy = ombro + h * fy;
+                s += '<circle cx="' + (cx - 2) + '" cy="' + cy + '" r="2.2" fill="#e53935"/><circle cx="' + (cx + 2) + '" cy="' + (cy + 1) + '" r="2.2" fill="#e53935"/><path d="M' + (cx - 2) + ' ' + (cy - 2) + ' L' + cx + ' ' + (cy - 6) + ' L' + (cx + 2) + ' ' + (cy - 1) + '" stroke="#43a047" stroke-width="1" fill="none"/>';
+            });
+            s += '<path d="M0 ' + (ombro + h * 0.06) + ' L0 ' + (ombro + h * 0.4) + '" stroke="#e53935" stroke-width="' + (h * 0.025) + '"/>';
+        }
         // cabeça
         s += '<ellipse cx="0" cy="' + hy + '" rx="' + r + '" ry="' + (r * 1.05) + '" fill="' + pele + '"/>';
         if (o.barba) s += '<path d="M' + (-r * 0.95) + ' ' + hy + ' Q' + (-r * 0.9) + ' ' + (hy + r * 1.25) + ' 0 ' + (hy + r * 1.3) + ' Q' + (r * 0.9) + ' ' + (hy + r * 1.25) + ' ' + (r * 0.95) + ' ' + hy + ' Q' + (r * 0.6) + ' ' + (hy + r * 0.65) + ' 0 ' + (hy + r * 0.6) + ' Q' + (-r * 0.6) + ' ' + (hy + r * 0.65) + ' ' + (-r * 0.95) + ' ' + hy + 'Z" fill="' + cab + '"/>';
@@ -106,6 +118,7 @@ const JD = (function () {
         } else {
             s += '<path d="M' + (-r) + ' ' + (hy - r * 0.1) + ' Q' + (-r) + ' ' + (hy - r * 1.25) + ' 0 ' + (hy - r * 1.15) + ' Q' + r + ' ' + (hy - r * 1.25) + ' ' + r + ' ' + (hy - r * 0.1) + ' Q' + (r * 0.5) + ' ' + (hy - r * 0.7) + ' 0 ' + (hy - r * 0.65) + ' Q' + (-r * 0.5) + ' ' + (hy - r * 0.7) + ' ' + (-r) + ' ' + (hy - r * 0.1) + 'Z" fill="' + cab + '"/>';
         }
+        if (o.laco) s += '<g transform="translate(' + (r * 0.75) + ' ' + (hy - r * 0.85) + ')"><path d="M0 0 L' + (-r * 0.45) + ' ' + (-r * 0.3) + ' L' + (-r * 0.45) + ' ' + (r * 0.3) + 'Z M0 0 L' + (r * 0.45) + ' ' + (-r * 0.3) + ' L' + (r * 0.45) + ' ' + (r * 0.3) + 'Z" fill="' + o.laco + '"/><circle r="' + (r * 0.12) + '" fill="#ec407a"/></g>';
         // rosto
         const ex = r * 0.38, ey = hy - r * 0.05;
         const abertos = '<g class="olhos-abertos"><circle cx="' + (-ex) + '" cy="' + ey + '" r="' + (r * 0.13) + '" fill="#3e2723"/><circle cx="' + ex + '" cy="' + ey + '" r="' + (r * 0.13) + '" fill="#3e2723"/></g>';
@@ -197,8 +210,16 @@ const JD = (function () {
     }
 
     // Menina "Yoyo" (cabelo castanho, vestido rosa)
+    // A Yohana: cabelo castanho-escuro comprido e cacheado, vestido rosa com
+    // golinha branca de cerejinhas e lacinho rosa (foto do aniversário de 4 anos)
     function yoyo(pose, h) {
-        return pessoa({ h: h || 100, pele: '#f0c8a0', roupa: '#f48fb1', cabelo: '#795548', menina: true, pose: pose || 'reza' });
+        return pessoa({ h: h || 100, pele: '#f6d5bd', roupa: '#f8bbd0', cabelo: '#4e342e', cachos: true, gola: true, laco: '#f48fb1', pose: pose || 'reza' });
+    }
+    // A família na cena final: papai Douglas, mamãe Tamara e o Elyah
+    function familia() {
+        return g(640, 345, 1, pessoa({ h: 150, pele: '#eec39f', roupa: '#f48fb1', cabelo: '#2b1b17', menina: true, pose: 'abraco' })) +
+            g(745, 345, 1, pessoa({ h: 165, pele: '#f2cdb0', roupa: '#37474f', cabelo: '#3e2723', barba: true, pose: 'abraco', faixa: '#66bb6a' })) +
+            g(590, 345, 1, pessoa({ h: 62, pele: '#f2cdb0', roupa: '#fafafa', cabelo: '#4e342e', pose: 'cima' }));
     }
 
     // Base de todo cenário: céu + chão
@@ -444,9 +465,10 @@ const JD = (function () {
                 s += '<path d="M180 300 A300 260 0 0 1 780 300" stroke="' + c + '" stroke-width="14" fill="none" transform="translate(0 ' + (i * 14) + ')"/>';
             });
             s += '<circle cx="480" cy="230" r="170" fill="url(#' + u + 'luz)"/>';
-            s += g(520, 345, 1.1, jesus('abraco'));
-            s += g(455, 345, 1, yoyo('abraco', 92));
-            [[260, 140], [700, 120], [820, 220], [150, 230]].forEach(([x, y], i) => { s += g(x, y, 1, '<g class="flutua" style="animation-delay:' + i * 0.5 + 's">' + coracao(1.3, ['#ec407a', '#ab47bc', '#ef5350', '#f06292'][i]) + '</g>'); });
+            s += g(460, 345, 1.1, jesus('abraco'));
+            s += g(390, 345, 1, yoyo('abraco', 92));
+            s += familia();
+            [[260, 140], [700, 120], [860, 200], [150, 230]].forEach(([x, y], i) => { s += g(x, y, 1, '<g class="flutua" style="animation-delay:' + i * 0.5 + 's">' + coracao(1.3, ['#ec407a', '#ab47bc', '#ef5350', '#f06292'][i]) + '</g>'); });
             return s;
         }
     };
