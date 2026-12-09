@@ -2591,6 +2591,44 @@ body.game-page main.game {
 body.dentro-do-mundo header p { display: none; }
 .mundos-grid[hidden], .mundo-jogos[hidden] { display: none; }
 
+/* ===== Favoritos da Yoyo (fileira na tela inicial) ===== */
+.favoritos {
+    margin: 4px 10px 18px;
+    padding: 12px 14px 16px;
+    border-radius: 28px;
+    background: linear-gradient(135deg, #FFF6D5, #FFE7A3);
+    border: 4px solid #FFF;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+.favoritos[hidden] { display: none; }
+.favoritos-titulo {
+    font: inherit;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #B7791F;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 8px 10px;
+}
+.favoritos-lista {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+.favoritos-lista .fav-card {
+    padding: 18px 10px;
+    border-radius: 22px;
+    border-color: #FFD86B;
+}
+.favoritos-lista .fav-card .menu-icon { font-size: 3.6rem; }
+.favoritos-lista .fav-card h2 { font-size: 1.15rem; margin: 6px 0 0; }
+
+@media (max-width: 560px) {
+    .favoritos-lista { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .favoritos-titulo { font-size: 1.25rem; }
+}
+
 @media (max-width: 560px) {
     .mundos-grid { gap: 14px; padding: 4px; }
     .mundo-card { min-height: 180px; border-radius: 26px; }
