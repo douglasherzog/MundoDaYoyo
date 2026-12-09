@@ -350,8 +350,8 @@
 }
 
 @keyframes boat-rock {
-    0%, 100% { transform: translateX(-50%) rotate(-3deg); }
-    50% { transform: translateX(-50%) rotate(3deg); }
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
 }
 
 .fisherman {
@@ -1193,3 +1193,126 @@
         font-size: 4rem;
     }
 }
+
+
+/* ===== Correções (parte 1) ===== */
+
+/* Figuras centralizadas sem usar transform: assim as animações e os
+   efeitos do toque não "empurram" a figura para o lado */
+.jesus-in-river, .boat, .basket, .tree, .stable, .cross-gentle, .tomb {
+    transform: none;
+    margin-left: -0.55em;
+}
+.boat { animation: boat-rock 2s ease-in-out infinite; }
+
+/* Depois do toque, a figura para de pulsar e mostra o efeito */
+.interactive-element.done {
+    animation: none;
+    cursor: default;
+}
+
+/* Brilho dourado que acompanha o desenho (sem quadrado amarelo) */
+.glow {
+    filter: drop-shadow(0 0 14px #FFD54F);
+}
+
+/* Natal: bebê Jesus na manjedoura, na frente do estábulo */
+.baby-jesus {
+    position: absolute;
+    bottom: 4%;
+    left: 50%;
+    margin-left: -0.55em;
+    font-size: 3rem;
+    z-index: 3;
+}
+.stable { bottom: 8%; }
+
+/* Cruz: coração ao lado da cruz, não por cima */
+.love-heart {
+    left: 22%;
+    bottom: 12%;
+    transform: none;
+}
+
+/* Título da fase dentro do cenário */
+.scene-title {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    right: 12px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    pointer-events: none;
+}
+.scene-title .phase-badge {
+    font-size: 1rem;
+    padding: 5px 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+.scene-title .phase-title {
+    font-size: 1.3rem;
+    margin: 0;
+    color: #fff;
+    background: rgba(0,0,0,0.35);
+    padding: 4px 14px;
+    border-radius: 14px;
+    letter-spacing: 1px;
+}
+
+/* Tudo cabe na tela do notebook: cenário + fala + botão sem rolar */
+.jesus-page .game-header { margin-bottom: 6px; }
+.jesus-page .game-header h1 { font-size: 1.8rem; margin: 0; }
+.jesus-page .game-header .subtitle { display: none; }
+.jesus-game { padding: 8px 10px; }
+.story-progress { gap: 6px; margin-bottom: 8px; }
+.story-dot { width: 40px; height: 40px; font-size: 1.3rem; border-width: 2px; }
+.story-dot.active { transform: scale(1.12); }
+
+.scene-card {
+    padding: 0;
+    min-height: 0;
+    height: clamp(220px, 46vh, 420px);
+    margin-bottom: 10px;
+}
+.scene-content { min-height: 0; height: 100%; }
+
+.talk-row {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.talk-row .speech-bubble {
+    flex: 1;
+    margin: 0;
+    padding: 10px 16px;
+    font-size: 1.3rem;
+    flex-direction: column;
+    gap: 4px;
+}
+.phase-instruction {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #E65100;
+}
+.phase-instruction:empty { display: none; }
+.talk-row .phase-buttons { margin: 0; flex-wrap: nowrap; }
+.talk-row .big-action-btn { min-height: 0; padding: 10px 18px; min-width: 130px; }
+.talk-row .btn-emoji { font-size: 2.2rem; margin-bottom: 4px; }
+.talk-row .btn-text { font-size: 1.1rem; }
+
+/* Espaço para a unicórnio (fica fixa no canto de baixo à esquerda) */
+@media (min-width: 900px) {
+    .jesus-page main.jesus-game { margin-left: 80px; }
+}
+
+@media (max-width: 700px) {
+    .talk-row { flex-direction: column; }
+    .talk-row .phase-buttons { justify-content: center; }
+}
+
+/* Anjos abaixo do título da fase */
+.angel { top: 55px; }
