@@ -332,6 +332,7 @@
     </div>
 
     <script src="stars.js"></script>
+    <script src="navegacao.js"></script>
     <script src="modo.js"></script>
     <script src="pausa.js"></script>
     <script src="figurinhas.js"></script>
@@ -433,7 +434,10 @@
                 mostrarMundo(null);
             });
         });
-        mostrarMundo(sessionStorage.getItem('mundoAberto'), false);
+        // Voltando de um jogo: abre o mesmo mundo e fala o nome dele
+        var voltouDoJogo = sessionStorage.getItem('voltouDoJogo') === '1';
+        sessionStorage.removeItem('voltouDoJogo');
+        mostrarMundo(sessionStorage.getItem('mundoAberto'), voltouDoJogo);
         if (window.YoyoFigurinhas) {
             document.getElementById('album-contagem').textContent =
                 YoyoFigurinhas.quantas() + ' de ' + YoyoFigurinhas.lista.length + ' figurinhas';
