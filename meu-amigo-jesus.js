@@ -12,6 +12,7 @@ const FASES = [
         som: 'Os Reis Magos encontraram Jesus!',
         pergunta: { texto: 'O que guiou os Reis Magos até Jesus?', certa: 0, opcoes: [['⭐', 'A estrela'], ['🌙', 'A lua'], ['☁️', 'A nuvem']] },
         oracao: 'Obrigada, Jesus, por ter vindo ao mundo!',
+        versiculo: { texto: 'Hoje nasceu o Salvador!', ref: 'Lucas 2,11' },
         musica: [523, 587, 659, 784, 659]
     },
     {
@@ -22,6 +23,7 @@ const FASES = [
         som: 'Este é o meu Filho amado!',
         pergunta: { texto: 'Que bichinho desceu do céu quando Jesus foi batizado?', certa: 0, opcoes: [['🕊️', 'A pomba'], ['🐸', 'O sapo'], ['🐟', 'O peixe']] },
         oracao: 'Obrigada, Papai do Céu, porque eu também sou sua filha amada!',
+        versiculo: { texto: 'Este é o meu Filho amado.', ref: 'Mateus 3,17' },
         musica: [392, 440, 494, 523, 587]
     },
     {
@@ -32,6 +34,7 @@ const FASES = [
         som: 'Eu escolho a Palavra de Deus!',
         pergunta: { texto: 'O que alimenta o nosso coração?', certa: 0, opcoes: [['📖', 'A Palavra de Deus'], ['🍬', 'A bala'], ['🍕', 'A pizza']] },
         oracao: 'Jesus, me ajuda a escolher sempre o que é certo!',
+        versiculo: { texto: 'Nem só de pão vive o homem.', ref: 'Mateus 4,4' },
         musica: [330, 392, 440, 392, 523]
     },
     {
@@ -42,6 +45,7 @@ const FASES = [
         som: 'Vamos seguir Jesus!',
         pergunta: { texto: 'Qual era o trabalho dos amigos de Jesus?', certa: 0, opcoes: [['🎣', 'Pescar'], ['🚗', 'Dirigir'], ['🎨', 'Pintar']] },
         oracao: 'Jesus, eu quero seguir você!',
+        versiculo: { texto: 'Venham comigo!', ref: 'Mateus 4,19' },
         musica: [523, 659, 587, 698, 659]
     },
     {
@@ -52,6 +56,7 @@ const FASES = [
         som: 'Eu sou feliz com Jesus!',
         pergunta: { texto: 'Onde Jesus ensinou o povo?', certa: 0, opcoes: [['⛰️', 'No monte'], ['🏖️', 'Na praia'], ['🏫', 'Na escola']] },
         oracao: 'Jesus, me dá um coração bondoso!',
+        versiculo: { texto: 'Felizes os que promovem a paz.', ref: 'Mateus 5,9' },
         musica: [440, 494, 523, 587, 523]
     },
     {
@@ -62,6 +67,7 @@ const FASES = [
         som: 'Jesus me abraça!',
         pergunta: { texto: 'Quem Jesus chamou para perto dele?', certa: 0, opcoes: [['🧒', 'As crianças'], ['🦁', 'O leão'], ['🤖', 'O robô']] },
         oracao: 'Obrigada, Jesus, porque você me ama e me abraça!',
+        versiculo: { texto: 'Deixem vir a mim as crianças.', ref: 'Marcos 10,14' },
         musica: [587, 659, 784, 659, 587]
     },
     {
@@ -72,6 +78,7 @@ const FASES = [
         som: 'Agora eu vejo!',
         pergunta: { texto: 'O que o homem conseguiu fazer depois do milagre?', certa: 0, opcoes: [['👀', 'Ver'], ['💤', 'Dormir'], ['🍦', 'Tomar sorvete']] },
         oracao: 'Jesus, cuida de quem está doentinho!',
+        versiculo: { texto: 'Eu sou a luz do mundo.', ref: 'João 9,5' },
         musica: [392, 523, 659, 784, 1047]
     },
     {
@@ -82,6 +89,7 @@ const FASES = [
         som: 'Obrigado, Jesus!',
         pergunta: { texto: 'Quantos peixinhos o menino tinha?', certa: 1, opcoes: [['🐟', 'Um'], ['🐟🐟', 'Dois'], ['🐟🐟🐟🐟🐟', 'Cinco']] },
         oracao: 'Obrigada, Jesus, pela comida de cada dia!',
+        versiculo: { texto: 'Eu sou o pão da vida.', ref: 'João 6,35' },
         musica: [523, 523, 587, 659, 784]
     },
     {
@@ -92,6 +100,7 @@ const FASES = [
         som: 'Jesus acalmou o mar!',
         pergunta: { texto: 'Onde Jesus andou?', certa: 0, opcoes: [['🌊', 'Sobre a água'], ['☁️', 'Nas nuvens'], ['🌳', 'Na árvore']] },
         oracao: 'Jesus, quando eu tiver medo, você está comigo!',
+        versiculo: { texto: 'Coragem! Sou eu. Não tenham medo!', ref: 'Mateus 14,27' },
         musica: [330, 392, 494, 587, 659]
     },
     {
@@ -102,6 +111,7 @@ const FASES = [
         som: 'Jesus vem na minha casa!',
         pergunta: { texto: 'Onde o Zaqueu subiu?', certa: 0, opcoes: [['🌳', 'Na árvore'], ['🏠', 'No telhado'], ['🐴', 'No cavalo']] },
         oracao: 'Jesus, vem morar no meu coração!',
+        versiculo: { texto: 'Hoje a salvação entrou nesta casa.', ref: 'Lucas 19,9' },
         musica: [523, 494, 440, 494, 523]
     },
     {
@@ -112,6 +122,7 @@ const FASES = [
         som: 'Hosana! Hosana!',
         pergunta: { texto: 'Em que bichinho Jesus entrou em Jerusalém?', certa: 0, opcoes: [['🐴', 'No jumentinho'], ['🐘', 'No elefante'], ['🦒', 'Na girafa']] },
         oracao: 'Hosana! Jesus é o meu Rei!',
+        versiculo: { texto: 'Bendito o que vem em nome do Senhor!', ref: 'Mateus 21,9' },
         musica: [659, 784, 880, 784, 1047]
     },
     {
@@ -122,6 +133,7 @@ const FASES = [
         som: 'Eu lembro de você, Jesus!',
         pergunta: { texto: 'O que Jesus repartiu com os amigos?', certa: 0, opcoes: [['🍞', 'O pão'], ['🍕', 'A pizza'], ['🍦', 'O sorvete']] },
         oracao: 'Jesus, eu quero lembrar sempre de você!',
+        versiculo: { texto: 'Façam isto em memória de mim.', ref: 'Lucas 22,19' },
         musica: [440, 523, 494, 440, 392]
     },
     {
@@ -132,6 +144,7 @@ const FASES = [
         som: 'Jesus me ama!',
         pergunta: { texto: 'Por que Jesus deu a vida por nós?', certa: 0, opcoes: [['💖', 'Por amor'], ['😠', 'Por raiva'], ['💰', 'Por dinheiro']] },
         oracao: 'Obrigada, Jesus, pelo seu amor tão grande!',
+        versiculo: { texto: 'Deus amou tanto o mundo que deu o seu Filho.', ref: 'João 3,16' },
         musica: [392, 440, 392, 349, 392]
     },
     {
@@ -142,6 +155,7 @@ const FASES = [
         som: 'Jesus vive! Aleluia!',
         pergunta: { texto: 'Jesus está vivo?', certa: 0, opcoes: [['🙌', 'Sim, Jesus vive!'], ['🙁', 'Não']] },
         oracao: 'Jesus vive! Obrigada porque você é meu amigo para sempre!',
+        versiculo: { texto: 'Ele não está aqui, ressuscitou!', ref: 'Mateus 28,6' },
         musica: [523, 659, 784, 1047, 1319]
     }
 ];
@@ -168,7 +182,8 @@ const NUMEROS = ['Um!', 'Dois!', 'Três!', 'Quatro!', 'Cinco!'];
 
 // ---------- Estado ----------
 const CHAVE = 'mundodayoyo-jesus';
-let estado = { faseIndex: 0, medalhas: [], concluidas: [] };
+let estado = { faseIndex: 0, medalhas: [], concluidas: [], versiculos: [] };
+let historiaToken = 0;     // muda quando a hora da história começa ou para
 let etapa = 'historia';   // historia | jogo | pergunta | oracao | fim
 let passos = 0;
 let feitos = {};
@@ -182,7 +197,8 @@ function carregarEstado() {
             return {
                 faseIndex: Math.min(Math.max(parseInt(d.faseIndex, 10) || 0, 0), FASES.length - 1),
                 medalhas: lista(d.medalhas),
-                concluidas: lista(d.concluidas)
+                concluidas: lista(d.concluidas),
+                versiculos: lista(d.versiculos)
             };
         }
     } catch (e) { /* ignora */ }
@@ -209,6 +225,7 @@ function mostrarFala(texto, instrucao) {
 }
 
 function abrirFase(index) {
+    sairModoHistoria();
     estado.faseIndex = index;
     salvarEstado();
     const fase = FASES[index];
@@ -227,7 +244,10 @@ function abrirFase(index) {
     tocarMusicaFase(fase.musica);
 
     ligarAlvos(fase);
-    montarBotoes([{ emoji: '✨', texto: 'AJUDA', classe: 'ajuda', acao: () => ajudar(fase) }]);
+    montarBotoes([
+        { emoji: '✨', texto: 'AJUDA', classe: 'ajuda', acao: () => ajudar(fase) },
+        { emoji: '🌙', texto: 'HORA DA HISTÓRIA', classe: 'noite', acao: () => horaDaHistoria(index) }
+    ]);
     atualizarProgresso();
     agendarDica();
 }
@@ -360,8 +380,8 @@ function mostrarPergunta(fase) {
                 btn.classList.add('certa');
                 if (typeof playSuccess === 'function') playSuccess();
                 if (!errou && typeof adicionarEstrelas === 'function') adicionarEstrelas(1);
-                falar('Isso! ' + nome + '!', { aoTerminar: () => mostrarOracao(fase) });
-                setTimeout(() => mostrarOracao(fase), 8000); // segurança se a voz falhar
+                falar('Isso! ' + nome + '!', { aoTerminar: () => mostrarVersiculo(fase) });
+                setTimeout(() => mostrarVersiculo(fase), 8000); // segurança se a voz falhar
             } else {
                 errou = true;
                 somToque();
@@ -373,6 +393,123 @@ function mostrarPergunta(fase) {
         });
         c.appendChild(btn);
     });
+}
+
+// ---------- Versículo para decorar ----------
+function mostrarVersiculo(fase) {
+    if (etapa !== 'oracao-espera' || FASES[estado.faseIndex] !== fase) return;
+    etapa = 'versiculo';
+    const v = fase.versiculo;
+    mostrarFala('📖 "' + v.texto + '" (' + v.ref + ')', 'Repita em voz alta com o papai ou a mamãe!');
+    falar('Vamos guardar a Palavra de Deus no coração! Repita comigo:');
+    falar(v.texto);
+    montarBotoes([
+        { emoji: '🔊', texto: 'OUVIR DE NOVO', classe: 'ajuda', acao: () => falar(v.texto) },
+        { emoji: '🗣️', texto: 'EU REPETI!', acao: () => versiculoRepetido(fase) }
+    ]);
+}
+
+function versiculoRepetido(fase) {
+    if (etapa !== 'versiculo') return;
+    etapa = 'oracao-espera';
+    if (estado.versiculos.indexOf(fase.id) === -1) {
+        estado.versiculos.push(fase.id);
+        salvarEstado();
+        if (typeof adicionarEstrelas === 'function') adicionarEstrelas(1);
+    }
+    if (typeof playSuccess === 'function') playSuccess();
+    atualizarVersiculos(fase.id);
+    falar('Muito bem! Você guardou a Palavra de Deus!', { aoTerminar: () => mostrarOracao(fase) });
+    setTimeout(() => mostrarOracao(fase), 8000);
+}
+
+function atualizarVersiculos(novo) {
+    const lista = $('verses-list');
+    const cont = $('verses-count');
+    if (!lista) return;
+    lista.innerHTML = '';
+    let n = 0;
+    FASES.forEach(f => {
+        const tem = estado.versiculos.indexOf(f.id) !== -1;
+        if (tem) n++;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'verso' + (tem ? ' tem' : '') + (f.id === novo ? ' nova' : '');
+        b.innerHTML = '<span class="verso-emoji">' + (tem ? f.emoji : '🔒') + '</span><span class="verso-texto">' +
+            (tem ? f.versiculo.texto + ' <small>' + f.versiculo.ref + '</small>' : '?') + '</span>';
+        b.addEventListener('click', () => falar(tem ? f.versiculo.texto : 'Essa história ainda vai chegar!'));
+        lista.appendChild(b);
+    });
+    if (cont) cont.textContent = n + ' de ' + FASES.length;
+}
+
+// ---------- Hora da história (para dormir) ----------
+// Conta a história sozinha: sem minijogo, sem pergunta, sem estrelas.
+function sairModoHistoria() {
+    historiaToken++;
+    document.body.classList.remove('modo-noite');
+}
+
+function horaDaHistoria(index) {
+    sairModoHistoria();
+    const token = historiaToken;
+    const vivo = () => token === historiaToken;
+    const fase = FASES[index];
+    clearTimeout(timerDica);
+    etapa = 'historia-auto';
+    estado.faseIndex = index;
+    salvarEstado();
+    document.body.classList.add('modo-noite');
+    $('phase-badge').textContent = '🌙';
+    $('phase-title').textContent = fase.titulo;
+    $('scene-content').innerHTML = JD.cenario(fase.id);
+    $('scene-card').classList.remove('cena-final');
+    atualizarProgresso();
+    montarBotoes([{ emoji: '⏹️', texto: 'PARAR', classe: 'noite', acao: () => abrirFase(index) }]);
+
+    const svg = svgCena();
+    const passos = fase.jogo.modo === 'escolha' ? 1 : fase.jogo.vezes;
+    function animar(k) {
+        if (!vivo() || !svg) return;
+        if (k > passos) { svg.classList.add('fim'); return; }
+        if (fase.jogo.modo === 'escolha') {
+            const d = svg.querySelector('[data-i="' + fase.jogo.certa + '"]');
+            if (d) d.classList.add('feito');
+        } else {
+            if (fase.jogo.modo === 'cada') {
+                const donos = svg.querySelectorAll('[data-i]');
+                if (donos[k - 1]) donos[k - 1].classList.add('feito');
+            }
+            svg.classList.add('passo-' + k);
+        }
+        setTimeout(() => animar(k + 1), 1600);
+    }
+
+    mostrarFala(fase.fala, '');
+    falar('Era uma vez...');
+    falar(fase.fala, { aoTerminar: () => {
+        if (!vivo()) return;
+        animar(1);
+        mostrarFala(fase.som, '');
+        falar(fase.som, { aoTerminar: () => {
+            if (!vivo()) return;
+            mostrarFala('📖 "' + fase.versiculo.texto + '" (' + fase.versiculo.ref + ')', '');
+            falar(fase.versiculo.texto, { aoTerminar: () => {
+                if (!vivo()) return;
+                mostrarFala('🙏 ' + fase.oracao, '');
+                falar(fase.oracao, { aoTerminar: () => {
+                    if (!vivo()) return;
+                    mostrarFala('Amém. Boa noite, Yoyo! Jesus cuida de você. 💤', '');
+                    falar('Amém. Boa noite, Yoyo! Jesus cuida de você.');
+                    const proxima = (index + 1) % FASES.length;
+                    montarBotoes([
+                        { emoji: '📖', texto: 'OUTRA HISTÓRIA', classe: 'noite', acao: () => horaDaHistoria(proxima) },
+                        { emoji: '🎮', texto: 'JOGAR', acao: () => abrirFase(index) }
+                    ]);
+                } });
+            } });
+        } });
+    } });
 }
 
 // ---------- Oração ----------
@@ -401,6 +538,7 @@ function terminarFase(fase) {
 
 // ---------- Final ----------
 function mostrarFinal() {
+    sairModoHistoria();
     etapa = 'fim';
     $('phase-badge').textContent = '🏆';
     $('phase-title').textContent = 'JORNADA COMPLETA!';
@@ -498,4 +636,5 @@ function criarRaioDeLuz() {
 estado = carregarEstado();
 montarProgresso();
 atualizarMedalhas();
+atualizarVersiculos();
 abrirFase(estado.faseIndex);
