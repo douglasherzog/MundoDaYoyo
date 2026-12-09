@@ -1,1240 +1,58 @@
-/* MEU AMIGO JESUS - Estilos */
+/* MEU AMIGO JESUS - Estilos (versão com desenhos e minijogos) */
 
-.jesus-game {
-    padding: 15px;
+/* ===== Layout: cenário, fala e botões cabem na tela do notebook ===== */
+.jesus-page .game-header { margin-bottom: 6px; }
+.jesus-page .game-header h1 { font-size: 1.8rem; margin: 0; }
+.jesus-page .game-header .subtitle { display: none; }
+.jesus-game { padding: 8px 10px; }
+
+@media (min-width: 900px) {
+    /* espaço para a unicórnio, que fica fixa no canto de baixo à esquerda */
+    .jesus-page main.jesus-game { margin-left: 80px; }
 }
 
-.jesus-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: linear-gradient(135deg, #FFF8E1, #FFE082);
-    border-radius: 20px;
-    padding: 12px 18px;
-    margin-bottom: 15px;
-}
-
-.phase-badge {
-    font-size: 1.2rem;
-    font-weight: bold;
-    color: #E65100;
-    background: #fff;
-    padding: 8px 15px;
-    border-radius: 15px;
-    letter-spacing: 1px;
-}
-
-.stars-line {
-    font-size: 1.4rem;
-    font-weight: bold;
-    color: #FF8F00;
-}
-
-/* Barra de progresso da história */
+/* Barra das histórias (as já feitas podem ser escolhidas de novo) */
 .story-progress {
     display: flex;
     justify-content: center;
-    gap: 12px;
-    margin-bottom: 15px;
+    gap: 6px;
+    margin-bottom: 8px;
     flex-wrap: wrap;
 }
-
 .story-dot {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 55px;
-    height: 55px;
+    width: 42px;
+    height: 42px;
+    padding: 0;
     border-radius: 50%;
     background: #E0E0E0;
-    font-size: 1.8rem;
+    font-size: 1.3rem;
     cursor: pointer;
-    transition: transform 0.2s, background 0.2s;
-    border: 3px solid #BDBDBD;
+    border: 2px solid #BDBDBD;
+    opacity: 0.55;
+    transition: transform 0.2s;
+    font-family: inherit;
 }
-
-.story-dot:hover {
-    transform: scale(1.1);
-}
-
-.story-dot.active {
-    background: #FFD54F;
-    border-color: #FF8F00;
-    transform: scale(1.15);
-}
-
-.story-dot.completed {
-    background: #81C784;
-    border-color: #388E3C;
-}
+.story-dot:hover { transform: scale(1.1); }
+.story-dot.completed { background: #C8E6C9; border-color: #43A047; opacity: 1; }
+.story-dot.active { background: #FFD54F; border-color: #FF8F00; opacity: 1; transform: scale(1.15); }
 
 /* Cenário */
 .scene-card {
-    background: #fff;
-    border-radius: 25px;
-    padding: 20px;
-    margin-bottom: 15px;
-    border: 4px solid #FFD54F;
-    position: relative;
-    overflow: hidden;
-    min-height: 280px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-}
-
-.scene-background {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    border-radius: 20px;
-    z-index: 0;
-}
-
-.scene-background.nascimento {
-    background: linear-gradient(180deg, #0d1b2a 0%, #1b2838 50%, #2c3e50 100%);
-}
-
-.scene-background.batismo {
-    background: linear-gradient(180deg, #87CEEB 0%, #B2EBF2 40%, #E0F7FA 70%, #90CAF9 100%);
-}
-
-.scene-background.deserto {
-    background: linear-gradient(180deg, #FFE0B2 0%, #FFCC80 30%, #FFAB91 60%, #8D6E63 100%);
-}
-
-.scene-background.pescadores {
-    background: linear-gradient(180deg, #87CEEB 0%, #E0F7FA 50%, #4FC3F7 80%, #0277BD 100%);
-}
-
-.scene-background.monte {
-    background: linear-gradient(180deg, #87CEEB 0%, #E0F7FA 40%, #A5D6A7 60%, #66BB6A 100%);
-}
-
-.scene-background.curaciego {
-    background: linear-gradient(180deg, #FFF3E0 0%, #FFE0B2 50%, #FFCC80 100%);
-}
-
-.scene-background.paes {
-    background: linear-gradient(180deg, #87CEEB 0%, #E0F7FA 30%, #A5D6A7 70%, #66BB6A 100%);
-}
-
-.scene-background.aguas {
-    background: linear-gradient(180deg, #263238 0%, #37474F 30%, #455A64 60%, #1C313A 100%);
-}
-
-.scene-background.zaqueu {
-    background: linear-gradient(180deg, #B3E5FC 0%, #E1F5FE 40%, #C8E6C9 70%, #A5D6A7 100%);
-}
-
-.scene-background.jerusalem {
-    background: linear-gradient(180deg, #FFF8E1 0%, #FFE082 40%, #FFD54F 100%);
-}
-
-.scene-background.ceia {
-    background: linear-gradient(180deg, #3E2723 0%, #5D4037 50%, #795548 100%);
-}
-
-.scene-background.cruz {
-    background: linear-gradient(180deg, #1A237E 0%, #283593 30%, #3949AB 60%, #F3E5F5 100%);
-}
-
-.scene-background.ressurreicao {
-    background: linear-gradient(180deg, #FFEB3B 0%, #FFF176 20%, #E1F5FE 50%, #A5D6A7 100%);
-}
-
-.scene-content {
-    position: relative;
-    z-index: 1;
-    min-height: 240px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Elementos interativos das fases */
-.interactive-element {
-    cursor: pointer;
-    transition: transform 0.2s;
-    font-size: 4rem;
-    animation: gentle-pulse 2s ease-in-out infinite;
-}
-
-.interactive-element:hover {
-    transform: scale(1.15);
-}
-
-@keyframes gentle-pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.05); }
-}
-
-/* Jesus em CSS art */
-.jesus-figure {
-    font-size: 5rem;
-    position: relative;
-    display: inline-block;
-    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
-}
-
-.jesus-figure::after {
-    content: '';
-    position: absolute;
-    top: -5px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 25px;
-    height: 8px;
-    background: #FFD54F;
-    border-radius: 4px;
-    box-shadow: 0 0 15px #FFD54F;
-}
-
-/* Cenário do nascimento */
-.stable {
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 6rem;
-    z-index: 1;
-}
-
-.star-of-bethlehem {
-    position: absolute;
-    top: 20px;
-    right: 30px;
-    font-size: 4rem;
-    cursor: pointer;
-    animation: star-twinkle 1.5s ease-in-out infinite;
-    z-index: 2;
-}
-
-@keyframes star-twinkle {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.7; transform: scale(1.2); }
-}
-
-.angel {
-    position: absolute;
-    top: 30px;
-    left: 20px;
-    font-size: 3rem;
-    animation: angel-float 3s ease-in-out infinite;
-}
-
-@keyframes angel-float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-15px); }
-}
-
-/* Cenário do batismo */
-.river {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 40%;
-    background: linear-gradient(180deg, #4FC3F7, #0277BD);
-    border-radius: 0 0 20px 20px;
-    overflow: hidden;
-}
-
-.river::before {
-    content: '〰️〰️〰️〰️〰️';
-    position: absolute;
-    top: 10px;
-    left: 0;
-    right: 0;
-    font-size: 2rem;
-    color: rgba(255,255,255,0.5);
-    animation: river-flow 3s linear infinite;
-}
-
-@keyframes river-flow {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50px); }
-}
-
-.jesus-in-river {
-    position: absolute;
-    bottom: 15%;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 5rem;
-    z-index: 2;
-    cursor: pointer;
-}
-
-.dove {
-    position: absolute;
-    top: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 3rem;
-    opacity: 0;
-    transition: opacity 0.5s, transform 0.5s;
-}
-
-.dove.show {
-    opacity: 1;
-    animation: dove-descend 2s ease-in-out;
-}
-
-@keyframes dove-descend {
-    0% { transform: translateX(-50%) translateY(-50px); }
-    100% { transform: translateX(-50%) translateY(0); }
-}
-
-/* Cenário do deserto */
-.desert-rock {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 35%;
-    background: linear-gradient(180deg, #A1887F, #5D4037);
-    border-radius: 0 0 20px 20px;
-}
-
-.jesus-in-desert {
-    position: absolute;
-    bottom: 25%;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 5rem;
-    z-index: 2;
-}
-
-.temptation-choice {
-    display: flex;
-    gap: 20px;
-    margin-top: 20px;
-    z-index: 3;
-}
-
-.food-temptation {
-    font-size: 3rem;
-    animation: shake 1s ease-in-out infinite;
-}
-
-@keyframes shake {
-    0%, 100% { transform: rotate(-5deg); }
-    50% { transform: rotate(5deg); }
-}
-
-.bible-choice {
-    font-size: 3rem;
-    padding: 10px;
-    background: rgba(255,255,255,0.8);
-    border-radius: 15px;
-    cursor: pointer;
-    transition: transform 0.2s;
-}
-
-.bible-choice:hover {
-    transform: scale(1.1);
-}
-
-/* Cenário dos pescadores */
-.boat {
-    position: absolute;
-    bottom: 20%;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 5rem;
-    animation: boat-rock 2s ease-in-out infinite;
-    z-index: 2;
-    cursor: pointer;
-}
-
-@keyframes boat-rock {
-    0%, 100% { transform: rotate(-3deg); }
-    50% { transform: rotate(3deg); }
-}
-
-.fisherman {
-    position: absolute;
-    bottom: 35%;
-    font-size: 3rem;
-    transition: transform 0.3s;
-    cursor: pointer;
-}
-
-.fisherman:hover {
-    transform: scale(1.2);
-}
-
-.fish {
-    position: absolute;
-    bottom: 10%;
-    font-size: 2rem;
-    animation: fish-swim 4s linear infinite;
-}
-
-@keyframes fish-swim {
-    0% { transform: translateX(-100px); }
-    100% { transform: translateX(100px); }
-}
-
-/* Cenário do monte */
-.mountain {
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 8rem;
-    z-index: 1;
-}
-
-.jesus-on-mountain {
-    position: absolute;
-    bottom: 30%;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 4rem;
-    z-index: 2;
-}
-
-.children-group {
-    display: flex;
-    gap: 25px;
-    position: absolute;
-    bottom: 15%;
-    z-index: 3;
-}
-
-.child {
-    font-size: 3rem;
-    transition: transform 0.3s;
-    cursor: pointer;
-}
-
-.sun {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    font-size: 4rem;
-}
-
-@keyframes sun-pulse {
-    0%, 100% { transform: scale(1); filter: brightness(1); }
-    50% { transform: scale(1.2); filter: brightness(1.3); }
-}
-
-/* Cenário da cura do cego */
-.village-bg {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 40%;
-    background: linear-gradient(180deg, #D7CCC8, #8D6E63);
-    border-radius: 0 0 20px 20px;
-}
-
-.jesus-healer {
-    position: absolute;
-    bottom: 25%;
-    left: 30%;
-    font-size: 4rem;
-    z-index: 2;
-}
-
-.blind-man {
-    position: absolute;
-    bottom: 25%;
-    right: 30%;
-    font-size: 4rem;
-    z-index: 2;
-    transition: transform 0.3s;
-}
-
-.mud {
-    position: absolute;
-    bottom: 15%;
-    left: 45%;
-    font-size: 2rem;
-    z-index: 2;
-    opacity: 0.7;
-}
-
-.healed-eyes {
-    position: absolute;
-    bottom: 35%;
-    right: 28%;
-    font-size: 3rem;
-    opacity: 0;
-    transition: opacity 0.5s;
-    z-index: 3;
-}
-
-@keyframes eyes-blink {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.2); }
-}
-
-/* Cenário da multiplicação dos pães */
-.grass {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 35%;
-    background: linear-gradient(180deg, #A5D6A7, #66BB6A);
-    border-radius: 0 0 20px 20px;
-}
-
-.crowd {
-    position: absolute;
-    bottom: 25%;
-    font-size: 2.5rem;
-    z-index: 2;
-}
-
-.basket {
-    position: absolute;
-    bottom: 20%;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 4rem;
-    z-index: 3;
-    transition: transform 0.3s;
-    cursor: pointer;
-}
-
-.food-items {
-    display: flex;
-    gap: 5px;
-    position: absolute;
-    bottom: 15%;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 4;
-    flex-wrap: wrap;
-    justify-content: center;
-    max-width: 200px;
-}
-
-.food-item {
-    font-size: 2rem;
-    animation: food-pop 0.5s ease-out;
-}
-
-.food-multiplied .food-item {
-    animation: food-pop 0.5s ease-out backwards;
-}
-
-@keyframes food-pop {
-    0% { transform: scale(0); opacity: 0; }
-    100% { transform: scale(1); opacity: 1; }
-}
-
-.jesus-bread {
-    position: absolute;
-    bottom: 40%;
-    left: 20%;
-    font-size: 4rem;
-    z-index: 2;
-}
-
-/* Cenário de andar sobre as águas */
-.stormy-sea {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 50%;
-    background: linear-gradient(180deg, #37474F, #1A237E);
-    border-radius: 0 0 20px 20px;
-    overflow: hidden;
-    transition: background 2s;
-}
-
-.stormy-sea::before {
-    content: '〰️〰️〰️〰️〰️〰️';
-    position: absolute;
-    top: 10px;
-    left: 0;
-    right: 0;
-    font-size: 2rem;
-    color: rgba(255,255,255,0.3);
-    animation: storm-wave 1s linear infinite;
-}
-
-@keyframes storm-wave {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-30px); }
-}
-
-.calm-sea {
-    background: linear-gradient(180deg, #4FC3F7, #0277BD) !important;
-}
-
-.boat-storm {
-    position: absolute;
-    bottom: 35%;
-    left: 20%;
-    font-size: 4rem;
-    z-index: 2;
-    animation: boat-rock 1s ease-in-out infinite;
-}
-
-.jesus-walking {
-    position: absolute;
-    bottom: 35%;
-    left: 30%;
-    font-size: 4rem;
-    z-index: 3;
-    cursor: pointer;
-    transition: transform 2s;
-}
-
-.disciples-scared {
-    position: absolute;
-    bottom: 40%;
-    left: 15%;
-    font-size: 2.5rem;
-    z-index: 2;
-}
-
-.lightning {
-    position: absolute;
-    top: 10px;
-    right: 30px;
-    font-size: 3rem;
-    animation: lightning-flash 2s ease-in-out infinite;
-}
-
-@keyframes lightning-flash {
-    0%, 90%, 100% { opacity: 0; }
-    95% { opacity: 1; }
-}
-
-@keyframes boat-calm {
-    0%, 100% { transform: rotate(0deg); }
-    50% { transform: rotate(2deg); }
-}
-
-/* Cenário de Zaqueu */
-.city-bg {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 35%;
-    background: linear-gradient(180deg, #D7CCC8, #A1887F);
-    border-radius: 0 0 20px 20px;
-}
-
-.tree {
-    position: absolute;
-    bottom: 20%;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 7rem;
-    z-index: 2;
-    cursor: pointer;
-    transition: transform 0.5s;
-    transform-origin: bottom center;
-}
-
-.zaqueu {
-    position: absolute;
-    bottom: 55%;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 3rem;
-    z-index: 3;
-    transition: transform 1s;
-}
-
-.jesus-looks-up {
-    position: absolute;
-    bottom: 5%;
-    left: 20%;
-    font-size: 4rem;
-    z-index: 3;
-}
-
-.house {
-    position: absolute;
-    bottom: 5%;
-    right: 15%;
-    font-size: 4rem;
-    z-index: 2;
-    transition: transform 0.5s, box-shadow 0.5s;
-}
-
-/* Cenário da Entrada em Jerusalém */
-.city-gate {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 40%;
-    background: linear-gradient(180deg, #D7CCC8, #8D6E63);
-    border-radius: 0 0 20px 20px;
-}
-
-.jesus-on-donkey {
-    position: absolute;
-    bottom: 25%;
-    left: 20%;
-    font-size: 4rem;
-    z-index: 2;
-}
-
-@keyframes donkey-walk {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(100px); }
-}
-
-.crowd-cheering {
-    position: absolute;
-    bottom: 35%;
-    font-size: 2.5rem;
-    z-index: 2;
-    animation: crowd-jump 0.8s ease-in-out infinite;
-}
-
-@keyframes crowd-jump {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-}
-
-.palms-group {
-    display: flex;
-    gap: 30px;
-    position: absolute;
-    bottom: 10%;
-    z-index: 3;
-}
-
-.palm {
-    font-size: 3rem;
-    cursor: pointer;
-    transition: transform 0.2s;
-    transform-origin: bottom center;
-}
-
-@keyframes palm-wave {
-    0%, 100% { transform: rotate(-20deg) scale(1.3); }
-    50% { transform: rotate(20deg) scale(1.3); }
-}
-
-.hosana-text {
-    position: absolute;
-    top: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 2rem;
-    font-weight: bold;
-    color: #E65100;
-    background: rgba(255,255,255,0.8);
-    padding: 8px 20px;
-    border-radius: 15px;
-    opacity: 0;
-    transition: opacity 0.5s, transform 0.5s;
-    z-index: 4;
-}
-
-@keyframes hosana-bounce {
-    0%, 100% { transform: translateX(-50%) scale(1.5); }
-    50% { transform: translateX(-50%) scale(1.7); }
-}
-
-/* Cenário da Última Ceia */
-.dinner-room {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 45%;
-    background: linear-gradient(180deg, #6D4C41, #3E2723);
-    border-radius: 0 0 20px 20px;
-}
-
-.table {
-    position: absolute;
-    bottom: 15%;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 5rem;
-    z-index: 2;
-}
-
-.bread {
-    position: absolute;
-    bottom: 30%;
-    left: 35%;
-    font-size: 3rem;
-    z-index: 3;
-    cursor: pointer;
-    transition: transform 0.3s;
-}
-
-.wine {
-    position: absolute;
-    bottom: 30%;
-    right: 35%;
-    font-size: 3rem;
-    z-index: 3;
-    cursor: pointer;
-    transition: transform 0.3s;
-}
-
-.disciples-table {
-    position: absolute;
-    bottom: 40%;
-    font-size: 2.5rem;
-    z-index: 2;
-}
-
-@keyframes disciples-eat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-}
-
-.jesus-at-table {
-    position: absolute;
-    bottom: 50%;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 4rem;
-    z-index: 3;
-}
-
-/* Cenário do amor de Jesus na cruz (suave) */
-.calvary-hill {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 35%;
-    background: linear-gradient(180deg, #A5D6A7, #66BB6A);
-    border-radius: 0 0 20px 20px;
-}
-
-.sky-glow {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: radial-gradient(circle at 50% 40%, rgba(255,215,0,0.3) 0%, transparent 70%);
-    border-radius: 20px;
-    pointer-events: none;
-}
-
-.cross-gentle {
-    position: absolute;
-    bottom: 25%;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 5rem;
-    z-index: 2;
-    transition: box-shadow 1s;
-}
-
-.love-heart {
-    position: absolute;
-    bottom: 20%;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 4rem;
-    z-index: 3;
-    cursor: pointer;
-    transition: transform 0.3s;
-}
-
-@keyframes heart-grow {
-    0%, 100% { transform: translateX(-50%) scale(1.5); }
-    50% { transform: translateX(-50%) scale(1.8); }
-}
-
-.angels-comfort {
-    position: absolute;
-    top: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 3rem;
-    z-index: 2;
-    animation: angel-float 3s ease-in-out infinite;
-}
-
-.yoyo-prays {
-    position: absolute;
-    bottom: 5%;
-    right: 20%;
-    font-size: 3rem;
-    z-index: 3;
-}
-
-@keyframes yoyo-pray {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-}
-
-/* Cenário da Ressurreição */
-.garden-morning {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 40%;
-    background: linear-gradient(180deg, #A5D6A7, #66BB6A);
-    border-radius: 0 0 20px 20px;
-}
-
-.tomb {
-    position: absolute;
-    bottom: 15%;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 6rem;
-    z-index: 2;
-    transition: box-shadow 1s;
-}
-
-.stone {
-    position: absolute;
-    bottom: 20%;
-    left: 35%;
-    font-size: 3rem;
-    z-index: 3;
-    cursor: pointer;
-    transition: transform 0.3s;
-}
-
-.jesus-risen {
-    position: absolute;
-    bottom: 35%;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 4rem;
-    z-index: 4;
-    opacity: 0;
-    transition: opacity 1s, transform 1s;
-}
-
-@keyframes jesus-glow {
-    0%, 100% { filter: drop-shadow(0 0 10px #FFD54F); }
-    50% { filter: drop-shadow(0 0 30px #FFD54F); }
-}
-
-.sun-rise {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    font-size: 4rem;
-    z-index: 1;
-}
-
-@keyframes sun-rise-big {
-    0% { transform: scale(1); }
-    100% { transform: scale(1.5); filter: brightness(1.5); }
-}
-
-.angels-tomb {
-    position: absolute;
-    top: 30px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 3rem;
-    z-index: 2;
-    animation: angel-float 3s ease-in-out infinite;
-}
-
-/* Balão de fala */
-.speech-bubble {
-    background: #fff;
-    border: 4px solid #FFD54F;
-    border-radius: 25px;
-    padding: 18px 22px;
-    font-size: 1.5rem;
-    color: #444;
-    text-align: center;
-    margin-bottom: 15px;
-    position: relative;
-    box-shadow: 0 4px 15px rgba(255,213,79,0.2);
-    min-height: 60px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    line-height: 1.4;
-}
-
-.speech-bubble::before {
-    content: '';
-    position: absolute;
-    top: -15px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 0;
-    border-left: 12px solid transparent;
-    border-right: 12px solid transparent;
-    border-bottom: 15px solid #FFD54F;
-}
-
-.speech-bubble::after {
-    content: '';
-    position: absolute;
-    top: -11px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 0;
-    border-left: 10px solid transparent;
-    border-right: 10px solid transparent;
-    border-bottom: 12px solid #fff;
-}
-
-/* Área de fase */
-.phase-area {
-    background: linear-gradient(135deg, #FFF9C4, #FFF59D);
-    border-radius: 25px;
-    padding: 20px;
-    text-align: center;
-    margin-bottom: 15px;
-    border: 3px solid #FDD835;
-}
-
-.phase-emoji {
-    font-size: 4.5rem;
+    border-radius: 22px;
     margin-bottom: 10px;
+    border: 4px solid #FFD54F;
+    position: relative;
+    overflow: hidden;
+    height: clamp(230px, 50vh, 440px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    background: #e1f5fe;
 }
+.scene-content { position: absolute; inset: 0; }
+.cena-svg { width: 100%; height: 100%; display: block; }
 
-.phase-title {
-    font-size: 1.8rem;
-    font-weight: bold;
-    color: #F57F17;
-    letter-spacing: 2px;
-    margin-bottom: 8px;
-}
-
-.phase-instruction {
-    font-size: 1.3rem;
-    color: #666;
-}
-
-/* Botões grandes */
-.phase-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    margin-bottom: 15px;
-    flex-wrap: wrap;
-}
-
-.big-action-btn {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 18px 25px;
-    border: none;
-    border-radius: 20px;
-    cursor: pointer;
-    font-family: inherit;
-    font-weight: bold;
-    transition: transform 0.15s, box-shadow 0.15s;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
-    min-width: 140px;
-    min-height: 110px;
-    touch-action: manipulation;
-    user-select: none;
-    background: linear-gradient(135deg, #66BB6A, #2E7D32);
-    color: white;
-}
-
-.big-action-btn:hover {
-    transform: scale(1.05);
-}
-
-.big-action-btn:active {
-    transform: scale(0.95);
-}
-
-.btn-emoji {
-    font-size: 3rem;
-    line-height: 1;
-    margin-bottom: 8px;
-}
-
-.btn-text {
-    font-size: 1.4rem;
-    letter-spacing: 2px;
-}
-
-.choice-btn {
-    background: linear-gradient(135deg, #AB47BC, #7B1FA2);
-}
-
-.choice-btn.yes {
-    background: linear-gradient(135deg, #66BB6A, #2E7D32);
-}
-
-.choice-btn.no {
-    background: linear-gradient(135deg, #EF5350, #C62828);
-}
-
-/* Medalhas */
-.jesus-medals {
-    background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
-    border-radius: 20px;
-    padding: 20px;
-}
-
-.jesus-medals h3 {
-    text-align: center;
-    color: #2E7D32;
-    margin-bottom: 15px;
-    font-size: 1.5rem;
-    letter-spacing: 1px;
-}
-
-.medals-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
-    gap: 10px;
-}
-
-.medal {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background: #fff;
-    border-radius: 15px;
-    padding: 10px 8px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    cursor: pointer;
-    transition: transform 0.2s;
-    opacity: 0.6;
-}
-
-.medal:hover {
-    transform: scale(1.05);
-}
-
-.medal.unlocked {
-    opacity: 1;
-    background: #FFF8E1;
-    border: 2px solid #FFD54F;
-}
-
-.medal-emoji {
-    font-size: 2.2rem;
-    line-height: 1;
-    margin-bottom: 5px;
-}
-
-.medal-name {
-    font-size: 0.8rem;
-    font-weight: bold;
-    color: #2E7D32;
-    text-align: center;
-}
-
-/* Efeitos especiais */
-.heart-pop {
-    position: absolute;
-    font-size: 2rem;
-    animation: heart-float 1.5s ease-out forwards;
-    pointer-events: none;
-}
-
-@keyframes heart-float {
-    0% { transform: translateY(0) scale(0.8); opacity: 1; }
-    100% { transform: translateY(-50px) scale(1.5); opacity: 0; }
-}
-
-.light-ray {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 4px;
-    height: 100px;
-    background: linear-gradient(180deg, rgba(255,215,0,0.8), transparent);
-    animation: ray-fall 2s ease-out forwards;
-    pointer-events: none;
-}
-
-@keyframes ray-fall {
-    0% { opacity: 1; transform: translateX(-50%) translateY(-50px); }
-    100% { opacity: 0; transform: translateX(-50%) translateY(50px); }
-}
-
-/* Responsivo */
-@media (max-width: 600px) {
-    .story-dot {
-        width: 45px;
-        height: 45px;
-        font-size: 1.5rem;
-    }
-    
-    .phase-emoji {
-        font-size: 3.5rem;
-    }
-    
-    .phase-title {
-        font-size: 1.5rem;
-    }
-    
-    .big-action-btn {
-        min-width: 120px;
-        min-height: 100px;
-    }
-    
-    .jesus-figure {
-        font-size: 4rem;
-    }
-}
-
-
-/* ===== Correções (parte 1) ===== */
-
-/* Figuras centralizadas sem usar transform: assim as animações e os
-   efeitos do toque não "empurram" a figura para o lado */
-.jesus-in-river, .boat, .basket, .tree, .stable, .cross-gentle, .tomb {
-    transform: none;
-    margin-left: -0.55em;
-}
-.boat { animation: boat-rock 2s ease-in-out infinite; }
-
-/* Depois do toque, a figura para de pulsar e mostra o efeito */
-.interactive-element.done {
-    animation: none;
-    cursor: default;
-}
-
-/* Brilho dourado que acompanha o desenho (sem quadrado amarelo) */
-.glow {
-    filter: drop-shadow(0 0 14px #FFD54F);
-}
-
-/* Natal: bebê Jesus na manjedoura, na frente do estábulo */
-.baby-jesus {
-    position: absolute;
-    bottom: 4%;
-    left: 50%;
-    margin-left: -0.55em;
-    font-size: 3rem;
-    z-index: 3;
-}
-.stable { bottom: 8%; }
-
-/* Cruz: coração ao lado da cruz, não por cima */
-.love-heart {
-    left: 22%;
-    bottom: 12%;
-    transform: none;
-}
-
-/* Título da fase dentro do cenário */
 .scene-title {
     position: absolute;
     top: 10px;
@@ -1246,51 +64,60 @@
     gap: 10px;
     pointer-events: none;
 }
-.scene-title .phase-badge {
+.phase-badge {
     font-size: 1rem;
+    font-weight: bold;
+    color: #E65100;
+    background: #fff;
     padding: 5px 12px;
+    border-radius: 14px;
+    letter-spacing: 1px;
     box-shadow: 0 2px 6px rgba(0,0,0,0.15);
 }
-.scene-title .phase-title {
+.phase-title {
     font-size: 1.3rem;
-    margin: 0;
+    font-weight: bold;
     color: #fff;
-    background: rgba(0,0,0,0.35);
+    background: rgba(0,0,0,0.38);
     padding: 4px 14px;
     border-radius: 14px;
     letter-spacing: 1px;
 }
 
-/* Tudo cabe na tela do notebook: cenário + fala + botão sem rolar */
-.jesus-page .game-header { margin-bottom: 6px; }
-.jesus-page .game-header h1 { font-size: 1.8rem; margin: 0; }
-.jesus-page .game-header .subtitle { display: none; }
-.jesus-game { padding: 8px 10px; }
-.story-progress { gap: 6px; margin-bottom: 8px; }
-.story-dot { width: 40px; height: 40px; font-size: 1.3rem; border-width: 2px; }
-.story-dot.active { transform: scale(1.12); }
-
-.scene-card {
-    padding: 0;
-    min-height: 0;
-    height: clamp(220px, 46vh, 420px);
-    margin-bottom: 10px;
-}
-.scene-content { min-height: 0; height: 100%; }
-
+/* Fala + botões */
 .talk-row {
     display: flex;
     align-items: stretch;
     gap: 12px;
     margin-bottom: 12px;
 }
-.talk-row .speech-bubble {
+.speech-bubble {
     flex: 1;
-    margin: 0;
+    background: #fff;
+    border: 4px solid #FFD54F;
+    border-radius: 22px;
     padding: 10px 16px;
     font-size: 1.3rem;
+    color: #444;
+    text-align: center;
+    position: relative;
+    display: flex;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
     gap: 4px;
+    line-height: 1.35;
+    min-height: 70px;
+}
+.speech-bubble::before {
+    content: '';
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    margin-left: -12px;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-bottom: 15px solid #FFD54F;
 }
 .phase-instruction {
     display: block;
@@ -1299,20 +126,272 @@
     color: #E65100;
 }
 .phase-instruction:empty { display: none; }
-.talk-row .phase-buttons { margin: 0; flex-wrap: nowrap; }
-.talk-row .big-action-btn { min-height: 0; padding: 10px 18px; min-width: 130px; }
-.talk-row .btn-emoji { font-size: 2.2rem; margin-bottom: 4px; }
-.talk-row .btn-text { font-size: 1.1rem; }
 
-/* Espaço para a unicórnio (fica fixa no canto de baixo à esquerda) */
-@media (min-width: 900px) {
-    .jesus-page main.jesus-game { margin-left: 80px; }
+.phase-buttons {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+    flex-wrap: nowrap;
+}
+.big-action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+    transition: transform 0.15s;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    min-width: 120px;
+    touch-action: manipulation;
+    user-select: none;
+    background: linear-gradient(135deg, #66BB6A, #2E7D32);
+    color: #fff;
+}
+.big-action-btn:hover { transform: scale(1.05); }
+.big-action-btn:active { transform: scale(0.95); }
+.btn-emoji { font-size: 2.2rem; line-height: 1; margin-bottom: 4px; }
+.btn-text { font-size: 1.05rem; letter-spacing: 1px; }
+.big-action-btn.ajuda { background: linear-gradient(135deg, #FFCA28, #FF8F00); }
+.big-action-btn.amem { background: linear-gradient(135deg, #BA68C8, #7B1FA2); min-width: 150px; }
+.resposta-btn { background: linear-gradient(135deg, #4FC3F7, #0288D1); min-width: 130px; }
+.resposta-btn .btn-emoji { font-size: 2.4rem; }
+.resposta-btn.certa { background: linear-gradient(135deg, #66BB6A, #2E7D32); transform: scale(1.1); }
+
+.balanca-nao { animation: balanca-nao 0.5s ease-in-out !important; }
+@keyframes balanca-nao {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-6deg); }
+    75% { transform: rotate(6deg); }
 }
 
 @media (max-width: 700px) {
     .talk-row { flex-direction: column; }
-    .talk-row .phase-buttons { justify-content: center; }
+    .phase-buttons { justify-content: center; flex-wrap: wrap; }
 }
 
-/* Anjos abaixo do título da fase */
-.angel { top: 55px; }
+/* Medalhas */
+.jesus-medals {
+    background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+    border-radius: 20px;
+    padding: 14px;
+}
+.jesus-medals h3 { text-align: center; color: #2E7D32; margin: 0 0 10px; font-size: 1.3rem; }
+.medals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+    gap: 8px;
+}
+.medal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #fff;
+    border-radius: 15px;
+    padding: 8px 6px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    cursor: pointer;
+    opacity: 0.55;
+}
+.medal.unlocked { opacity: 1; background: #FFF8E1; border: 2px solid #FFD54F; }
+.medal.coroa.unlocked { background: linear-gradient(135deg, #FFF59D, #FFD54F); }
+.medal.nova { animation: medalha-nova 0.8s ease-out 2; }
+@keyframes medalha-nova { 50% { transform: scale(1.25); } }
+.medal-emoji { font-size: 2rem; line-height: 1; margin-bottom: 4px; }
+.medal-name { font-size: 0.72rem; font-weight: bold; color: #2E7D32; text-align: center; }
+
+/* Efeitos sobre o cenário */
+.heart-pop {
+    position: absolute;
+    font-size: 2rem;
+    animation: heart-float 1.5s ease-out forwards;
+    pointer-events: none;
+    z-index: 6;
+}
+@keyframes heart-float {
+    0% { transform: translateY(0) scale(0.8); opacity: 1; }
+    100% { transform: translateY(-50px) scale(1.5); opacity: 0; }
+}
+.light-ray {
+    position: absolute;
+    top: 0;
+    width: 4px;
+    height: 100px;
+    background: linear-gradient(180deg, rgba(255,215,0,0.8), transparent);
+    animation: ray-fall 2s ease-out forwards;
+    pointer-events: none;
+    z-index: 6;
+}
+@keyframes ray-fall {
+    0% { opacity: 1; transform: translateY(-50px); }
+    100% { opacity: 0; transform: translateY(80px); }
+}
+
+/* ===== Desenhos: regras gerais ===== */
+.cena-svg .mover, .cena-svg .alvo, .cena-svg .pomba, .cena-svg .magos, .cena-svg .raios,
+.cena-svg .flutua, .cena-svg .salta, .cena-svg .balanca-ramo, .cena-svg .barco-balanca,
+.cena-svg .jesus-anda, .cena-svg .jesus-vivo, .cena-svg .anjo-tumulo, .cena-svg .coracao-pop,
+.cena-svg .pao-a, .cena-svg .pao-b, .cena-svg .bengala, .cena-svg .hosana {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+.cena-svg .mover { transition: transform 0.9s ease-in-out, opacity 0.9s; }
+
+/* O que dá para tocar pulsa devagar; depois de 9 s parado, pula para chamar atenção */
+.cena-svg .alvo { cursor: pointer; animation: pulsar 1.8s ease-in-out infinite; }
+.cena-svg .feito .alvo, .cena-svg.fim .alvo { animation: none; cursor: default; }
+.cena-svg.mostrar-dica .alvo { animation: dica 0.7s ease-in-out infinite; }
+.cena-svg.mostrar-dica .feito .alvo { animation: none; }
+@keyframes pulsar { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@keyframes dica { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-12px) scale(1.12); } }
+
+/* Pessoas: pose alternativa (braços para cima, abraço) depois do toque */
+.cena-svg .pose-b { display: none; }
+.cena-svg .feito .tem-alt .pose-b { display: inline; }
+.cena-svg .feito .tem-alt .pose-a { display: none; }
+
+.cena-svg .pisca { animation: pisca 2.4s ease-in-out infinite; }
+@keyframes pisca { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+.cena-svg .ondas { animation: ondas 3s linear infinite; }
+@keyframes ondas { from { transform: translateX(0); } to { transform: translateX(-120px); } }
+.cena-svg .flutua { animation: flutua 2.6s ease-in-out infinite; }
+@keyframes flutua { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.cena-svg .salta { animation: salta 3s ease-in-out infinite; }
+@keyframes salta { 0%, 60%, 100% { transform: translateY(20px); opacity: 0; } 75% { transform: translateY(-20px) rotate(-20deg); opacity: 1; } 90% { transform: translateY(10px) rotate(20deg); opacity: 1; } }
+
+/* ===== 1. Nascimento ===== */
+.cena-nascimento .estrela-guia { transition: transform 1.2s ease-in-out; }
+.cena-nascimento.passo-1 .estrela-guia { transform: translate(130px, -15px); }
+.cena-nascimento.passo-2 .estrela-guia { transform: translate(260px, -30px); }
+.cena-nascimento.passo-3 .estrela-guia { transform: translate(390px, -5px) scale(1.15); }
+.cena-nascimento .raios { opacity: 0; transition: opacity 1s; }
+.cena-nascimento.fim .raios { opacity: 1; animation: girar 8s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+.cena-nascimento .magos { transition: transform 1.2s ease-in-out; }
+.cena-nascimento.passo-1 .magos { transform: translateX(90px); }
+.cena-nascimento.passo-2 .magos { transform: translateX(180px); }
+.cena-nascimento.passo-3 .magos { transform: translateX(255px); }
+.cena-nascimento .luz-presepio { opacity: 0.35; transition: opacity 1.5s; }
+.cena-nascimento.fim .luz-presepio { opacity: 1; }
+
+/* ===== 2. Batismo ===== */
+.cena-batismo .ceu-aberto rect { transition: opacity 1.2s; }
+.cena-batismo.passo-1 .ceu-aberto rect { opacity: 0.35 !important; }
+.cena-batismo.passo-2 .ceu-aberto rect { opacity: 0.7 !important; }
+.cena-batismo .nuvem-alvo { transition: transform 1s, opacity 1s; }
+.cena-batismo.passo-1 .nuvem-alvo { transform: translateY(-14px) scale(1.08); }
+.cena-batismo.passo-2 .nuvem-alvo { transform: translateY(-30px) scale(1.15); opacity: 0.75; }
+.cena-batismo.passo-3 .nuvem-alvo { opacity: 0.45; }
+.cena-batismo .feixe { transition: opacity 1.2s; }
+.cena-batismo.passo-2 .feixe { opacity: 0.35; }
+.cena-batismo.fim .feixe { opacity: 0.55; }
+.cena-batismo .pomba { opacity: 0; transform: translateY(-60px); transition: transform 2s ease-out, opacity 1s; }
+.cena-batismo.fim .pomba { opacity: 1; transform: translateY(80px); }
+
+/* ===== 3. Deserto ===== */
+.cena-deserto .anjos { opacity: 0; transition: opacity 1.5s; }
+.cena-deserto.fim .anjos { opacity: 1; }
+.cena-deserto.fim .escolha-pao { opacity: 0.35; }
+.cena-deserto .feito .escolha-palavra { transform: translateY(-20px) scale(1.25); }
+
+/* ===== 4. Pescadores ===== */
+.cena-pescadores .feito .segue { transform: translateX(-50px) translateY(-6px); }
+
+/* ===== 5. Monte ===== */
+.cena-monte .coracao-pop { opacity: 0; transform: scale(0.2); transition: transform 0.6s, opacity 0.6s; }
+.cena-monte .feito .coracao-pop { opacity: 1; transform: scale(1); }
+
+/* ===== 6. Crianças ===== */
+.cena-criancas .feito .corre { transform: translateX(var(--dx, 0)); }
+
+/* ===== 7. Cura do cego ===== */
+.cena-curaciego .jesus-anda { transition: transform 1.2s ease-in-out; }
+.cena-curaciego.passo-1 .jesus-anda { transform: translateX(260px); }
+.cena-curaciego .brilhos { opacity: 0; transition: opacity 0.6s; }
+.cena-curaciego.passo-2 .brilhos { opacity: 1; animation: pisca 0.8s ease-in-out infinite; }
+.cena-curaciego.fim .brilhos { opacity: 0; animation: none; }
+.cena-curaciego .cego .olhos-abertos { display: none; }
+.cena-curaciego.fim .cego .olhos-abertos { display: inline; }
+.cena-curaciego.fim .cego .olhos-fechados { display: none; }
+.cena-curaciego.fim .cego .pose-a { display: none; }
+.cena-curaciego.fim .cego .pose-b { display: inline; }
+.cena-curaciego .bengala { transition: transform 0.8s, opacity 0.8s; transform-origin: bottom center; }
+.cena-curaciego.fim .bengala { transform: rotate(70deg); opacity: 0.6; }
+
+/* ===== 8. Pães e peixes ===== */
+.cena-paes .comida { opacity: 0; transform: scale(0.2); transform-box: fill-box; transform-origin: center; transition: transform 0.5s, opacity 0.5s; }
+.cena-paes.passo-1 .c1, .cena-paes.passo-2 .c2, .cena-paes.passo-3 .c3,
+.cena-paes.passo-4 .c4, .cena-paes.passo-5 .c5 { opacity: 1; transform: scale(1); }
+.cena-paes .cestos-fim { opacity: 0; transition: opacity 1.2s; }
+.cena-paes.fim .cestos-fim { opacity: 1; }
+.cena-paes.fim .multidao .pose-a { display: none; }
+.cena-paes.fim .multidao .pose-b { display: inline; }
+
+/* ===== 9. Jesus anda sobre a água ===== */
+.cena-aguas .jesus-alvo { transition: transform 1.2s ease-in-out; }
+.cena-aguas.passo-1 .jesus-alvo { transform: translateX(140px); }
+.cena-aguas.passo-2 .jesus-alvo { transform: translateX(280px); }
+.cena-aguas.passo-3 .jesus-alvo { transform: translateX(420px); }
+.cena-aguas .ondas-fortes { animation: ondas 1.6s linear infinite; }
+.cena-aguas.fim .ondas-fortes { animation-duration: 8s; opacity: 0.4; }
+.cena-aguas .barco-balanca { animation: barco 1.4s ease-in-out infinite; }
+.cena-aguas.fim .barco-balanca { animation: none; }
+@keyframes barco { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+.cena-aguas .raio { animation: relampago 3s step-end infinite; }
+@keyframes relampago { 0%, 100% { opacity: 0; } 50% { opacity: 1; } 55% { opacity: 0; } }
+.cena-aguas .tempestade, .cena-aguas .calma { transition: opacity 1.5s; }
+.cena-aguas .calma { opacity: 0; }
+.cena-aguas.fim .calma { opacity: 1; }
+.cena-aguas.fim .tempestade { opacity: 0; }
+
+/* ===== 10. Zaqueu ===== */
+.cena-zaqueu .zaqueu-alvo { transition: transform 1s ease-in-out; }
+.cena-zaqueu.passo-1 .zaqueu-alvo { transform: translate(-30px, 60px); }
+.cena-zaqueu.passo-2 .zaqueu-alvo { transform: translate(-60px, 120px); }
+.cena-zaqueu.passo-3 .zaqueu-alvo { transform: translate(-150px, 170px) scale(1.15); }
+.cena-zaqueu.fim .zaqueu-alvo .pose-a { display: none; }
+.cena-zaqueu.fim .zaqueu-alvo .pose-b { display: inline; }
+.cena-zaqueu .casa-luz { opacity: 0; transition: opacity 1.5s; }
+.cena-zaqueu.fim .casa-luz { opacity: 1; }
+
+/* ===== 11. Jerusalém ===== */
+.cena-jerusalem .balanca-ramo { transform-origin: bottom center; }
+.cena-jerusalem .feito .balanca-ramo { animation: ramo 0.9s ease-in-out infinite; }
+@keyframes ramo { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg) translateY(-6px); } }
+.cena-jerusalem .hosana { opacity: 0; transform: scale(0.3); transition: transform 0.6s, opacity 0.6s; }
+.cena-jerusalem.fim .hosana { opacity: 1; transform: scale(1); }
+
+/* ===== 12. Ceia ===== */
+.cena-ceia .pao-a, .cena-ceia .pao-b { transition: transform 0.8s; }
+.cena-ceia .feito .pao-a { transform: translate(-10px, -4px) rotate(-15deg); }
+.cena-ceia .feito .pao-b { transform: translate(10px, -4px) rotate(15deg); }
+.cena-ceia .feito .calice-alvo { transform: translateY(-14px) scale(1.15); }
+.cena-ceia .luz-ceia { opacity: 0.15; transition: opacity 1.5s; }
+.cena-ceia.passo-1 .luz-ceia { opacity: 0.5; }
+.cena-ceia.fim .luz-ceia { opacity: 1; }
+
+/* ===== 13. Cruz ===== */
+.cena-cruz .feito .coracao-alvo { transform: translate(var(--vx, 0), var(--vy, 0)) scale(0.3); opacity: 0; transition: transform 1.2s ease-in, opacity 1.2s ease-in; }
+.cena-cruz .amor-grande { opacity: 0.12; transition: opacity 1.2s; }
+.cena-cruz.passo-1 .amor-grande { opacity: 0.4; }
+.cena-cruz.passo-2 .amor-grande { opacity: 0.7; }
+.cena-cruz.fim .amor-grande { opacity: 1; }
+
+/* ===== 14. Ressurreição ===== */
+.cena-ressurreicao .pedra-alvo { transition: transform 1.1s ease-in-out; }
+.cena-ressurreicao.passo-1 .pedra-alvo { transform: translateX(60px) rotate(70deg); }
+.cena-ressurreicao.passo-2 .pedra-alvo { transform: translateX(120px) rotate(140deg); }
+.cena-ressurreicao.passo-3 .pedra-alvo { transform: translateX(185px) rotate(220deg); }
+.cena-ressurreicao .tumulo-luz { opacity: 0; transition: opacity 1.5s; }
+.cena-ressurreicao.fim .tumulo-luz { opacity: 0.85; }
+.cena-ressurreicao .anjo-tumulo { opacity: 0; transition: opacity 1.2s; }
+.cena-ressurreicao.passo-2 .anjo-tumulo { opacity: 1; }
+.cena-ressurreicao .jesus-vivo { opacity: 0; transform: translateY(20px); transition: opacity 1.5s 0.5s, transform 1.5s 0.5s; }
+.cena-ressurreicao.fim .jesus-vivo { opacity: 1; transform: translateY(0); }
+
+/* ===== Final ===== */
+.scene-card.cena-final { border-color: #BA68C8; }

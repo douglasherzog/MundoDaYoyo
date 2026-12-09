@@ -1,801 +1,501 @@
 // MEU AMIGO JESUS - Jornada interativa do evangelho
+// Cada fase: história -> minijogo no cenário -> pergunta -> oração -> próxima.
+// Desenhos em jesus-desenhos.js (JD.cenario). As etapas do minijogo viram
+// classes no <svg> (passo-1, passo-2... e fim) e o CSS mostra cada mudança.
 
 const FASES = [
     {
-        id: 'nascimento',
-        numero: 1,
-        emoji: '⭐',
-        titulo: 'JESUS NASCE',
-        fala: 'Yoyo, eu nasci em Belém! Uma estrela brilhante me mostrou para os Reis Magos! ✨',
-        instrucao: 'Toque na estrela para guiar os Reis Magos!',
-        cenario: 'nascimento',
-        acao: 'clicar-estrela',
-        medalha: 'amigo_jesus',
-        som: 'Brilha brilha estrelinha!'
+        id: 'nascimento', emoji: '⭐', titulo: 'JESUS NASCE', medalha: 'amigo_jesus',
+        fala: 'Yoyo, eu nasci em Belém, numa manjedoura! Uma estrela brilhante guiou os Reis Magos até mim! ✨',
+        instrucao: 'Toque na estrela 3 vezes para guiar os Reis Magos!',
+        jogo: { modo: 'repetir', vezes: 3 },
+        som: 'Os Reis Magos encontraram Jesus!',
+        pergunta: { texto: 'O que guiou os Reis Magos até Jesus?', certa: 0, opcoes: [['⭐', 'A estrela'], ['🌙', 'A lua'], ['☁️', 'A nuvem']] },
+        oracao: 'Obrigada, Jesus, por ter vindo ao mundo!',
+        musica: [523, 587, 659, 784, 659]
     },
     {
-        id: 'batismo',
-        numero: 2,
-        emoji: '💧',
-        titulo: 'JESUS É BATIZADO',
-        fala: 'João me batizou no rio! O Espírito Santo desceu como uma pomba! 🕊️',
-        instrucao: 'Toque em Jesus para mergulhar no rio!',
-        cenario: 'batismo',
-        acao: 'clicar-jesus',
-        medalha: 'batismo',
-        som: 'Glória a Deus!'
+        id: 'batismo', emoji: '💧', titulo: 'JESUS É BATIZADO', medalha: 'batismo',
+        fala: 'João me batizou no rio Jordão. O céu se abriu, o Espírito Santo desceu como uma pomba, e Deus disse: este é o meu Filho amado! 🕊️',
+        instrucao: 'Toque na nuvem 3 vezes para o céu se abrir!',
+        jogo: { modo: 'repetir', vezes: 3 },
+        som: 'Este é o meu Filho amado!',
+        pergunta: { texto: 'Que bichinho desceu do céu quando Jesus foi batizado?', certa: 0, opcoes: [['🕊️', 'A pomba'], ['🐸', 'O sapo'], ['🐟', 'O peixe']] },
+        oracao: 'Obrigada, Papai do Céu, porque eu também sou sua filha amada!',
+        musica: [392, 440, 494, 523, 587]
     },
     {
-        id: 'deserto',
-        numero: 3,
-        emoji: '🪨',
-        titulo: 'JESUS NO DESERTO',
-        fala: 'No deserto, o mal me ofereceu comida, mas eu escolhi obedecer a Deus! 📖',
-        instrucao: 'Escolha: comida ou Bíblia?',
-        cenario: 'deserto',
-        acao: 'escolha',
-        medalha: 'obediente',
-        som: 'Eu escolho Deus!'
+        id: 'deserto', emoji: '🪨', titulo: 'JESUS NO DESERTO', medalha: 'obediente',
+        fala: 'No deserto, eu fiquei com muita fome. Mas eu escolhi obedecer a Deus, porque a Palavra de Deus alimenta o coração! 📖',
+        instrucao: 'O que Jesus escolheu? O pão ou a Palavra de Deus?',
+        jogo: { modo: 'escolha', certa: 'palavra', errada: 'Nem só de pão vive a gente! Escolha a Palavra de Deus! 📖' },
+        som: 'Eu escolho a Palavra de Deus!',
+        pergunta: { texto: 'O que alimenta o nosso coração?', certa: 0, opcoes: [['📖', 'A Palavra de Deus'], ['🍬', 'A bala'], ['🍕', 'A pizza']] },
+        oracao: 'Jesus, me ajuda a escolher sempre o que é certo!',
+        musica: [330, 392, 440, 392, 523]
     },
     {
-        id: 'pescadores',
-        numero: 4,
-        emoji: '🎣',
-        titulo: 'PESCADORES DE HOMENS',
+        id: 'pescadores', emoji: '🎣', titulo: 'PESCADORES DE GENTE', medalha: 'discipulo',
         fala: 'Eu chamei meus amigos pescadores: Pedro, André, Tiago e João! Venham comigo! 🎣',
-        instrucao: 'Toque nos pescadores para eles seguirem Jesus!',
-        cenario: 'pescadores',
-        acao: 'clicar-pescadores',
-        medalha: 'discipulo',
-        som: 'Vamos seguir Jesus!'
+        instrucao: 'Toque nos 4 pescadores para eles seguirem Jesus!',
+        jogo: { modo: 'cada', vezes: 4, contar: true },
+        som: 'Vamos seguir Jesus!',
+        pergunta: { texto: 'Qual era o trabalho dos amigos de Jesus?', certa: 0, opcoes: [['🎣', 'Pescar'], ['🚗', 'Dirigir'], ['🎨', 'Pintar']] },
+        oracao: 'Jesus, eu quero seguir você!',
+        musica: [523, 659, 587, 698, 659]
     },
     {
-        id: 'bemaventurancas',
-        numero: 5,
-        emoji: '😊',
-        titulo: 'JESUS ENSINA',
-        fala: 'Eu ensinei no monte: felizes são os que amam a Deus e aos outros! 😊',
-        instrucao: 'Toque nas crianças para abraçar o amor de Jesus!',
-        cenario: 'monte',
-        acao: 'clicar-criancas',
-        medalha: 'abençoada',
-        som: 'Eu sou feliz com Jesus!'
+        id: 'monte', emoji: '⛰️', titulo: 'JESUS ENSINA NO MONTE', medalha: 'abencoada',
+        fala: 'Eu ensinei o povo no monte: felizes são os que têm um coração bondoso e espalham a paz! 😊',
+        instrucao: 'Toque nas 4 pessoas para encher o coração delas de alegria!',
+        jogo: { modo: 'cada', vezes: 4, contar: true },
+        som: 'Eu sou feliz com Jesus!',
+        pergunta: { texto: 'Onde Jesus ensinou o povo?', certa: 0, opcoes: [['⛰️', 'No monte'], ['🏖️', 'Na praia'], ['🏫', 'Na escola']] },
+        oracao: 'Jesus, me dá um coração bondoso!',
+        musica: [440, 494, 523, 587, 523]
     },
     {
-        id: 'curaciego',
-        numero: 6,
-        emoji: '👁️',
-        titulo: 'JESUS CURA',
-        fala: 'Eu curei um cego com amor! Jesus cuida de todos! ✨',
-        instrucao: 'Toque no cego para Jesus fazer o milagre!',
-        cenario: 'curaciego',
-        acao: 'clicar-cego',
-        medalha: 'milagre',
-        som: 'Agora eu vejo!'
+        id: 'criancas', emoji: '🧒', titulo: 'JESUS AMA AS CRIANÇAS', medalha: 'criancas',
+        fala: 'Eu disse: deixem as crianças virem até mim! Eu amo muito as crianças, e amo você, Yoyo! 🤗',
+        instrucao: 'Toque nas 4 crianças para elas ganharem um abraço de Jesus!',
+        jogo: { modo: 'cada', vezes: 4, contar: true },
+        som: 'Jesus me abraça!',
+        pergunta: { texto: 'Quem Jesus chamou para perto dele?', certa: 0, opcoes: [['🧒', 'As crianças'], ['🦁', 'O leão'], ['🤖', 'O robô']] },
+        oracao: 'Obrigada, Jesus, porque você me ama e me abraça!',
+        musica: [587, 659, 784, 659, 587]
     },
     {
-        id: 'paes',
-        numero: 7,
-        emoji: '🍞',
-        titulo: 'JESUS MULTIPLICA',
-        fala: 'Com poucos pães e peixes, eu alimentei muitas pessoas! 🍞🐟',
-        instrucao: 'Toque nos pães e peixes para multiplicar a comida!',
-        cenario: 'paes',
-        acao: 'clicar-paes',
-        medalha: 'compaixao',
-        som: 'Obrigado, Jesus!'
+        id: 'curaciego', emoji: '👁️', titulo: 'JESUS CURA', medalha: 'milagre',
+        fala: 'Um homem não conseguia enxergar. Eu tive compaixão dele, toquei nos seus olhos, e ele passou a ver! ✨',
+        instrucao: 'Toque no homem 3 vezes para Jesus fazer o milagre!',
+        jogo: { modo: 'repetir', vezes: 3 },
+        som: 'Agora eu vejo!',
+        pergunta: { texto: 'O que o homem conseguiu fazer depois do milagre?', certa: 0, opcoes: [['👀', 'Ver'], ['💤', 'Dormir'], ['🍦', 'Tomar sorvete']] },
+        oracao: 'Jesus, cuida de quem está doentinho!',
+        musica: [392, 523, 659, 784, 1047]
     },
     {
-        id: 'aguas',
-        numero: 8,
-        emoji: '🌊',
-        titulo: 'JESUS ANDA SOBRE A ÁGUA',
-        fala: 'Eu andei sobre o mar para chegar até meus amigos! Não tenham medo! 🌊',
-        instrucao: 'Toque no mar para Jesus caminhar sobre as águas!',
-        cenario: 'aguas',
-        acao: 'clicar-aguas',
-        medalha: 'fe',
-        som: 'Jesus tem poder!'
+        id: 'paes', emoji: '🍞', titulo: 'JESUS MULTIPLICA', medalha: 'compaixao',
+        fala: 'Um menino me deu cinco pães e dois peixinhos. Eu agradeci a Deus, e deu comida para todo mundo! Ainda sobraram doze cestos! 🍞🐟',
+        instrucao: 'Toque no cesto 5 vezes para multiplicar a comida!',
+        jogo: { modo: 'repetir', vezes: 5, contar: true },
+        som: 'Obrigado, Jesus!',
+        pergunta: { texto: 'Quantos peixinhos o menino tinha?', certa: 1, opcoes: [['🐟', 'Um'], ['🐟🐟', 'Dois'], ['🐟🐟🐟🐟🐟', 'Cinco']] },
+        oracao: 'Obrigada, Jesus, pela comida de cada dia!',
+        musica: [523, 523, 587, 659, 784]
     },
     {
-        id: 'zaqueu',
-        numero: 9,
-        emoji: '🌳',
-        titulo: 'ZAQUEU SOBE NA ÁRVORE',
-        fala: 'Zaqueu era pequeno e subiu em uma árvore para me ver! Eu disse: vou na sua casa! 🌳',
-        instrucao: 'Toque na árvore para abaixar Zaqueu!',
-        cenario: 'zaqueu',
-        acao: 'clicar-arvore',
-        medalha: 'amigo',
-        som: 'Jesus vem na minha casa!'
+        id: 'aguas', emoji: '🌊', titulo: 'JESUS ANDA SOBRE A ÁGUA', medalha: 'fe',
+        fala: 'Meus amigos estavam no barco, com medo da tempestade. Eu fui andando sobre a água e disse: coragem, sou eu, não tenham medo! 🌊',
+        instrucao: 'Toque em Jesus 3 vezes para ele chegar até o barco!',
+        jogo: { modo: 'repetir', vezes: 3 },
+        som: 'Jesus acalmou o mar!',
+        pergunta: { texto: 'Onde Jesus andou?', certa: 0, opcoes: [['🌊', 'Sobre a água'], ['☁️', 'Nas nuvens'], ['🌳', 'Na árvore']] },
+        oracao: 'Jesus, quando eu tiver medo, você está comigo!',
+        musica: [330, 392, 494, 587, 659]
     },
     {
-        id: 'jerusalem',
-        numero: 10,
-        emoji: '🌿',
-        titulo: 'ENTRADA EM JERUSALÉM',
-        fala: 'As pessoas me receberam com alegria! Elas gritavam: Hosana! O Rei está chegando! 🌿',
-        instrucao: 'Toque nos ramos para agitar e dizer Hosana!',
-        cenario: 'jerusalem',
-        acao: 'clicar-ramos',
-        medalha: 'hosana',
-        som: 'Hosana! Hosana!'
+        id: 'zaqueu', emoji: '🌳', titulo: 'ZAQUEU SOBE NA ÁRVORE', medalha: 'amigo',
+        fala: 'Zaqueu era baixinho e subiu numa árvore para me ver! Eu disse: Zaqueu, desça depressa, hoje eu vou na sua casa! 🌳',
+        instrucao: 'Toque no Zaqueu 3 vezes para ele descer da árvore!',
+        jogo: { modo: 'repetir', vezes: 3 },
+        som: 'Jesus vem na minha casa!',
+        pergunta: { texto: 'Onde o Zaqueu subiu?', certa: 0, opcoes: [['🌳', 'Na árvore'], ['🏠', 'No telhado'], ['🐴', 'No cavalo']] },
+        oracao: 'Jesus, vem morar no meu coração!',
+        musica: [523, 494, 440, 494, 523]
     },
     {
-        id: 'ceia',
-        numero: 11,
-        emoji: '🍞',
-        titulo: 'A ÚLTIMA CEIA',
-        fala: 'Eu partilhei pão e vinho com meus amigos. Eles devem lembrar de mim sempre! 🍞🍷',
-        instrucao: 'Toque no pão e no vinho para partilhar com Jesus!',
-        cenario: 'ceia',
-        acao: 'clicar-ceia',
-        medalha: 'ceia',
-        som: 'Eu lembro de você, Jesus!'
+        id: 'jerusalem', emoji: '🌿', titulo: 'ENTRADA EM JERUSALÉM', medalha: 'hosana',
+        fala: 'Eu entrei em Jerusalém montado num jumentinho. O povo balançava ramos e gritava: Hosana! Bendito o Rei! 🌿',
+        instrucao: 'Toque nas 4 pessoas para elas balançarem os ramos!',
+        jogo: { modo: 'cada', vezes: 4, contar: true },
+        som: 'Hosana! Hosana!',
+        pergunta: { texto: 'Em que bichinho Jesus entrou em Jerusalém?', certa: 0, opcoes: [['🐴', 'No jumentinho'], ['🐘', 'No elefante'], ['🦒', 'Na girafa']] },
+        oracao: 'Hosana! Jesus é o meu Rei!',
+        musica: [659, 784, 880, 784, 1047]
     },
     {
-        id: 'cruz',
-        numero: 12,
-        emoji: '✝️',
-        titulo: 'JESUS NOS AMA',
-        fala: 'Eu sofri muito, mas foi porque amo muito você, Yoyo. O amor de Jesus é maior que tudo! 💜',
-        instrucao: 'Toque no coração para sentir o amor de Jesus!',
-        cenario: 'cruz',
-        acao: 'clicar-coracao',
-        medalha: 'amor_maior',
-        som: 'Jesus me ama!'
+        id: 'ceia', emoji: '🍷', titulo: 'A ÚLTIMA CEIA', medalha: 'ceia',
+        fala: 'Na ceia, eu reparti o pão e o cálice com meus amigos e disse: façam isso para lembrar de mim! 🍞',
+        instrucao: 'Toque no pão e no cálice para repartir com Jesus!',
+        jogo: { modo: 'cada', vezes: 2 },
+        som: 'Eu lembro de você, Jesus!',
+        pergunta: { texto: 'O que Jesus repartiu com os amigos?', certa: 0, opcoes: [['🍞', 'O pão'], ['🍕', 'A pizza'], ['🍦', 'O sorvete']] },
+        oracao: 'Jesus, eu quero lembrar sempre de você!',
+        musica: [440, 523, 494, 440, 392]
     },
     {
-        id: 'ressurreicao',
-        numero: 13,
-        emoji: '🌅',
-        titulo: 'JESUS RESSUSCITOU',
-        fala: 'No terceiro dia, eu voltei! A morte não venceu! Jesus vive para sempre! ✨',
-        instrucao: 'Toque na pedra para ver o túmulo vazio!',
-        cenario: 'ressurreicao',
-        acao: 'clicar-pedra',
-        medalha: 'ressurreicao',
-        som: 'Jesus vive! Aleluia!'
+        id: 'cruz', emoji: '✝️', titulo: 'JESUS NOS AMA', medalha: 'amor_maior',
+        fala: 'Na cruz, eu dei a minha vida por amor a você, Yoyo, e a todas as pessoas. O meu amor é maior que tudo! 💜',
+        instrucao: 'Toque nos 3 corações para sentir o amor de Jesus!',
+        jogo: { modo: 'cada', vezes: 3 },
+        som: 'Jesus me ama!',
+        pergunta: { texto: 'Por que Jesus deu a vida por nós?', certa: 0, opcoes: [['💖', 'Por amor'], ['😠', 'Por raiva'], ['💰', 'Por dinheiro']] },
+        oracao: 'Obrigada, Jesus, pelo seu amor tão grande!',
+        musica: [392, 440, 392, 349, 392]
+    },
+    {
+        id: 'ressurreicao', emoji: '🌅', titulo: 'JESUS RESSUSCITOU', medalha: 'ressurreicao',
+        fala: 'No terceiro dia, a pedra foi tirada e o túmulo ficou vazio! O anjo disse: ele não está aqui, ressuscitou! Jesus vive para sempre! ✨',
+        instrucao: 'Toque na pedra 3 vezes para ver o túmulo vazio!',
+        jogo: { modo: 'repetir', vezes: 3 },
+        som: 'Jesus vive! Aleluia!',
+        pergunta: { texto: 'Jesus está vivo?', certa: 0, opcoes: [['🙌', 'Sim, Jesus vive!'], ['🙁', 'Não']] },
+        oracao: 'Jesus vive! Obrigada porque você é meu amigo para sempre!',
+        musica: [523, 659, 784, 1047, 1319]
     }
 ];
 
 const MEDALHAS = [
-    { id: 'amigo_jesus', nome: 'AMIGO JESUS', emoji: '✝️' },
-    { id: 'batismo', nome: 'BATIZADO', emoji: '💧' },
+    { id: 'amigo_jesus', nome: 'AMIGA DE JESUS', emoji: '⭐' },
+    { id: 'batismo', nome: 'FILHA AMADA', emoji: '🕊️' },
     { id: 'obediente', nome: 'OBEDIENTE', emoji: '📖' },
-    { id: 'discipulo', nome: 'DISCÍPULO', emoji: '🎣' },
-    { id: 'abençoada', nome: 'ABENÇOADA', emoji: '😊' },
+    { id: 'discipulo', nome: 'DISCÍPULA', emoji: '🎣' },
+    { id: 'abencoada', nome: 'ABENÇOADA', emoji: '😊' },
+    { id: 'criancas', nome: 'ABRAÇO', emoji: '🤗' },
     { id: 'milagre', nome: 'MILAGRE', emoji: '✨' },
-    { id: 'compaixao', nome: 'AMOR', emoji: '💖' },
-    { id: 'fe', nome: 'FÉ', emoji: '🌊' },
-    { id: 'amigo', nome: 'AMIGO', emoji: '🌳' },
+    { id: 'compaixao', nome: 'PARTILHA', emoji: '🍞' },
+    { id: 'fe', nome: 'CORAGEM', emoji: '🌊' },
+    { id: 'amigo', nome: 'AMIZADE', emoji: '🌳' },
     { id: 'hosana', nome: 'HOSANA', emoji: '🌿' },
-    { id: 'ceia', nome: 'CEIA', emoji: '🍞' },
+    { id: 'ceia', nome: 'LEMBRANÇA', emoji: '🍷' },
     { id: 'amor_maior', nome: 'AMOR MAIOR', emoji: '💜' },
-    { id: 'ressurreicao', nome: 'RESSURREIÇÃO', emoji: '🌅' },
+    { id: 'ressurreicao', nome: 'JESUS VIVE', emoji: '🌅' }
 ];
+const MEDALHA_FINAL = { id: 'coroa', nome: 'COROA DA JORNADA', emoji: '👑' };
 
-let estado = {
-    faseIndex: 0,
-    medalhas: []
-};
+const NUMEROS = ['Um!', 'Dois!', 'Três!', 'Quatro!', 'Cinco!'];
 
-// A acao de cada fase so vale uma vez por visita (evita estrelas infinitas)
-let acaoFeitaNaFase = false;
+// ---------- Estado ----------
+const CHAVE = 'mundodayoyo-jesus';
+let estado = { faseIndex: 0, medalhas: [], concluidas: [] };
+let etapa = 'historia';   // historia | jogo | pergunta | oracao | fim
+let passos = 0;
+let feitos = {};
+let timerDica = null;
 
 function carregarEstado() {
     try {
-        const salvo = localStorage.getItem('mundodayoyo-jesus');
-        if (salvo) {
-            const dados = JSON.parse(salvo);
+        const d = JSON.parse(localStorage.getItem(CHAVE));
+        if (d) {
+            const lista = (v) => Array.isArray(v) ? v : [];
             return {
-                faseIndex: Math.min(Math.max(parseInt(dados.faseIndex, 10) || 0, 0), FASES.length - 1),
-                medalhas: Array.isArray(dados.medalhas) ? dados.medalhas : []
+                faseIndex: Math.min(Math.max(parseInt(d.faseIndex, 10) || 0, 0), FASES.length - 1),
+                medalhas: lista(d.medalhas),
+                concluidas: lista(d.concluidas)
             };
         }
-    } catch (e) { console.log('Erro ao carregar', e); }
+    } catch (e) { /* ignora */ }
     return estado;
 }
-
 function salvarEstado() {
-    try {
-        localStorage.setItem('mundodayoyo-jesus', JSON.stringify(estado));
-    } catch (e) { /* ignora */ }
+    try { localStorage.setItem(CHAVE, JSON.stringify(estado)); } catch (e) { /* ignora */ }
 }
 
-function atualizarTela() {
-    const fase = FASES[estado.faseIndex];
-    if (!fase) return;
+const $ = (id) => document.getElementById(id);
 
-    acaoFeitaNaFase = false;
-    document.getElementById('phase-badge').textContent = 'FASE ' + fase.numero;
-    document.getElementById('phase-title').textContent = fase.titulo;
-    document.getElementById('phase-instruction').textContent = fase.instrucao;
+// ---------- Música e sons ----------
+function tocarMusicaFase(notas) {
+    if (typeof playTone !== 'function' || !notas) return;
+    notas.forEach((f, i) => setTimeout(() => playTone(f, 0.35, 'triangle', 0.12), i * 260));
+}
+function somToque() { if (typeof playPop === 'function') playPop(); }
+function somMagia() { if (typeof playMagic === 'function') playMagic(); }
 
-    mostrarFala(fase.fala);
+// ---------- Tela ----------
+function mostrarFala(texto, instrucao) {
+    $('speech-text').textContent = texto;
+    $('phase-instruction').textContent = instrucao || '';
+}
+
+function abrirFase(index) {
+    estado.faseIndex = index;
+    salvarEstado();
+    const fase = FASES[index];
+    etapa = 'jogo';
+    passos = 0;
+    feitos = {};
+
+    $('phase-badge').textContent = 'FASE ' + (index + 1);
+    $('phase-title').textContent = fase.titulo;
+    $('scene-content').innerHTML = JD.cenario(fase.id);
+    $('scene-card').classList.remove('cena-final');
+
+    mostrarFala(fase.fala, fase.instrucao);
     falar(fase.fala);
+    falar(fase.instrucao);
+    tocarMusicaFase(fase.musica);
 
-    renderizarCenario(fase);
-    atualizarBotoes(fase);
+    ligarAlvos(fase);
+    montarBotoes([{ emoji: '✨', texto: 'AJUDA', classe: 'ajuda', acao: () => ajudar(fase) }]);
     atualizarProgresso();
-    atualizarMedalhas();
+    agendarDica();
 }
 
-function renderizarCenario(fase) {
-    const bg = document.getElementById('scene-background');
-    const content = document.getElementById('scene-content');
-    bg.className = 'scene-background ' + fase.cenario;
-    content.innerHTML = '';
-
-    switch (fase.cenario) {
-        case 'nascimento':
-            content.innerHTML = `
-                <div class="angel">👼</div>
-                <div class="stable">⛺</div>
-                <div class="star-of-bethlehem interactive-element" id="star-bethlehem">⭐</div>
-                <div class="baby-jesus">👶</div>
-            `;
-            setTimeout(() => {
-                const star = document.getElementById('star-bethlehem');
-                if (star) star.addEventListener('click', () => executarAcaoFase(fase));
-            }, 100);
-            break;
-
-        case 'batismo':
-            content.innerHTML = `
-                <div class="river"></div>
-                <div class="dove" id="dove">🕊️</div>
-                <div class="jesus-in-river interactive-element" id="jesus-river">🙏</div>
-                <div style="position:absolute; top:10px; right:20px; font-size:2.5rem;">👨</div>
-            `;
-            setTimeout(() => {
-                const jesus = document.getElementById('jesus-river');
-                if (jesus) jesus.addEventListener('click', () => executarAcaoFase(fase));
-            }, 100);
-            break;
-
-        case 'deserto':
-            content.innerHTML = `
-                <div class="desert-rock"></div>
-                <div class="jesus-in-desert">🙏</div>
-                <div class="temptation-choice" id="desert-choice">
-                    <div class="food-temptation">🍞</div>
-                    <div class="bible-choice interactive-element" id="bible">📖</div>
-                </div>
-            `;
-            setTimeout(() => {
-                const bible = document.getElementById('bible');
-                if (bible) bible.addEventListener('click', () => executarAcaoFase(fase));
-            }, 100);
-            break;
-
-        case 'pescadores':
-            content.innerHTML = `
-                <div class="river" style="height:45%;"></div>
-                <div class="boat interactive-element" id="boat">🛶</div>
-                <div class="fisherman" style="left:25%;" id="p1">🧑‍🦱</div>
-                <div class="fisherman" style="right:25%;" id="p2">🧑</div>
-                <div class="fisherman" style="left:40%; bottom:50%;" id="p3">👨</div>
-                <div class="fisherman" style="right:40%; bottom:50%;" id="p4">👦</div>
-                <div class="fish" style="left:20%;">🐟</div>
-                <div class="fish" style="right:20%; animation-delay:1s;">🐠</div>
-            `;
-            setTimeout(() => {
-                ['p1', 'p2', 'p3', 'p4', 'boat'].forEach(id => {
-                    const el = document.getElementById(id);
-                    if (el) el.addEventListener('click', () => executarAcaoFase(fase));
-                });
-            }, 100);
-            break;
-
-        case 'monte':
-            content.innerHTML = `
-                <div class="mountain">⛰️</div>
-                <div class="jesus-on-mountain">🙏</div>
-                <div class="children-group">
-                    <div class="child interactive-element" id="c1">🧒</div>
-                    <div class="child interactive-element" id="c2">👧</div>
-                    <div class="child interactive-element" id="c3">👶</div>
-                </div>
-                <div class="sun">☀️</div>
-            `;
-            setTimeout(() => {
-                ['c1', 'c2', 'c3'].forEach(id => {
-                    const el = document.getElementById(id);
-                    if (el) el.addEventListener('click', () => executarAcaoFase(fase));
-                });
-            }, 100);
-            break;
-
-        case 'curaciego':
-            content.innerHTML = `
-                <div class="village-bg"></div>
-                <div class="jesus-healer">🙏</div>
-                <div class="blind-man interactive-element" id="blind-man">🧑‍🦯</div>
-                <div class="mud" id="mud">🟤</div>
-                <div class="healed-eyes" id="healed-eyes">👁️</div>
-            `;
-            setTimeout(() => {
-                const blind = document.getElementById('blind-man');
-                if (blind) blind.addEventListener('click', () => executarAcaoFase(fase));
-            }, 100);
-            break;
-
-        case 'paes':
-            content.innerHTML = `
-                <div class="grass"></div>
-                <div class="crowd">👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦</div>
-                <div class="basket interactive-element" id="basket">🧺</div>
-                <div class="food-items" id="food-items">
-                    <span class="food-item">🍞</span>
-                    <span class="food-item">🐟</span>
-                </div>
-                <div class="jesus-bread">🙏</div>
-            `;
-            setTimeout(() => {
-                const basket = document.getElementById('basket');
-                if (basket) basket.addEventListener('click', () => executarAcaoFase(fase));
-            }, 100);
-            break;
-
-        case 'aguas':
-            content.innerHTML = `
-                <div class="stormy-sea"></div>
-                <div class="boat-storm" id="boat-storm">🛶</div>
-                <div class="jesus-walking interactive-element" id="jesus-walking">🙏</div>
-                <div class="disciples-scared">😨</div>
-                <div class="lightning">⚡</div>
-            `;
-            setTimeout(() => {
-                const jesus = document.getElementById('jesus-walking');
-                if (jesus) jesus.addEventListener('click', () => executarAcaoFase(fase));
-            }, 100);
-            break;
-
-        case 'zaqueu':
-            content.innerHTML = `
-                <div class="city-bg"></div>
-                <div class="tree interactive-element" id="tree">🌳</div>
-                <div class="zaqueu" id="zaqueu">🧍</div>
-                <div class="jesus-looks-up">🙏</div>
-                <div class="house">🏠</div>
-            `;
-            setTimeout(() => {
-                const tree = document.getElementById('tree');
-                if (tree) tree.addEventListener('click', () => executarAcaoFase(fase));
-            }, 100);
-            break;
-
-        case 'jerusalem':
-            content.innerHTML = `
-                <div class="city-gate"></div>
-                <div class="jesus-on-donkey">🙏🐴</div>
-                <div class="crowd-cheering">👨‍👩‍👧‍👦👨‍👩‍👧‍👦</div>
-                <div class="palms-group">
-                    <div class="palm interactive-element" id="palm1">🌿</div>
-                    <div class="palm interactive-element" id="palm2">🌿</div>
-                    <div class="palm interactive-element" id="palm3">🌿</div>
-                    <div class="palm interactive-element" id="palm4">🌿</div>
-                </div>
-                <div class="hosana-text" id="hosana-text">HOSANA!</div>
-            `;
-            setTimeout(() => {
-                ['palm1', 'palm2', 'palm3', 'palm4'].forEach(id => {
-                    const el = document.getElementById(id);
-                    if (el) el.addEventListener('click', () => executarAcaoFase(fase));
-                });
-            }, 100);
-            break;
-
-        case 'ceia':
-            content.innerHTML = `
-                <div class="dinner-room"></div>
-                <div class="table">🍽️</div>
-                <div class="bread interactive-element" id="last-bread">🍞</div>
-                <div class="wine interactive-element" id="last-wine">🍷</div>
-                <div class="disciples-table">🧑‍🦱🧑👨👦</div>
-                <div class="jesus-at-table">🙏</div>
-            `;
-            setTimeout(() => {
-                const bread = document.getElementById('last-bread');
-                const wine = document.getElementById('last-wine');
-                if (bread) bread.addEventListener('click', () => executarAcaoFase(fase));
-                if (wine) wine.addEventListener('click', () => executarAcaoFase(fase));
-            }, 100);
-            break;
-
-        case 'cruz':
-            content.innerHTML = `
-                <div class="calvary-hill"></div>
-                <div class="sky-glow"></div>
-                <div class="cross-gentle" id="cross-gentle">✝️</div>
-                <div class="love-heart interactive-element" id="love-heart">💜</div>
-                <div class="angels-comfort">👼👼</div>
-                <div class="yoyo-prays" id="yoyo-prays">🧎</div>
-            `;
-            setTimeout(() => {
-                const heart = document.getElementById('love-heart');
-                if (heart) heart.addEventListener('click', () => executarAcaoFase(fase));
-            }, 100);
-            break;
-
-        case 'ressurreicao':
-            content.innerHTML = `
-                <div class="garden-morning"></div>
-                <div class="tomb" id="tomb">⛰️</div>
-                <div class="stone interactive-element" id="stone">🪨</div>
-                <div class="jesus-risen" id="jesus-risen">🙏</div>
-                <div class="sun-rise">🌅</div>
-                <div class="angels-tomb">👼👼</div>
-            `;
-            setTimeout(() => {
-                const stone = document.getElementById('stone');
-                if (stone) stone.addEventListener('click', () => executarAcaoFase(fase));
-            }, 100);
-            break;
-    }
-}
-
-function mostrarFala(texto) {
-    document.getElementById('speech-text').textContent = texto;
-}
-
-function executarAcaoFase(fase) {
-    if (acaoFeitaNaFase) return;
-    acaoFeitaNaFase = true;
-    document.querySelectorAll('#scene-content .interactive-element').forEach(el => el.classList.add('done'));
-    if (fase.acao === 'clicar-jesus') {
-        const dove = document.getElementById('dove');
-        if (dove) dove.classList.add('show');
-    }
-
-    if (fase.acao === 'clicar-pescadores') {
-        document.querySelectorAll('.fisherman').forEach((p, i) => {
-            setTimeout(() => {
-                p.style.transform = 'scale(1.3) translateY(-20px)';
-                p.textContent = '🙋';
-            }, i * 200);
-        });
-    }
-
-    if (fase.acao === 'clicar-criancas') {
-        document.querySelectorAll('.child').forEach((c, i) => {
-            setTimeout(() => {
-                c.style.transform = 'scale(1.2) translateY(-15px)';
-                c.textContent = '🤗';
-            }, i * 200);
-        });
-        const sun = document.querySelector('.sun');
-        if (sun) {
-            sun.style.animation = 'sun-pulse 1s ease-in-out infinite';
-        }
-    }
-
-    if (fase.acao === 'clicar-cego') {
-        const blind = document.getElementById('blind-man');
-        const healed = document.getElementById('healed-eyes');
-        if (blind) {
-            blind.textContent = '🙋';
-            blind.style.transform = 'scale(1.2)';
-        }
-        if (healed) {
-            healed.style.opacity = '1';
-            healed.style.animation = 'eyes-blink 1s ease-in-out infinite';
-        }
-        for (let i = 0; i < 5; i++) {
-            setTimeout(() => criarRaioDeLuz(), i * 300);
-        }
-    }
-
-    if (fase.acao === 'clicar-paes') {
-        const basket = document.getElementById('basket');
-        const foodContainer = document.getElementById('food-items');
-        if (basket) {
-            basket.style.transform = 'scale(1.2)';
-            basket.textContent = '🧺✨';
-        }
-        if (foodContainer) {
-            foodContainer.innerHTML = '';
-            for (let i = 0; i < 12; i++) {
-                const food = document.createElement('span');
-                food.className = 'food-item';
-                food.textContent = i % 2 === 0 ? '🍞' : '🐟';
-                food.style.animationDelay = (i * 0.1) + 's';
-                foodContainer.appendChild(food);
-            }
-            foodContainer.classList.add('food-multiplied');
-        }
-    }
-
-    if (fase.acao === 'clicar-aguas') {
-        const jesus = document.getElementById('jesus-walking');
-        const boat = document.getElementById('boat-storm');
-        if (jesus) {
-            jesus.style.transition = 'all 2s ease-in-out';
-            jesus.style.transform = 'translateX(120px) translateY(-20px)';
-        }
-        if (boat) {
-            boat.style.animation = 'boat-calm 2s ease-in-out infinite';
-        }
-        const sea = document.querySelector('.stormy-sea');
-        if (sea) {
-            sea.classList.add('calm-sea');
-        }
-    }
-
-    if (fase.acao === 'clicar-arvore') {
-        const tree = document.getElementById('tree');
-        const zaqueu = document.getElementById('zaqueu');
-        if (tree) {
-            tree.style.transform = 'rotate(5deg)';
-        }
-        if (zaqueu) {
-            zaqueu.style.transition = 'all 1s ease-in-out';
-            zaqueu.style.transform = 'translateY(80px)';
-            zaqueu.textContent = '🙋';
-        }
-        setTimeout(() => {
-            const house = document.querySelector('.house');
-            if (house) {
-                house.style.transform = 'scale(1.1)';
-                house.classList.add('glow');
-            }
-        }, 1000);
-    }
-
-    if (fase.acao === 'clicar-ramos') {
-        document.querySelectorAll('.palm').forEach((p, i) => {
-            setTimeout(() => {
-                p.style.transform = 'rotate(-20deg) scale(1.3)';
-                p.style.animation = 'palm-wave 0.5s ease-in-out 3';
-            }, i * 100);
-        });
-        const hosana = document.getElementById('hosana-text');
-        if (hosana) {
-            hosana.style.opacity = '1';
-            hosana.style.transform = 'scale(1.5)';
-            hosana.style.animation = 'hosana-bounce 1s ease-in-out infinite';
-        }
-        const donkey = document.querySelector('.jesus-on-donkey');
-        if (donkey) {
-            donkey.style.animation = 'donkey-walk 2s ease-in-out forwards';
-        }
-    }
-
-    if (fase.acao === 'clicar-ceia') {
-        const bread = document.getElementById('last-bread');
-        const wine = document.getElementById('last-wine');
-        if (bread) {
-            bread.style.transform = 'scale(1.2)';
-            bread.textContent = '🍞✨';
-        }
-        if (wine) {
-            wine.style.transform = 'scale(1.2)';
-            wine.textContent = '🍷✨';
-        }
-        const table = document.querySelector('.disciples-table');
-        if (table) {
-            table.style.animation = 'disciples-eat 1s ease-in-out infinite';
-        }
-    }
-
-    if (fase.acao === 'clicar-coracao') {
-        const heart = document.getElementById('love-heart');
-        const cross = document.getElementById('cross-gentle');
-        if (heart) {
-            heart.style.animation = 'heart-grow 2s ease-in-out infinite';
-            heart.style.transform = 'scale(1.5)';
-        }
-        if (cross) {
-            cross.classList.add('glow');
-        }
-        const yoyo = document.getElementById('yoyo-prays');
-        if (yoyo) {
-            yoyo.textContent = '🙏';
-            yoyo.style.animation = 'yoyo-pray 2s ease-in-out infinite';
-        }
-        for (let i = 0; i < 8; i++) {
-            setTimeout(() => criarRaioDeLuz(), i * 250);
-        }
-    }
-
-    if (fase.acao === 'clicar-pedra') {
-        const stone = document.getElementById('stone');
-        const jesus = document.getElementById('jesus-risen');
-        const tomb = document.getElementById('tomb');
-        if (stone) {
-            stone.style.transition = 'all 2s ease-in-out';
-            stone.style.transform = 'translateX(150px) rotate(360deg)';
-            stone.style.opacity = '0.5';
-        }
-        if (tomb) {
-            tomb.classList.add('glow');
-        }
-        if (jesus) {
-            jesus.style.opacity = '1';
-            jesus.style.transform = 'translateY(-60px) scale(1.2)';
-            jesus.style.animation = 'jesus-glow 2s ease-in-out infinite';
-        }
-        const sun = document.querySelector('.sun-rise');
-        if (sun) {
-            sun.style.animation = 'sun-rise-big 3s ease-in-out forwards';
-        }
-        for (let i = 0; i < 10; i++) {
-            setTimeout(() => criarRaioDeLuz(), i * 200);
-        }
-    }
-
-    ganharEstrela();
-    desbloquearMedalha(fase.medalha);
-    animarCoracoes();
-
-    // Fala especial da ação
-    if (fase.som) {
-        setTimeout(() => falar(fase.som), 500);
-    }
-
-    // Mudar botão para próximo
-    document.getElementById('phase-instruction').textContent = 'Muito bem! Toque em PRÓXIMO ▶️';
-    atualizarBotoes(fase, true);
-}
-
-function atualizarBotoes(fase, acaoFeita = false) {
-    const container = document.getElementById('phase-buttons');
-    container.innerHTML = '';
-
-    if (fase.acao === 'escolha' && !acaoFeita) {
+function montarBotoes(lista) {
+    const c = $('phase-buttons');
+    c.innerHTML = '';
+    lista.forEach(b => {
         const btn = document.createElement('button');
-        btn.className = 'big-action-btn choice-btn yes';
-        btn.innerHTML = '<span class="btn-emoji">📖</span><span class="btn-text">BÍBLIA</span>';
-        btn.addEventListener('click', () => {
-            falar('Bíblia');
-            executarAcaoFase(fase);
-        });
-        container.appendChild(btn);
+        btn.className = 'big-action-btn ' + (b.classe || '');
+        btn.innerHTML = '<span class="btn-emoji">' + b.emoji + '</span><span class="btn-text">' + b.texto + '</span>';
+        btn.addEventListener('click', b.acao);
+        c.appendChild(btn);
+    });
+}
 
-        const btnNo = document.createElement('button');
-        btnNo.className = 'big-action-btn choice-btn no';
-        btnNo.innerHTML = '<span class="btn-emoji">🍞</span><span class="btn-text">COMIDA</span>';
-        btnNo.addEventListener('click', () => {
-            falar('Comida');
-            mostrarFala('Yoyo, Jesus escolheu obedecer a Deus, não a comida! Tente de novo! 📖');
-            falar('Tente de novo! Escolha a Bíblia!');
+// ---------- Minijogo ----------
+function svgCena() { return document.querySelector('#scene-content svg'); }
+
+function ligarAlvos(fase) {
+    document.querySelectorAll('#scene-content .alvo').forEach(el => {
+        el.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            tocarAlvo(fase, el);
         });
-        container.appendChild(btnNo);
+    });
+}
+
+function agendarDica() {
+    clearTimeout(timerDica);
+    timerDica = setTimeout(() => {
+        if (etapa !== 'jogo') return;
+        const svg = svgCena();
+        if (svg) svg.classList.add('mostrar-dica');
+    }, 9000);
+}
+
+function tocarAlvo(fase, el) {
+    if (etapa !== 'jogo') return;
+    const svg = svgCena();
+    if (svg) svg.classList.remove('mostrar-dica');
+    agendarDica();
+    const jogo = fase.jogo;
+    const dono = el.closest('[data-i]');
+    const id = dono ? dono.getAttribute('data-i') : '0';
+
+    if (jogo.modo === 'escolha') {
+        if (id === jogo.certa) {
+            if (dono) dono.classList.add('feito');
+            concluirJogo(fase);
+        } else {
+            somToque();
+            el.classList.remove('balanca-nao');
+            void el.getBoundingClientRect();
+            el.classList.add('balanca-nao');
+            mostrarFala(jogo.errada, fase.instrucao);
+            falar(jogo.errada);
+        }
         return;
     }
 
-    const btn = document.createElement('button');
-    btn.className = 'big-action-btn';
-    btn.id = 'btn-next';
-    btn.dataset.speak = 'Próximo';
-    btn.innerHTML = `
-        <span class="btn-emoji">${acaoFeita ? '▶️' : '✨'}</span>
-        <span class="btn-text">${acaoFeita ? 'PRÓXIMO' : 'FAZER AÇÃO'}</span>
-    `;
-
-    if (acaoFeita) {
-        btn.addEventListener('click', avancarFase);
-    } else {
-        // O botao tambem faz a acao (para quem nao acertou o toque na figura)
-        btn.addEventListener('click', () => executarAcaoFase(fase));
+    if (jogo.modo === 'cada') {
+        if (feitos[id]) return;
+        feitos[id] = true;
+        if (dono) dono.classList.add('feito');
     }
-    container.appendChild(btn);
-}
-
-function avancarFase() {
-    falar('Próximo');
-    if (estado.faseIndex < FASES.length - 1) {
-        estado.faseIndex++;
-        salvarEstado();
-        atualizarTela();
-    } else {
-        const msg = 'Parabéns, Yoyo! Você completou a jornada de Jesus! Ele nasceu, ensinou, amou, morreu por nós e ressuscitou. Jesus vive e é seu amigo para sempre! ✨🌅';
-        falar(msg);
-        if (window.YoyoFigurinhas) YoyoFigurinhas.ganhar();
-        if (typeof adicionarEstrelas === 'function') adicionarEstrelas(3);
-        if (window.YoyoMascot) YoyoMascot.celebrate();
-        mostrarFala(msg);
-        document.getElementById('phase-instruction').textContent = '';
-        const container = document.getElementById('phase-buttons');
-        container.innerHTML = `
-            <button class="big-action-btn" id="btn-replay">
-                <span class="btn-emoji">🔄</span>
-                <span class="btn-text">JOGAR DE NOVO</span>
-            </button>
-        `;
-        document.getElementById('btn-replay').addEventListener('click', recomecarJornada);
-        for (let i = 0; i < 15; i++) {
-            setTimeout(() => criarRaioDeLuz(), i * 150);
-        }
+    passos++;
+    somToque();
+    if (svg) {
+        svg.classList.add('passo-' + passos); // as etapas se acumulam
+        svg.setAttribute('data-passos', passos);
     }
+    if (jogo.contar && passos < jogo.vezes) falar(NUMEROS[passos - 1] || String(passos));
+    if (passos >= jogo.vezes) concluirJogo(fase);
 }
 
-function recomecarJornada() {
-    // Volta ao Natal; as medalhas continuam guardadas
-    estado.faseIndex = 0;
-    salvarEstado();
-    atualizarTela();
+function ajudar(fase) {
+    // Faz o próximo passo pela Yoyo (para quando o toque no desenho não der certo)
+    if (etapa !== 'jogo') return;
+    const jogo = fase.jogo;
+    let alvo;
+    if (jogo.modo === 'escolha') {
+        alvo = document.querySelector('#scene-content [data-i="' + jogo.certa + '"] .alvo');
+    } else {
+        alvo = Array.from(document.querySelectorAll('#scene-content .alvo')).find(el => {
+            const d = el.closest('[data-i]');
+            return jogo.modo !== 'cada' || !feitos[d ? d.getAttribute('data-i') : '0'];
+        });
+    }
+    if (alvo) tocarAlvo(fase, alvo);
 }
 
-function ganharEstrela() {
-    // Estrelas vao para o total do Mundo da Yoyo (o mesmo contador dos outros jogos)
+function concluirJogo(fase) {
+    etapa = 'comemorar';
+    clearTimeout(timerDica);
+    const svg = svgCena();
+    if (svg) svg.classList.add('fim');
+    somMagia();
+    animarCoracoes();
+    for (let i = 0; i < 6; i++) setTimeout(criarRaioDeLuz, i * 250);
     if (typeof adicionarEstrelas === 'function') adicionarEstrelas(1);
+    desbloquearMedalha(fase.medalha);
+    mostrarFala(fase.som + ' 🎉', '');
+    falar(fase.som, { aoTerminar: () => mostrarPergunta(fase) });
+    setTimeout(() => mostrarPergunta(fase), 12000); // segurança se a voz falhar
+    montarBotoes([]);
 }
 
-function desbloquearMedalha(id) {
-    if (!estado.medalhas.includes(id)) {
-        estado.medalhas.push(id);
-        const medalha = MEDALHAS.find(m => m.id === id);
-        if (medalha) {
-            setTimeout(() => falar('Nova medalha: ' + medalha.nome), 1000);
-        }
-        salvarEstado();
-        atualizarMedalhas();
-    }
-}
-
-function atualizarMedalhas() {
-    const grid = document.getElementById('medals-grid');
-    grid.innerHTML = '';
-
-    MEDALHAS.forEach(m => {
-        const desbloqueada = estado.medalhas.includes(m.id);
-        const div = document.createElement('div');
-        div.className = 'medal' + (desbloqueada ? ' unlocked' : '');
-        div.innerHTML = `
-            <span class="medal-emoji">${m.emoji}</span>
-            <span class="medal-name">${m.nome}</span>
-        `;
-        div.addEventListener('click', () => {
-            if (desbloqueada) {
-                falar(m.nome + '! Você ganhou!');
+// ---------- Pergunta ----------
+function mostrarPergunta(fase) {
+    if (etapa !== 'comemorar' || FASES[estado.faseIndex] !== fase) return;
+    etapa = 'pergunta';
+    const p = fase.pergunta;
+    mostrarFala('❓ ' + p.texto, 'Toque na resposta certa!');
+    falar(p.texto);
+    const c = $('phase-buttons');
+    c.innerHTML = '';
+    // opções embaralhadas
+    const ordem = p.opcoes.map((o, i) => i).sort(() => Math.random() - 0.5);
+    let errou = false;
+    ordem.forEach(i => {
+        const [emoji, nome] = p.opcoes[i];
+        const btn = document.createElement('button');
+        btn.className = 'big-action-btn resposta-btn';
+        btn.innerHTML = '<span class="btn-emoji">' + emoji + '</span><span class="btn-text">' + nome.toUpperCase() + '</span>';
+        btn.addEventListener('click', () => {
+            if (etapa !== 'pergunta') return;
+            if (i === p.certa) {
+                etapa = 'oracao-espera';
+                btn.classList.add('certa');
+                if (typeof playSuccess === 'function') playSuccess();
+                if (!errou && typeof adicionarEstrelas === 'function') adicionarEstrelas(1);
+                falar('Isso! ' + nome + '!', { aoTerminar: () => mostrarOracao(fase) });
+                setTimeout(() => mostrarOracao(fase), 8000); // segurança se a voz falhar
             } else {
-                falar(m.nome);
+                errou = true;
+                somToque();
+                btn.classList.remove('balanca-nao');
+                void btn.offsetWidth;
+                btn.classList.add('balanca-nao');
+                falar('Tente de novo!');
             }
         });
+        c.appendChild(btn);
+    });
+}
+
+// ---------- Oração ----------
+function mostrarOracao(fase) {
+    if (etapa !== 'oracao-espera' || FASES[estado.faseIndex] !== fase) return;
+    etapa = 'oracao';
+    mostrarFala('🙏 ' + fase.oracao, 'Vamos orar juntos! Depois toque em AMÉM.');
+    falar('Vamos orar juntos!');
+    falar(fase.oracao);
+    montarBotoes([{ emoji: '🙏', texto: 'AMÉM', classe: 'amem', acao: () => terminarFase(fase) }]);
+}
+
+function terminarFase(fase) {
+    if (etapa !== 'oracao') return;
+    etapa = 'historia';
+    falar('Amém!');
+    if (estado.concluidas.indexOf(fase.id) === -1) estado.concluidas.push(fase.id);
+    salvarEstado();
+    if (estado.faseIndex < FASES.length - 1) {
+        abrirFase(estado.faseIndex + 1);
+    } else {
+        mostrarFinal();
+    }
+    atualizarProgresso();
+}
+
+// ---------- Final ----------
+function mostrarFinal() {
+    etapa = 'fim';
+    $('phase-badge').textContent = '🏆';
+    $('phase-title').textContent = 'JORNADA COMPLETA!';
+    $('scene-content').innerHTML = JD.cenario('final');
+    $('scene-card').classList.add('cena-final');
+    const msg = 'Parabéns, Yoyo! Você completou a jornada de Jesus! Ele nasceu, ensinou, amou, deu a vida por nós e ressuscitou. Jesus vive e é seu amigo para sempre! ✨';
+    mostrarFala(msg, 'Você ganhou a Coroa da Jornada! 👑');
+    falar(msg);
+    tocarMusicaFase([523, 659, 784, 1047, 784, 1047, 1319]);
+    if (typeof playVictory === 'function') setTimeout(playVictory, 1800);
+    for (let i = 0; i < 15; i++) setTimeout(criarRaioDeLuz, i * 150);
+    if (typeof adicionarEstrelas === 'function') adicionarEstrelas(3);
+    if (window.YoyoFigurinhas) YoyoFigurinhas.ganhar();
+    desbloquearMedalha(MEDALHA_FINAL.id);
+    montarBotoes([{ emoji: '🔄', texto: 'JOGAR DE NOVO', acao: () => abrirFase(0) }]);
+    atualizarProgresso();
+}
+
+// ---------- Medalhas e progresso ----------
+function desbloquearMedalha(id) {
+    if (estado.medalhas.indexOf(id) !== -1) return;
+    estado.medalhas.push(id);
+    salvarEstado();
+    const m = MEDALHAS.concat(MEDALHA_FINAL).find(x => x.id === id);
+    if (m) falar('Nova medalha: ' + m.nome);
+    atualizarMedalhas(id);
+}
+
+function atualizarMedalhas(nova) {
+    const grid = $('medals-grid');
+    grid.innerHTML = '';
+    MEDALHAS.concat(MEDALHA_FINAL).forEach(m => {
+        const tem = estado.medalhas.indexOf(m.id) !== -1;
+        const div = document.createElement('div');
+        div.className = 'medal' + (tem ? ' unlocked' : '') + (m.id === nova ? ' nova' : '') + (m === MEDALHA_FINAL ? ' coroa' : '');
+        div.innerHTML = '<span class="medal-emoji">' + (tem ? m.emoji : '🔒') + '</span><span class="medal-name">' + m.nome + '</span>';
+        div.addEventListener('click', () => falar(tem ? m.nome + '! Você ganhou!' : m.nome));
         grid.appendChild(div);
     });
 }
 
-function atualizarProgresso() {
-    const fase = FASES[estado.faseIndex];
-    document.querySelectorAll('.story-dot').forEach((dot, idx) => {
-        dot.classList.remove('active', 'completed');
-        if (idx === estado.faseIndex) dot.classList.add('active');
-        if (idx < estado.faseIndex) dot.classList.add('completed');
+function montarProgresso() {
+    const c = $('story-progress');
+    c.innerHTML = '';
+    FASES.forEach((f, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'story-dot';
+        dot.textContent = f.emoji;
+        dot.addEventListener('click', () => {
+            const liberada = idx === estado.faseIndex || estado.concluidas.indexOf(f.id) !== -1;
+            if (!liberada) {
+                falar('Essa história ainda vai chegar!');
+                return;
+            }
+            if (idx === estado.faseIndex && etapa !== 'fim') { falar(f.titulo); return; }
+            abrirFase(idx);
+        });
+        c.appendChild(dot);
     });
 }
 
+function atualizarProgresso() {
+    document.querySelectorAll('.story-dot').forEach((dot, idx) => {
+        const f = FASES[idx];
+        dot.classList.toggle('active', etapa !== 'fim' && idx === estado.faseIndex);
+        dot.classList.toggle('completed', estado.concluidas.indexOf(f.id) !== -1);
+    });
+}
+
+// ---------- Efeitos ----------
 function animarCoracoes() {
-    const container = document.getElementById('scene-card');
-    for (let i = 0; i < 3; i++) {
+    const container = $('scene-card');
+    ['💖', '💛', '✨', '💜'].forEach((emoji, i) => {
         const heart = document.createElement('span');
         heart.className = 'heart-pop';
-        heart.textContent = ['💖', '💛', '✨'][i];
-        heart.style.left = (25 + i * 25) + '%';
-        heart.style.top = (20 + Math.random() * 20) + '%';
+        heart.textContent = emoji;
+        heart.style.left = (20 + i * 20) + '%';
+        heart.style.top = (25 + Math.random() * 25) + '%';
         container.appendChild(heart);
         setTimeout(() => heart.remove(), 1500);
-    }
+    });
 }
 
 function criarRaioDeLuz() {
-    const container = document.getElementById('scene-card');
+    const container = $('scene-card');
     const ray = document.createElement('div');
     ray.className = 'light-ray';
-    ray.style.left = (30 + Math.random() * 40) + '%';
+    ray.style.left = (25 + Math.random() * 50) + '%';
     container.appendChild(ray);
     setTimeout(() => ray.remove(), 2000);
 }
 
-// Inicialização
+// ---------- Início ----------
 estado = carregarEstado();
-
-setTimeout(() => {
-    document.querySelectorAll('.story-dot').forEach(dot => {
-        dot.addEventListener('click', () => falar(dot.dataset.speak));
-    });
-}, 100);
-
-atualizarTela();
+montarProgresso();
+atualizarMedalhas();
+abrirFase(estado.faseIndex);

@@ -115,8 +115,11 @@ const RECEITAS = {
         return l;
     },
     'meu-amigo-jesus.html': () => {
-        const l = FASES.flatMap(f => [f.fala, f.som].filter(Boolean));
-        MEDALHAS.forEach(m => l.push('Nova medalha: ' + m.nome, m.nome + '! Você ganhou!', m.nome));
+        const l = FASES.flatMap(f => [f.fala, f.instrucao, f.som, f.titulo, f.oracao, f.pergunta.texto,
+            ...f.pergunta.opcoes.map(o => 'Isso! ' + o[1] + '!'), f.jogo.errada].filter(Boolean));
+        MEDALHAS.concat(MEDALHA_FINAL).forEach(m => l.push('Nova medalha: ' + m.nome, m.nome + '! Você ganhou!', m.nome));
+        l.push(...NUMEROS, 'Vamos orar juntos!', 'Amém!', 'Tente de novo!', 'Essa história ainda vai chegar!',
+            'Parabéns, Yoyo! Você completou a jornada de Jesus! Ele nasceu, ensinou, amou, deu a vida por nós e ressuscitou. Jesus vive e é seu amigo para sempre! ✨');
         return l;
     },
     'unicornio.html': () => {
