@@ -135,9 +135,25 @@ a abelha
 a baleia
 A baleia é o maior animal do mar!
 a banana
+A bermuda é fresquinha!
+A Bíblia vai junto para a igreja!
 a bicicleta
+A blusa é confortável!
+A blusa é fresquinha!
+A blusa roxa é bem bonita!
+A boina é charmosa!
 A bola é azul
 a borboleta
+A bota protege e esquenta os pés!
+A calça bege é arrumada!
+A calça de pijama é macia!
+A calça grossa esquenta as pernas!
+A calça jeans serve para tudo!
+A calça preta é arrumada!
+A calça verde é colorida!
+A calça vermelha é colorida!
+A camisa social é bem arrumada!
+A capa de chuva não deixa molhar!
 a casa
 A casa é grande
 a chave
@@ -156,13 +172,17 @@ A estrelinha subiu no balão, bem alto, até as nuvens.
 A flor é bonita
 A florzinha é menor!
 a foca
+A foto foi para o seu guarda-roupa!
 a galinha
+A galocha não deixa o pé molhar!
 a girafa
+A jaqueta protege do vento!
 a joaninha
 A joaninha está ao lado do cogumelo.
 A joaninha está atrás da pedra.
 A joaninha está debaixo da folha.
 A joaninha está dentro da flor.
+A legging é boa para se mexer!
 A letra a. Qual é a maiúscula?
 A letra a. Qual é a minúscula?
 A letra b. Qual é a maiúscula?
@@ -242,13 +262,21 @@ A palavra maçã começa com qual letra?
 A palavra peixe começa com qual letra?
 A palavra sol começa com qual letra?
 A palavra vaca começa com qual letra?
+A pantufa é quentinha e macia!
+A papete é confortável!
 a pera
 a pipa
 a preguiça
+A pulseira enfeita o braço!
 a raposa
+A regata é bem fresquinha!
+A saia longa é bem bonita!
+A sandália é fresquinha!
+A sapatilha é delicada!
 A semente vira árvore e dá frutos!
 a tartaruga
 a tesoura
+A touca esquenta as orelhas!
 a vaca
 A vovó chegou para visitar a Yoyo.
 A vovó chegou para visitar a Yoyo. Como a Yoyo se sente?
@@ -278,19 +306,21 @@ Achou! A joaninha estava dentro da flor.
 acordado
 Acordar
 Acordei! Bom dia!
+Adorei essa!
 agá
 Agora complete a cantiga!
 Agora eu vejo!
 Agora meu nome é Estrelinha! Que lindo!
 Agora o que vem depois!
 Agora responda as perguntas!
-Agora vamos vestir o tronco!
+Agora vamos vestir o corpo!
 água
 Água
 Águas
 Ahhh Estou com sono, Yoyo... Hora de dormir!
 Ahhh Que soninho...
 Ainda não é hora!
+Ainda não tem fotos. Vista um boneco e a foto aparece aqui!
 Álbum Completo! Completou o álbum inteiro!
 Alegria
 Alguém derrubou a torre de blocos que a Yoyo fez.
@@ -339,6 +369,8 @@ ARCOIRIS
 ARCOIRIS. á êrre cê ó i êrre i êsse
 ARRUMAR MOCHILA
 árvore crescendo
+As flores enfeitam o cabelo!
+As luvas esquentam as mãos!
 As pessoas me receberam com alegria! Elas gritavam: Hosana! O Rei está chegando!
 ASAS
 Asas Mágicas!
@@ -380,6 +412,7 @@ Bíblia
 biscoitos
 blusa amarela
 blusa azul
+blusa de pijama
 blusa rosa
 blusa roxa
 blusa verde
@@ -415,7 +448,6 @@ Borboletinha está na cozinha,
 Borboletinha está na... qual palavra vem agora?
 bota marrom
 braço
-branco
 Branco
 brava
 bri
@@ -438,6 +470,18 @@ cá
 çã
 cabeça
 Cabeça
+cabelo azul
+cabelo branquinho
+cabelo cacheado
+cabelo castanho
+cabelo comprido
+cabelo curtinho
+cabelo loiro
+cabelo ondulado
+cabelo preto
+cabelo rosa
+cabelo roxo
+cabelo ruivo
 cachecol
 cachorrinhos
 cachorro
@@ -449,15 +493,19 @@ cai na... qual palavra vem agora?
 Cai, cai, balão, cai, cai, balão,
 Cai, cai,... qual palavra vem agora?
 calça bege
+calça de pijama
 calça grossa
 calça jeans
 calça preta
 calça verde
 calça vermelha
+camisa social
 canta
 Cantora! Completou todas as cantigas!
 cão
 ção
+capa de chuva
+carequinha
 carinho
 CARINHO
 Carinho, Yoyo!
@@ -470,7 +518,6 @@ Casa da Vovó
 CASA. cê á êsse á
 casaco
 Cascos Dourados!
-castanho
 cavalo
 cê
 Ceia
@@ -582,6 +629,7 @@ cereja
 Cesta!
 chapéu de cowboy
 chapéu de pirata
+Chapéu de pirata é para brincar!
 Chegamos na escolinha! Divirta-se, Yoyo!
 Chegou na flor!
 cheio
@@ -616,9 +664,10 @@ Clique nos bichinhos! Vai Yoyo!
 co
 coelho
 cogumelo
-cola
+colar
 Colecionadora! Juntou 50 estrelas!
 Coloque as letras em ordem alfabética
+Com coroa, parece da realeza!
 com medo
 com pedrinhas, com pedrinhas de brilhante,
 com pedrinhas, com pedrinhas de... qual palavra vem agora?
@@ -645,11 +694,13 @@ Completou um jogo sem errar!
 Constância! Jogou 3 dias seguidos!
 Conta os pontinhos e encaixa onde tem o mesmo número!
 Conta os pontinhos e encaixa!
+coque
 cór
 coração
 Coração
 coroa
 Coroa Dourada!
+Corpo
 corre
 cozinha
 CRESCEU
@@ -691,16 +742,19 @@ dezesseis
 dezessete
 dezoito
 dia
+Dia de Chuva
 dia e noite
 Dia perfeito!
 DIA TOP
 DIA TOP! Dia perfeito!
 DISCIPULO
 DISCIPULO! Você ganhou!
+Do meu jeito
 doce
 dois
 dois mil
 Domingo
+Domingo é dia de ir à igreja!
 Dominó Clássico
 dormindo
 Dormir
@@ -939,6 +993,7 @@ Ela plantou a sementinha num vaso com terra.
 Ele mora lá na lagoa,
 Ele mora lá na... qual palavra vem agora?
 elefante
+Elyah
 ême
 Encaixa a peça com a mesma fruta!
 Encaixa a peça com o mesmo animal!
@@ -952,6 +1007,7 @@ Era uma vez: O aniversário do ursinho!
 Era uma vez: O patinho e a chuva!
 êrre
 es
+Escolha a pele e o cabelo!
 Escolha o que colocar na cabeça!
 Escolha os calçados!
 Escolha um acessório!
@@ -997,6 +1053,8 @@ Escute os bichinhos e toque na mesma ordem!
 Essa peça não encaixa. Tenta a que está brilhando!
 Essas figuras são iguais ou diferentes?
 êsse
+Está chovendo! Vamos sair sem molhar!
+Está frio! Precisamos de algo quentinho.
 Está frio! Vamos brincar no parque!
 Estou brilhando!
 Estou cheirosa!
@@ -1052,10 +1110,12 @@ FE! Você ganhou!
 feliz
 FELIZ
 FELIZ! Super feliz!
+festa
 Festa de Aniversário
 Fez um trovão bem forte lá fora.
 Fez um trovão bem forte lá fora. Como a Yoyo se sente?
 Ficou grande!
+Ficou lindo!
 Figurinha nova: a abelha!
 Figurinha nova: a baleia!
 Figurinha nova: a borboleta!
@@ -1144,411 +1204,12 @@ Gostoso!
 grande
 GRANDE
 GRANDE! Ficou grande!
+guarda-chuva
 h
 H
 Hehe!
 helicóptero
-Hmm, bermuda não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, bermuda não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, bermuda não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, bermuda não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, bermuda não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, bermuda não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, bermuda não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, bermuda não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, blusa amarela não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, blusa amarela não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, blusa amarela não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, blusa amarela não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, blusa amarela não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, blusa amarela não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, blusa amarela não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, blusa amarela não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, blusa azul não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, blusa azul não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, blusa azul não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, blusa azul não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, blusa azul não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, blusa azul não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, blusa azul não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, blusa azul não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, blusa rosa não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, blusa rosa não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, blusa rosa não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, blusa rosa não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, blusa rosa não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, blusa rosa não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, blusa rosa não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, blusa rosa não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, blusa roxa não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, blusa roxa não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, blusa roxa não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, blusa roxa não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, blusa roxa não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, blusa roxa não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, blusa roxa não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, blusa roxa não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, blusa verde não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, blusa verde não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, blusa verde não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, blusa verde não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, blusa verde não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, blusa verde não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, blusa verde não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, blusa verde não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, boina não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, boina não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, boina não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, boina não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, boina não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, boina não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, boina não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, boina não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, boné não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, boné não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, boné não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, boné não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, boné não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, boné não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, boné não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, boné não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, bota marrom não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, bota marrom não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, bota marrom não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, bota marrom não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, bota marrom não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, bota marrom não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, bota marrom não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, bota marrom não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, cachecol não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, cachecol não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, cachecol não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, cachecol não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, cachecol não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, cachecol não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, cachecol não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, cachecol não é o melhor para Praia de Mar. Tente os que estão piscando!
 Hmm, café! Gostoso!
-Hmm, calça bege não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, calça bege não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, calça bege não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, calça bege não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, calça bege não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, calça bege não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, calça bege não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, calça bege não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, calça grossa não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, calça grossa não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, calça grossa não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, calça grossa não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, calça grossa não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, calça grossa não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, calça grossa não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, calça grossa não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, calça jeans não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, calça jeans não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, calça jeans não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, calça jeans não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, calça jeans não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, calça jeans não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, calça jeans não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, calça jeans não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, calça preta não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, calça preta não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, calça preta não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, calça preta não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, calça preta não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, calça preta não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, calça preta não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, calça preta não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, calça verde não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, calça verde não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, calça verde não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, calça verde não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, calça verde não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, calça verde não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, calça verde não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, calça verde não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, calça vermelha não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, calça vermelha não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, calça vermelha não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, calça vermelha não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, calça vermelha não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, calça vermelha não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, calça vermelha não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, calça vermelha não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, casaco não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, casaco não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, casaco não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, casaco não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, casaco não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, casaco não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, casaco não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, casaco não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, chapéu de cowboy não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, chapéu de cowboy não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, chapéu de cowboy não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, chapéu de cowboy não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, chapéu de cowboy não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, chapéu de cowboy não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, chapéu de cowboy não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, chapéu de cowboy não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, chapéu de pirata não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, chapéu de pirata não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, chapéu de pirata não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, chapéu de pirata não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, chapéu de pirata não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, chapéu de pirata não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, chapéu de pirata não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, chapéu de pirata não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, chinelo não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, chinelo não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, chinelo não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, chinelo não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, chinelo não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, chinelo não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, chinelo não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, chinelo não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, cinto não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, cinto não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, cinto não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, cinto não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, cinto não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, cinto não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, cinto não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, cinto não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, cola não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, cola não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, cola não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, cola não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, cola não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, cola não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, cola não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, cola não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, coroa não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, coroa não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, coroa não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, coroa não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, coroa não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, coroa não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, coroa não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, coroa não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, crocs não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, crocs não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, crocs não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, crocs não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, crocs não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, crocs não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, crocs não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, crocs não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, flores não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, flores não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, flores não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, flores não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, flores não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, flores não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, flores não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, flores não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, galocha não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, galocha não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, galocha não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, galocha não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, galocha não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, galocha não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, galocha não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, galocha não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, gorro não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, gorro não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, gorro não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, gorro não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, gorro não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, gorro não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, gorro não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, gorro não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, jaqueta não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, jaqueta não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, jaqueta não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, jaqueta não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, jaqueta não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, jaqueta não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, jaqueta não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, jaqueta não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, laço não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, laço não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, laço não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, laço não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, laço não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, laço não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, laço não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, laço não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, legging não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, legging não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, legging não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, legging não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, legging não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, legging não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, legging não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, legging não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, luvas não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, luvas não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, luvas não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, luvas não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, luvas não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, luvas não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, luvas não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, luvas não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, mochila não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, mochila não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, mochila não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, mochila não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, mochila não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, mochila não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, mochila não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, mochila não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, moletom não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, moletom não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, moletom não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, moletom não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, moletom não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, moletom não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, moletom não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, moletom não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, óculos não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, óculos não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, óculos não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, óculos não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, óculos não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, óculos não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, óculos não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, óculos não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, orelhas de gato não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, orelhas de gato não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, orelhas de gato não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, orelhas de gato não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, orelhas de gato não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, orelhas de gato não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, orelhas de gato não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, orelhas de gato não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, papete não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, papete não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, papete não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, papete não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, papete não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, papete não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, papete não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, papete não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, pulseira não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, pulseira não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, pulseira não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, pulseira não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, pulseira não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, pulseira não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, pulseira não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, pulseira não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, regata não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, regata não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, regata não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, regata não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, regata não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, regata não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, regata não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, regata não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, relógio não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, relógio não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, relógio não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, relógio não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, relógio não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, relógio não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, relógio não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, relógio não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, saia longa não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, saia longa não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, saia longa não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, saia longa não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, saia longa não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, saia longa não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, saia longa não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, saia longa não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, salto não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, salto não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, salto não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, salto não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, salto não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, salto não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, salto não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, salto não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, sandália não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, sandália não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, sandália não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, sandália não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, sandália não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, sandália não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, sandália não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, sandália não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, sapatilha não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, sapatilha não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, sapatilha não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, sapatilha não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, sapatilha não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, sapatilha não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, sapatilha não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, sapatilha não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, sem acessório não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, sem acessório não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, sem acessório não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, sem acessório não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, sem acessório não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, sem acessório não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, sem acessório não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, sem acessório não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, sem chapéu não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, sem chapéu não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, sem chapéu não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, sem chapéu não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, sem chapéu não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, sem chapéu não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, sem chapéu não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, sem chapéu não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, short não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, short não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, short não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, short não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, short não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, short não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, short não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, short não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, tênis branco não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, tênis branco não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, tênis branco não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, tênis branco não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, tênis branco não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, tênis branco não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, tênis branco não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, tênis branco não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, tênis fechado não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, tênis fechado não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, tênis fechado não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, tênis fechado não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, tênis fechado não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, tênis fechado não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, tênis fechado não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, tênis fechado não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, touca não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, touca não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, touca não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, touca não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, touca não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, touca não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, touca não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, touca não é o melhor para Praia de Mar. Tente os que estão piscando!
-Hmm, vestido vermelho não é o melhor para Academia com a Mamãe. Tente os que estão piscando!
-Hmm, vestido vermelho não é o melhor para Casa da Vovó. Tente os que estão piscando!
-Hmm, vestido vermelho não é o melhor para Festa de Aniversário. Tente os que estão piscando!
-Hmm, vestido vermelho não é o melhor para Ir para a Escola. Tente os que estão piscando!
-Hmm, vestido vermelho não é o melhor para Parque no Inverno. Tente os que estão piscando!
-Hmm, vestido vermelho não é o melhor para Passeio no Shopping. Tente os que estão piscando!
-Hmm, vestido vermelho não é o melhor para Piscina no Clube. Tente os que estão piscando!
-Hmm, vestido vermelho não é o melhor para Praia de Mar. Tente os que estão piscando!
 Hmmm, almoço!
 Hmmm, que bom!
 Hoje a Yoyo vai brincar no parque!
@@ -1557,6 +1218,7 @@ Hoje é o aniversário do ursinho Bento!
 Hora da janta!
 Hora da pausa! Vamos descansar os olhinhos, beber água e espreguiçar.
 Hora de descansar e dormir bem.
+Hora de Dormir
 Hora de dormir!
 Hora do almoço!
 Hora do banho!
@@ -1569,6 +1231,8 @@ HOSANA! Você ganhou!
 i
 I
 í
+igreja
+Igreja no Domingo
 Imparável!! Acertou 10 sem errar!
 ípsilon
 Ir para a Escola
@@ -1793,11 +1457,13 @@ j
 J
 Já é noite, e a Yoyo brincou o dia inteiro.
 Já é noite, e a Yoyo brincou o dia inteiro. Como a Yoyo se sente?
+Já é noite! Hora de pôr o pijama!
 Já passou a chuva, o sol já vem surgindo.
 Já passou a chuva, o... qual palavra vem agora?
 JANTA
 Janta gostosa!
 jaqueta
+jardim
 Jerusalém
 Jesus me ama!
 Jesus tem poder!
@@ -1854,7 +1520,6 @@ limpo
 Limpo. Tente de novo
 livro
 lo
-loiro
 longe
 lu
 lua
@@ -1874,6 +1539,7 @@ MAE. ême á é
 Magia e doces
 Mais!
 mamãe
+Mamãe
 MAMÃE TAMARA
 MANINHO ELYAH
 mão
@@ -1887,7 +1553,9 @@ me
 Meio Álbum! Juntou 24 figurinhas!
 melancia
 menina
+Menina
 menino
+Menino
 MÊS
 Mês Inteiro! Jogou 30 dias seguidos!
 MÊS! 30 dias seguidos!
@@ -1895,6 +1563,7 @@ mesa
 Meu álbum de figurinhas
 Meu aniversário!
 miau
+Miau! Que gatinha fofa!
 mil
 MILAGRE
 MILAGRE! Você ganhou!
@@ -2002,8 +1671,10 @@ Muito bem! Amanhece, faz sol e depois anoitece!
 Muito bem! BCDE
 Muito bem! Bebê vira criança e depois adulta!
 Muito bem! bermuda!
+Muito bem! Bíblia!
 Muito bem! blusa amarela!
 Muito bem! blusa azul!
+Muito bem! blusa de pijama!
 Muito bem! blusa rosa!
 Muito bem! blusa roxa!
 Muito bem! blusa verde!
@@ -2013,11 +1684,14 @@ Muito bem! bota marrom!
 Muito bem! Broto vira flor e depois murcha!
 Muito bem! cachecol!
 Muito bem! calça bege!
+Muito bem! calça de pijama!
 Muito bem! calça grossa!
 Muito bem! calça jeans!
 Muito bem! calça preta!
 Muito bem! calça verde!
 Muito bem! calça vermelha!
+Muito bem! camisa social!
+Muito bem! capa de chuva!
 Muito bem! casaco!
 Muito bem! CDEF
 Muito bem! chapéu de cowboy!
@@ -2025,7 +1699,7 @@ Muito bem! chapéu de pirata!
 Muito bem! cheio e vazio são opostos
 Muito bem! chinelo!
 Muito bem! cinto!
-Muito bem! cola!
+Muito bem! colar!
 Muito bem! coroa!
 Muito bem! crocs!
 Muito bem! DEFG
@@ -2062,6 +1736,7 @@ Muito bem! galocha!
 Muito bem! GHIJ
 Muito bem! gorro!
 Muito bem! grande e pequeno são opostos
+Muito bem! guarda-chuva!
 Muito bem! HIJK
 Muito bem! IJKL
 Muito bem! jaqueta!
@@ -2087,10 +1762,11 @@ Muito bem! O gatinho é bem menor que o leão!
 Muito bem! O ônibus é muito maior que o carro!
 Muito bem! O ovo vira lagarta e depois borboleta!
 Muito bem! O prédio é bem maior que a casa!
-Muito bem! óculos!
+Muito bem! óculos de sol!
 Muito bem! OPQR
 Muito bem! orelhas de gato!
 Muito bem! Os pontinhos encaixaram!
+Muito bem! pantufa!
 Muito bem! papete!
 Muito bem! PQRS
 Muito bem! pulseira!
@@ -2261,6 +1937,7 @@ Muito bem! Tijolos viram casa e depois lar doce lar!
 Muito bem! touca!
 Muito bem! Trigo vira pão e depois sanduíche!
 Muito bem! TUVW
+Muito bem! ursinho!
 Muito bem! UVWX
 Muito bem! vestido vermelho!
 Muito bem! Você achou a braço
@@ -2288,6 +1965,12 @@ Mundo dos Números
 muuu
 n
 N
+Na casa da vovó, algo bonito e confortável.
+Na chuva, precisamos de algo que não deixe molhar.
+Na festa, vamos caprichar no visual!
+Na mochila vão os cadernos!
+Na piscina, algo leve e fresquinho.
+Na praia faz calor! Precisamos de algo fresquinho.
 NAO ATRASEI
 NAO ATRASEI! Você ganhou!
 Não cai não, não cai não, não cai não,
@@ -2498,17 +2181,24 @@ O bebê ri
 O Bento dividiu o bolo com todos os amigos. Que festa feliz!
 o bolo
 O bolo é bom
+O boné protege do sol!
 O broto cresceu, cresceu, e ficou cheio de folhas.
+O cachecol esquenta o pescoço!
 o cachorro
 O cão corre
 o caracol
 o caranguejo
 o carro
+O casaco esquenta o corpo!
 o castelo
 o cavalo
+O chinelo é fresquinho!
+O cinto segura a calça!
 o coala
 o coelho
+O colar enfeita!
 o coração
+O crocs pode molhar sem problema!
 o elefante
 O elefante é muito maior que o ratinho!
 O elefante trouxe balões coloridos.
@@ -2520,11 +2210,16 @@ o gato
 O gato come peixe
 o girassol
 o golfinho
+O gorro esquenta a cabeça!
 o guarda-chuva
+O guarda-chuva protege da chuva!
+O laço deixa o cabelo lindo!
 o leão
 o macaco
 O menino pula
+O moletom é quentinho!
 o morango
+O óculos de sol protege os olhos!
 O ônibus é muito maior que o carro!
 O ovo vira lagarta e depois borboleta!
 O pai faz carinho
@@ -2534,6 +2229,7 @@ O patinho Pipo morava perto da lagoa.
 o pato
 o peixe
 o peixinho
+O pijama é macio para dormir!
 o pinguim
 O Pipo pulou nas poças e fez splash, splash! Que divertido!
 o pirulito
@@ -2546,19 +2242,26 @@ O que apareceu no céu no final?
 O que caiu do céu?
 O que Deus colocou no céu?
 O que o elefante trouxe?
+O relógio mostra as horas!
 O remédio ajudou!
+O salto é chique!
 o sapo
 O sapo chegou pulando: não tenha medo, a chuva é amiga!
 O sapo não lava o pé.
 O sapo não lava o... qual palavra vem agora?
+O short é fresquinho!
 o sol
 O sol brilha
 o sorvete
 O sorvete da Yoyo caiu no chão.
 O sorvete da Yoyo caiu no chão. Como a Yoyo se sente?
+O tênis é bom para andar!
+O tênis fechado protege os pés!
 o tigre
 o tubarão
 o unicórnio
+O ursinho faz companhia para dormir!
+O vestido é lindo e já veste até as pernas!
 o violão
 O... qual palavra vem agora?
 Oba! Brincar!
@@ -2567,7 +2270,7 @@ OBEDIENTE
 OBEDIENTE! Você ganhou!
 Obrigada, Yoyo!
 Obrigado, Jesus!
-óculos
+óculos de sol
 oitenta
 oitenta e cinco
 oitenta e dois
@@ -2708,13 +2411,19 @@ Página Selva
 pai
 PAI
 PAI. pê á i
+palco
+pantufa
 pão
 PÃO
 papai
+Papai
 PAPAI DOUGLAS
 Papai Douglas veio buscar Yoyo!
 papete
 Par encontrado
+Para a escola, algo confortável para aprender e brincar.
+Para a igreja, algo bonito e arrumado.
+Para dormir, algo bem macio e confortável.
 Para ganhar:
 Para ganhar: Acerte 10 vezes sem errar.
 Para ganhar: Acerte 3 vezes sem errar.
@@ -2737,8 +2446,11 @@ Para ganhar: Junte 12 figurinhas no álbum.
 Para ganhar: Junte 24 figurinhas no álbum.
 Para ganhar: Junte 50 estrelas.
 Para ganhar: Ouça as 5 histórias até o fim.
+Para o exercício, algo confortável para se mexer.
 para o meu, para o meu amor passar.
 para o meu, para o meu... qual palavra vem agora?
+Para onde vamos?
+Para passear, algo bonito e confortável.
 PARABÉNS
 Parabéns pra mim!
 Parabéns, você completou todas as fases!
@@ -2859,14 +2571,72 @@ Parabéns! Você escreveu SOL
 Parabéns! Você ouviu a história toda!
 Parabéns! Você tem ouvido de música!
 Parabéns! Você tocou Brilha, brilha, estrelinha!
-Parabéns! Você vestiu a boneca para Academia com a Mamãe!
-Parabéns! Você vestiu a boneca para Casa da Vovó!
-Parabéns! Você vestiu a boneca para Festa de Aniversário!
-Parabéns! Você vestiu a boneca para Ir para a Escola!
-Parabéns! Você vestiu a boneca para Parque no Inverno!
-Parabéns! Você vestiu a boneca para Passeio no Shopping!
-Parabéns! Você vestiu a boneca para Piscina no Clube!
-Parabéns! Você vestiu a boneca para Praia de Mar!
+Parabéns! Você vestiu a Mamãe para a festa!
+Parabéns! Você vestiu a Mamãe para brincar no frio!
+Parabéns! Você vestiu a Mamãe para dormir!
+Parabéns! Você vestiu a Mamãe para fazer exercício!
+Parabéns! Você vestiu a Mamãe para ir à igreja!
+Parabéns! Você vestiu a Mamãe para ir à piscina!
+Parabéns! Você vestiu a Mamãe para ir à praia!
+Parabéns! Você vestiu a Mamãe para ir para a escola!
+Parabéns! Você vestiu a Mamãe para o dia de chuva!
+Parabéns! Você vestiu a Mamãe para passear no shopping!
+Parabéns! Você vestiu a Mamãe para visitar a vovó!
+Parabéns! Você vestiu a menina para a festa!
+Parabéns! Você vestiu a menina para brincar no frio!
+Parabéns! Você vestiu a menina para dormir!
+Parabéns! Você vestiu a menina para fazer exercício!
+Parabéns! Você vestiu a menina para ir à igreja!
+Parabéns! Você vestiu a menina para ir à piscina!
+Parabéns! Você vestiu a menina para ir à praia!
+Parabéns! Você vestiu a menina para ir para a escola!
+Parabéns! Você vestiu a menina para o dia de chuva!
+Parabéns! Você vestiu a menina para passear no shopping!
+Parabéns! Você vestiu a menina para visitar a vovó!
+Parabéns! Você vestiu a Yoyo para a festa!
+Parabéns! Você vestiu a Yoyo para brincar no frio!
+Parabéns! Você vestiu a Yoyo para dormir!
+Parabéns! Você vestiu a Yoyo para fazer exercício!
+Parabéns! Você vestiu a Yoyo para ir à igreja!
+Parabéns! Você vestiu a Yoyo para ir à piscina!
+Parabéns! Você vestiu a Yoyo para ir à praia!
+Parabéns! Você vestiu a Yoyo para ir para a escola!
+Parabéns! Você vestiu a Yoyo para o dia de chuva!
+Parabéns! Você vestiu a Yoyo para passear no shopping!
+Parabéns! Você vestiu a Yoyo para visitar a vovó!
+Parabéns! Você vestiu o Elyah para a festa!
+Parabéns! Você vestiu o Elyah para brincar no frio!
+Parabéns! Você vestiu o Elyah para dormir!
+Parabéns! Você vestiu o Elyah para fazer exercício!
+Parabéns! Você vestiu o Elyah para ir à igreja!
+Parabéns! Você vestiu o Elyah para ir à piscina!
+Parabéns! Você vestiu o Elyah para ir à praia!
+Parabéns! Você vestiu o Elyah para ir para a escola!
+Parabéns! Você vestiu o Elyah para o dia de chuva!
+Parabéns! Você vestiu o Elyah para passear no shopping!
+Parabéns! Você vestiu o Elyah para visitar a vovó!
+Parabéns! Você vestiu o menino para a festa!
+Parabéns! Você vestiu o menino para brincar no frio!
+Parabéns! Você vestiu o menino para dormir!
+Parabéns! Você vestiu o menino para fazer exercício!
+Parabéns! Você vestiu o menino para ir à igreja!
+Parabéns! Você vestiu o menino para ir à piscina!
+Parabéns! Você vestiu o menino para ir à praia!
+Parabéns! Você vestiu o menino para ir para a escola!
+Parabéns! Você vestiu o menino para o dia de chuva!
+Parabéns! Você vestiu o menino para passear no shopping!
+Parabéns! Você vestiu o menino para visitar a vovó!
+Parabéns! Você vestiu o Papai para a festa!
+Parabéns! Você vestiu o Papai para brincar no frio!
+Parabéns! Você vestiu o Papai para dormir!
+Parabéns! Você vestiu o Papai para fazer exercício!
+Parabéns! Você vestiu o Papai para ir à igreja!
+Parabéns! Você vestiu o Papai para ir à piscina!
+Parabéns! Você vestiu o Papai para ir à praia!
+Parabéns! Você vestiu o Papai para ir para a escola!
+Parabéns! Você vestiu o Papai para o dia de chuva!
+Parabéns! Você vestiu o Papai para passear no shopping!
+Parabéns! Você vestiu o Papai para visitar a vovó!
 parede
 Parque no Inverno
 passarinho
@@ -2886,6 +2656,10 @@ Pegaram o brinquedo da Yoyo sem pedir. Como a Yoyo se sente?
 peito
 peixe
 Peixe
+pele clara
+pele morena
+pele morena clara
+pele negra
 pequena rápida
 pequeno
 pera
@@ -2904,11 +2678,11 @@ piu piu
 Pontinhos
 Poti, poti, perna de pau,
 Poti, poti, perna de... qual palavra vem agora?
+praia
 Praia de Mar
 Preciso de banho!
 Preciso de remédio!
 prédio
-preto
 Preto
 PRIMA ESTHER
 Primeira Estrela! Ganhou sua primeira estrela!
@@ -3036,6 +2810,7 @@ quarenta e sete
 quarenta e três
 quarenta e um
 Quarta
+quarto
 Quase! Escute de novo.
 quatorze
 quatro
@@ -3143,8 +2918,11 @@ quatrocentos e vinte e um
 quê
 Que bom! Sorrir é muito gostoso.
 Que carinho bom!
+Que chapéu bonito!
+Que charme!
 Que comidinha boa!
 Que divertido!
+Que estilo!
 Que flor nasceu no final?
 Que frutinha boa!
 Que horas são? 1 e meia
@@ -3195,10 +2973,11 @@ Que horas são? 9 e quinze
 Que horas são? 9 horas
 Que horas são? 9 menos quinze
 Que horas são? uma menos quinze
-Que legal menino! Escolha a ocasião!
-Que linda menina! Escolha a ocasião!
+Que legal, um menino!
+Que linda menina!
 Que linda música! Você é uma artista!
 Que lindo! Ficou muito bonito!
+Que lindo! Hora do desfile!
 Que soninho!
 Que sorriso bonito!
 Quem ajudou o patinho?
@@ -3313,6 +3092,7 @@ r
 R
 ra
 Rabo Arco-íris!
+rabo de cavalo
 RAINHA
 Rainha do Mundo! Jogou 20 jogos diferentes!
 RAINHA! Nível 10!
@@ -3341,7 +3121,6 @@ Roxo
 roxo! Muito bem!
 rua
 Ruge forte
-ruivo
 s
 S
 sa
@@ -3468,7 +3247,9 @@ sem a tua companhia?
 sem a tua, sem a tua,
 sem a tua... qual palavra vem agora?
 sem acessório
+Sem acessório também fica lindo!
 sem chapéu
+Sem nada na cabeça, fica bem à vontade!
 SEMANA
 Semana Perfeita! Jogou 7 dias seguidos!
 SEMANA! 7 dias seguidos!
@@ -3595,6 +3376,7 @@ setenta e sete
 setenta e três
 setenta e um
 Seu álbum está completo! Ganhou mais 3 estrelas!
+Seu guarda-roupa!
 Seus jogos favoritos
 Sexta
 Shh! O unicórnio está dormindo!
@@ -3628,6 +3410,7 @@ tênis fechado
 Tentativas acabadas. Vamos tentar esta fase de novo.
 Tente de novo
 Tente de novo! Escolha a Bíblia!
+Tente os que estão piscando!
 Tente outra
 Tente outra cor
 Tente outra letra
@@ -3682,6 +3465,7 @@ Toque nos pães e peixes para multiplicar a comida!
 Toque nos pescadores para eles seguirem Jesus!
 Toque nos ramos para agitar e dizer Hosana!
 touca
+trança
 tre
 três
 três mil
@@ -3800,7 +3584,6 @@ trinta e sete
 trinta e três
 trinta e um
 triste
-Tronco
 Tudo perfeito!
 u
 U
@@ -3829,6 +3612,7 @@ uma tartaruga
 UNICORNIO
 unicórnio
 UNICORNIO. u êne i cê ó êrre êne i ó
+ursinho
 ursos
 uva
 v
@@ -3861,7 +3645,11 @@ Vamos pintar o sol!
 Vamos pintar o sorvete!
 Vamos seguir Jesus!
 Vamos tocar Brilha, brilha, estrelinha! Toque na tecla que está brilhando.
+Vamos vestir a Mamãe!
+Vamos vestir a Yoyo!
 Vamos vestir as pernas!
+Vamos vestir o bebê Elyah!
+Vamos vestir o Papai!
 Vamos visitar a vovó!
 vazio
 vê
@@ -3886,6 +3674,7 @@ vinte e seis
 vinte e sete
 vinte e três
 vinte e um
+Vista do seu jeito!
 viver fora da água fria?
 viver fora da água... qual palavra vem agora?
 viver fora da... qual palavra vem agora?
@@ -3902,6 +3691,7 @@ X
 xis
 y
 Y
+Yoyo
 YOYO
 Yoyo, a escolinha começa às 13h. Depois das 13:30 não pode entrar! Vamos nos arrumar? ⏰
 Yoyo, brinca com o Maninho Elyah! Ele te ama!
